@@ -400,7 +400,8 @@ class InventoryService
     {
         $column = Conversion::qCol($side, false);
         $qty = "JSON_UNQUOTE(JSON_EXTRACT({$column}, '$.qty'))";
-        $size = "JSON_UNQUOTE(JSON_EXTRACT({$column}, '$.size'))";
+        $size = "NULLIF(JSON_UNQUOTE(JSON_EXTRACT({$column}, '$.size')), 'null')";
+        $meters = "NULLIF(JSON_UNQUOTE(JSON_EXTRACT({$column}, '$.meters')), 'null')";
 
         return Conversion::query()
             ->selectRaw("CONCAT('CNV-', ".Conversion::qCol('id', false).') as invoice_no')
@@ -408,7 +409,7 @@ class InventoryService
             ->selectRaw("CAST({$size} AS DECIMAL(8,2)) as size")
             ->selectRaw("CAST({$qty} AS SIGNED) as qty")
             ->selectRaw('COALESCE('.Conversion::qCol('transaction_date', false).', DATE('.Conversion::qCol('created_at', false).')) as transaction_date')
-            ->selectRaw("ROUND({$qty} * {$size}, 2) as meters")
+            ->selectRaw("ROUND(COALESCE({$meters}, {$qty} * {$size}), 2) as meters")
             ->selectRaw('CAST(NULL AS UNSIGNED) as account_id')
             ->addSelect([
                 Conversion::qCol('product_id'),

@@ -73,7 +73,9 @@ export default function ConversionTable({ items }) {
                                 </td>
                                 <td className="num text-end text-nowrap hf-mono">
                                     {to.qty} {to.unit}
-                                    <span className="hf-price-unit">× {to.size}m</span>
+                                    <span className="hf-price-unit">
+                                        {to.size ? `× ${to.size}m` : (to.pieces ?? []).map(({ size, qty }) => `${qty}×${size}m`).join(' + ')}
+                                    </span>
                                     <div className="hf-order-meta">
                                         <Meters value={to_meters} />
                                     </div>

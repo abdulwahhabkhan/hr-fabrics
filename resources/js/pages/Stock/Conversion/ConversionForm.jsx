@@ -35,6 +35,9 @@ const toNumber = (value) => parseFloat(value) || 0;
 
 const round = (value) => Math.round(value * 100) / 100;
 
+/** Thaan → Thaan pieces are sized one by one, so their boxes are capped to keep the form usable. */
+const MAX_PIECES = 100;
+
 const Meters = ({ value }) => <NumberFormat displayType="text" value={round(value)} thousandSeparator decimalScale={2} />;
 
 const ConversionForm = () => {
@@ -58,12 +61,17 @@ const ConversionForm = () => {
             location: locations[0]?.id ?? '',
             product: null,
             from: { unit: UNIT_THAAN, qty: '', size: '' },
-            to: { unit: UNIT_SUIT, qty: '', size: '' },
+            to: { unit: UNIT_SUIT, qty: '', size: '', sizes: [] },
         },
     });
 
     const { location, product, from, to } = watch();
     const targetUnit = to?.unit ?? UNIT_SUIT;
+    const isMixedSizes = targetUnit === UNIT_THAAN;
+    const pieceCount = Math.max(0, Math.floor(toNumber(to?.qty)));
+    const tooManyPieces = isMixedSizes && pieceCount > MAX_PIECES;
+    const pieceSizes = isMixedSizes && !tooManyPieces ? Array.from({ length: pieceCount }, (_, index) => to?.sizes?.[index] ?? '') : [];
+    const sizedPieces = pieceSizes.filter((size) => toNumber(size) > 0).length;
 
     const loadStock = (productId) => {
         setStock([]);
@@ -95,14 +103,18 @@ const ConversionForm = () => {
 
     const available = thaanByLocation[location] ?? { qty: 0, meters: 0 };
     const fromMeters = round(toNumber(from?.qty) * toNumber(from?.size));
-    const toMeters = round(toNumber(to?.qty) * toNumber(to?.size));
+    const toMeters = isMixedSizes
+        ? round(pieceSizes.reduce((total, size) => total + toNumber(size), 0))
+        : round(toNumber(to?.qty) * toNumber(to?.size));
     const leftoverMeters = round(fromMeters - toMeters);
     const piecesFromThaan = toNumber(to?.size) > 0 ? round(fromMeters / toNumber(to.size)) : 0;
     const exactTargetQty = piecesFromThaan >= 1 && Number.isInteger(piecesFromThaan) ? piecesFromThaan : 0;
+    const allPiecesSized = !isMixedSizes || (pieceCount > 0 && !tooManyPieces && sizedPieces === pieceCount);
 
     const notEnoughStock = Boolean(product) && !stockLoading && fromMeters > available.meters;
-    const hasLeftover = fromMeters > 0 && toMeters > 0 && leftoverMeters !== 0;
-    const isReady = product && location && fromMeters > 0 && toMeters > 0 && toNumber(to?.qty) >= 1 && toNumber(from?.qty) >= 1;
+    const hasLeftover = fromMeters > 0 && toMeters > 0 && allPiecesSized && leftoverMeters !== 0;
+    const isReady =
+        product && location && fromMeters > 0 && toMeters > 0 && toNumber(to?.qty) >= 1 && toNumber(from?.qty) >= 1 && allPiecesSized;
     const canSubmit = isReady && !notEnoughStock && !hasLeftover && !stockLoading;
 
     const selectProduct = (selected) => {
@@ -118,6 +130,19 @@ const ConversionForm = () => {
 
     const fillExactTargetQty = () => {
         setValue('to.qty', exactTargetQty, { shouldDirty: true, shouldValidate: true });
+    };
+
+    /** Share the meters being cut evenly over the pieces, the last piece taking any rounding difference. */
+    const splitEvenly = () => {
+        if (!pieceCount || !fromMeters) {
+            return;
+        }
+
+        const each = Math.floor((fromMeters / pieceCount) * 100) / 100;
+        const sizes = Array.from({ length: pieceCount }, (_, index) =>
+            index === pieceCount - 1 ? round(fromMeters - each * (pieceCount - 1)) : each,
+        );
+        setValue('to.sizes', sizes, { shouldDirty: true });
     };
 
     useEffect(() => {
@@ -138,7 +163,9 @@ const ConversionForm = () => {
             product_id: data.product?.product_id,
             location: data.location,
             from: { unit: UNIT_THAAN, qty: data.from.qty, size: data.from.size },
-            to: { unit: data.to.unit, qty: data.to.qty, size: data.to.size },
+            to: isMixedSizes
+                ? { unit: data.to.unit, qty: data.to.qty, sizes: pieceSizes }
+                : { unit: data.to.unit, qty: data.to.qty, size: data.to.size },
         };
 
         setProcessing(true);
@@ -299,59 +326,138 @@ const ConversionForm = () => {
                                 title={`Produce ${targetUnit}`}
                                 description={`The ${targetUnit.toLowerCase()} pieces cut from the thaans.`}
                             >
-                                <div className="row g-3">
-                                    <div className="col-sm-6">
-                                        <FormField label={`Meters per ${targetUnit}`} htmlFor="to-size" required>
-                                            <InputGroup className="hf-amount">
-                                                <Form.Control
-                                                    id="to-size"
-                                                    type="number"
-                                                    min={0.01}
-                                                    step="any"
-                                                    inputMode="decimal"
-                                                    {...register('to.size', { required: true, min: 0.01 })}
-                                                    isInvalid={errors.to?.size}
-                                                    placeholder="0"
-                                                />
-                                                <InputGroup.Text>m</InputGroup.Text>
-                                            </InputGroup>
-                                        </FormField>
-                                    </div>
-                                    <div className="col-sm-6">
-                                        <FormField
-                                            label={`No. of ${targetUnit}`}
-                                            htmlFor="to-qty"
-                                            required
-                                            hint={
-                                                piecesFromThaan > 0 &&
-                                                (exactTargetQty
-                                                    ? `${exactTargetQty} ${targetUnit} use all ${fromMeters} m`
-                                                    : `${fromMeters} m does not divide evenly into ${toNumber(to?.size)} m pieces`)
-                                            }
-                                        >
-                                            <InputGroup>
-                                                <Form.Control
-                                                    id="to-qty"
-                                                    type="number"
-                                                    min={1}
-                                                    step={1}
-                                                    inputMode="numeric"
-                                                    {...register('to.qty', { required: true, min: 1 })}
-                                                    isInvalid={errors.to?.qty || hasLeftover || serverErrors?.['to.qty']}
-                                                    placeholder="0"
-                                                />
-                                                <Button
-                                                    variant="white"
-                                                    onClick={fillExactTargetQty}
-                                                    disabled={!exactTargetQty}
-                                                    title="Use exactly the meters being cut"
+                                {isMixedSizes ? (
+                                    <>
+                                        <div className="row g-3">
+                                            <div className="col-sm-6">
+                                                <FormField
+                                                    label={`No. of ${targetUnit}`}
+                                                    htmlFor="to-qty"
+                                                    required
+                                                    hint="Enter the meters of each piece below, any combination that adds up."
                                                 >
-                                                    Fill
-                                                </Button>
-                                            </InputGroup>
-                                        </FormField>
+                                                    <InputGroup>
+                                                        <Form.Control
+                                                            id="to-qty"
+                                                            type="number"
+                                                            min={1}
+                                                            max={MAX_PIECES}
+                                                            step={1}
+                                                            inputMode="numeric"
+                                                            {...register('to.qty', { required: true, min: 1 })}
+                                                            isInvalid={errors.to?.qty || tooManyPieces || serverErrors?.['to.qty']}
+                                                            placeholder="0"
+                                                        />
+                                                        <Button
+                                                            variant="white"
+                                                            onClick={splitEvenly}
+                                                            disabled={!pieceCount || tooManyPieces || !fromMeters}
+                                                            title="Share the meters being cut evenly over the pieces"
+                                                        >
+                                                            Split evenly
+                                                        </Button>
+                                                    </InputGroup>
+                                                </FormField>
+                                            </div>
+                                        </div>
+
+                                        {tooManyPieces && (
+                                            <div className="hf-item-warning">
+                                                <Icon icon="solar:danger-triangle-bold-duotone" />
+                                                Up to {MAX_PIECES} {targetUnit} can be cut in one conversion.
+                                            </div>
+                                        )}
+
+                                        {pieceSizes.length > 0 && (
+                                            <FormField
+                                                label={`Meters per ${targetUnit}`}
+                                                required
+                                                className="mt-3"
+                                                hint={
+                                                    <>
+                                                        {sizedPieces} of {pieceCount} sized · Total <Meters value={toMeters} /> of{' '}
+                                                        <Meters value={fromMeters} /> m
+                                                    </>
+                                                }
+                                            >
+                                                <div className="row g-2">
+                                                    {pieceSizes.map((_, index) => (
+                                                        <div className="col-6 col-sm-4 col-lg-2" key={index}>
+                                                            <InputGroup size="sm" className="hf-amount">
+                                                                <InputGroup.Text>{index + 1}</InputGroup.Text>
+                                                                <Form.Control
+                                                                    type="number"
+                                                                    min={0.01}
+                                                                    step="any"
+                                                                    inputMode="decimal"
+                                                                    aria-label={`Meters of ${targetUnit} ${index + 1}`}
+                                                                    {...register(`to.sizes.${index}`, { required: true, min: 0.01 })}
+                                                                    isInvalid={errors.to?.sizes?.[index] || serverErrors?.[`to.sizes.${index}`]}
+                                                                    placeholder="0"
+                                                                />
+                                                                <InputGroup.Text>m</InputGroup.Text>
+                                                            </InputGroup>
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            </FormField>
+                                        )}
+                                    </>
+                                ) : (
+                                    <div className="row g-3">
+                                        <div className="col-sm-6">
+                                            <FormField label={`Meters per ${targetUnit}`} htmlFor="to-size" required>
+                                                <InputGroup className="hf-amount">
+                                                    <Form.Control
+                                                        id="to-size"
+                                                        type="number"
+                                                        min={0.01}
+                                                        step="any"
+                                                        inputMode="decimal"
+                                                        {...register('to.size', { required: true, min: 0.01 })}
+                                                        isInvalid={errors.to?.size}
+                                                        placeholder="0"
+                                                    />
+                                                    <InputGroup.Text>m</InputGroup.Text>
+                                                </InputGroup>
+                                            </FormField>
+                                        </div>
+                                        <div className="col-sm-6">
+                                            <FormField
+                                                label={`No. of ${targetUnit}`}
+                                                htmlFor="to-qty"
+                                                required
+                                                hint={
+                                                    piecesFromThaan > 0 &&
+                                                    (exactTargetQty
+                                                        ? `${exactTargetQty} ${targetUnit} use all ${fromMeters} m`
+                                                        : `${fromMeters} m does not divide evenly into ${toNumber(to?.size)} m pieces`)
+                                                }
+                                            >
+                                                <InputGroup>
+                                                    <Form.Control
+                                                        id="to-qty"
+                                                        type="number"
+                                                        min={1}
+                                                        step={1}
+                                                        inputMode="numeric"
+                                                        {...register('to.qty', { required: true, min: 1 })}
+                                                        isInvalid={errors.to?.qty || hasLeftover || serverErrors?.['to.qty']}
+                                                        placeholder="0"
+                                                    />
+                                                    <Button
+                                                        variant="white"
+                                                        onClick={fillExactTargetQty}
+                                                        disabled={!exactTargetQty}
+                                                        title="Use exactly the meters being cut"
+                                                    >
+                                                        Fill
+                                                    </Button>
+                                                </InputGroup>
+                                            </FormField>
+                                        </div>
                                     </div>
-                                </div>
+                                )}
 
                                 {hasLeftover && (
                                     <div className="hf-item-warning">
