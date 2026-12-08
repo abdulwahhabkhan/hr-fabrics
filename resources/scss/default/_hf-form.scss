@@ -210,6 +210,15 @@
 .hf-amount.is-debit .input-group-text { background: #e7f4ee; color: #1d7a50; }
 .hf-amount.is-credit .input-group-text { background: #fcebe8; color: #b3392a; }
 
+// Number inputs without the browser's up/down spinner arrows
+.hf-no-spin input[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+
+  &::-webkit-inner-spin-button,
+  &::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+}
+
 // Dr / Cr lines shown before posting a single entry voucher
 .hf-posting-preview {
   padding: .6rem .9rem;

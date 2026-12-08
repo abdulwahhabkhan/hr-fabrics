@@ -122,7 +122,7 @@ test('conversion must produce exactly the meters it cuts', function (int $produc
     'more than cut' => [9, 'Produced meters (18) must equal the thaan meters being cut (16), leftover is not allowed.'],
 ]);
 
-test('thaan can be cut into pieces of different sizes', function () {
+test('thaan can be cut into pieces of different sizes', function (string $unit) {
     $product = Product::factory()->thaan()->create();
     Inventory::factory()->withPurchase()->create([
         'product_id' => $product->id,
@@ -137,13 +137,13 @@ test('thaan can be cut into pieces of different sizes', function () {
             'product_id' => $product->id,
             'location' => StockLocation::Shop->value,
             'from' => ['unit' => 'Thaan', 'size' => 24, 'qty' => 1],
-            'to' => ['unit' => 'Thaan', 'qty' => 3, 'sizes' => [12, 6, 6]],
+            'to' => ['unit' => $unit, 'qty' => 3, 'sizes' => [12, 6, 6]],
         ]);
 
     $response->assertSessionHasNoErrors();
     expect(Conversion::query()->sole()->producedInventories()->orderBy('size')->get(['size', 'qty', 'meters'])->toArray())
         ->toBe([['size' => 6.0, 'qty' => 2, 'meters' => 12.0], ['size' => 12.0, 'qty' => 1, 'meters' => 12.0]]);
-});
+})->with(['Thaan', 'Suit']);
 
 test('mixed piece sizes must cover every piece and the meters cut', function (array $sizes, string $field, string $message) {
     $product = Product::factory()->thaan()->create();
