@@ -77,6 +77,21 @@ it('limits product history to a location and shows each side of a confirmed tran
         ->toBe(['invoice_no' => $transfer->transfer_no, 'meters' => 30.0, 'location' => StockLocation::Shop]);
 });
 
+it('shows the total meters of a conversion cut into mixed piece sizes', function () {
+    $this->getAdmin();
+    $product = Product::factory()->create();
+    Conversion::factory()->create([
+        'product_id' => $product->id,
+        'location' => StockLocation::Shop,
+        'from' => ['unit' => 'Thaan', 'qty' => 1, 'size' => 24],
+        'to' => ['unit' => 'Thaan', 'qty' => 3, 'size' => null, 'meters' => 24, 'pieces' => [['size' => 12, 'qty' => 1], ['size' => 6, 'qty' => 2]]],
+    ]);
+
+    $movement = (new InventoryService)->getProductHistory($product->id, StockLocation::Shop->value)->get()->firstWhere('type', 'Conversion In');
+
+    expect($movement->only(['qty', 'size', 'meters']))->toBe(['qty' => 3, 'size' => null, 'meters' => 24.0]);
+});
+
 it('shows each side of a conversion in product history at its location', function () {
     $this->getAdmin();
     $product = Product::factory()->create();

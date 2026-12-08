@@ -69,8 +69,15 @@ class Conversion extends Model
         return round((float) $this->from['qty'] * (float) $this->from['size'], 2);
     }
 
+    /**
+     * Meters produced. Conversions cut into mixed piece sizes store their total, older ones have one size for every piece.
+     */
     public function toMeters(): float
     {
+        if (isset($this->to['meters'])) {
+            return round((float) $this->to['meters'], 2);
+        }
+
         return round((float) $this->to['qty'] * (float) $this->to['size'], 2);
     }
 

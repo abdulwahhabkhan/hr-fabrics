@@ -23,9 +23,10 @@ class CreateConversion
 
     /**
      * Cut thaan stock into suits or thaans of another length. The consumed thaan lines are booked out to the
-     * conversion oldest first, and one new lot holding the produced stock is opened at the same location.
+     * conversion oldest first, and a new lot per produced piece size is opened at the same location.
+     * Pieces are cut all at one `size`, or each at its own size listed in `sizes`.
      *
-     * @param  array{product_id: int|string, location: string, from: array{qty: int|string, size: float|string}, to: array{unit: string, qty: int|string, size: float|string}}  $data
+     * @param  array{product_id: int|string, location: string, from: array{qty: int|string, size: float|string}, to: array{unit: string, qty: int|string, size?: float|string|null, sizes?: array<int, float|string>|null}}  $data
      *
      * @throws Throwable
      */
@@ -38,11 +39,7 @@ class CreateConversion
             'size' => (float) $data['from']['size'],
             'qty' => (int) $data['from']['qty'],
         ];
-        $to = [
-            'unit' => PackingType::from($data['to']['unit'])->value,
-            'size' => (float) $data['to']['size'],
-            'qty' => (int) $data['to']['qty'],
-        ];
+        $to = $this->producedPieces($data['to']);
 
         return DB::transaction(function () use ($product, $location, $from, $to, $user) {
             $conversion = Conversion::query()->create([
@@ -129,24 +126,54 @@ class CreateConversion
     }
 
     /**
-     * Open the lot holding the converted stock.
+     * Group the produced pieces by size. `size` is kept only when every piece is the same length.
+     *
+     * @param  array{unit: string, qty: int|string, size?: float|string|null, sizes?: array<int, float|string>|null}  $to
+     * @return array{unit: string, qty: int, size: float|null, meters: float, pieces: list<array{size: float, qty: int}>}
+     */
+    private function producedPieces(array $to): array
+    {
+        $qty = (int) $to['qty'];
+        $sizes = isset($to['sizes']) && is_array($to['sizes'])
+            ? array_map(fn ($size) => round((float) $size, 2), $to['sizes'])
+            : array_fill(0, $qty, round((float) ($to['size'] ?? 0), 2));
+
+        $pieces = collect($sizes)
+            ->countBy(fn (float $size) => (string) $size)
+            ->map(fn (int $count, string $size) => ['size' => (float) $size, 'qty' => $count])
+            ->values()
+            ->all();
+
+        return [
+            'unit' => PackingType::from($to['unit'])->value,
+            'qty' => count($sizes),
+            'size' => count($pieces) === 1 ? $pieces[0]['size'] : null,
+            'meters' => round(array_sum($sizes), 2),
+            'pieces' => $pieces,
+        ];
+    }
+
+    /**
+     * Open one lot per produced piece size holding the converted stock.
      */
     private function produce(Conversion $conversion): void
     {
-        $lot = new Inventory();
-        $lot->stockable_item_id = $conversion->id;
-        $lot->product_id = $conversion->product_id;
-        $lot->unit = PackingType::from($conversion->to['unit']);
-        $lot->size = (float) $conversion->to['size'];
-        $lot->qty = (int) $conversion->to['qty'];
-        $lot->meters = $conversion->toMeters();
-        $lot->location = $conversion->location;
-        $lot->transaction_date = $conversion->transaction_date;
-        $lot->info = [
-            'module' => Module::Conversion->value,
-            'type' => Module::Conversion->value,
-        ];
+        foreach ($conversion->to['pieces'] as $piece) {
+            $lot = new Inventory();
+            $lot->stockable_item_id = $conversion->id;
+            $lot->product_id = $conversion->product_id;
+            $lot->unit = PackingType::from($conversion->to['unit']);
+            $lot->size = (float) $piece['size'];
+            $lot->qty = (int) $piece['qty'];
+            $lot->meters = round($piece['size'] * $piece['qty'], 2);
+            $lot->location = $conversion->location;
+            $lot->transaction_date = $conversion->transaction_date;
+            $lot->info = [
+                'module' => Module::Conversion->value,
+                'type' => Module::Conversion->value,
+            ];
 
-        $conversion->producedInventories()->save($lot);
+            $conversion->producedInventories()->save($lot);
+        }
     }
 }

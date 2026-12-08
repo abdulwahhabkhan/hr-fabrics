@@ -83,7 +83,7 @@ test('create thaan to suit conversion', function () {
         ->product_id->toBe($product->id)
         ->created_by->toBe($user->id)
         ->and($conversion->from->all())->toBe(['unit' => 'Thaan', 'size' => 25, 'qty' => 2])
-        ->and($conversion->to->all())->toBe(['unit' => 'Suit', 'size' => 5, 'qty' => 10]);
+        ->and($conversion->to->all())->toBe(['unit' => 'Suit', 'qty' => 10, 'size' => 5, 'meters' => 50, 'pieces' => [['size' => 5, 'qty' => 10]]]);
     $this->assertDatabaseHas(Inventory::class, [
         'product_id' => $product->id,
         'stockable_type' => $conversion->getMorphClass(),
@@ -120,6 +120,54 @@ test('conversion must produce exactly the meters it cuts', function (int $produc
 })->with([
     'leftover' => [4, 'Produced meters (8) must equal the thaan meters being cut (16), leftover is not allowed.'],
     'more than cut' => [9, 'Produced meters (18) must equal the thaan meters being cut (16), leftover is not allowed.'],
+]);
+
+test('thaan can be cut into pieces of different sizes', function () {
+    $product = Product::factory()->thaan()->create();
+    Inventory::factory()->withPurchase()->create([
+        'product_id' => $product->id,
+        'unit' => PackingType::Thaan,
+        'qty' => 1,
+        'size' => 0,
+        'meters' => 24,
+    ]);
+
+    $response = $this->actingAs($this->getAdmin())
+        ->post(route('stocks.conversions.store'), [
+            'product_id' => $product->id,
+            'location' => StockLocation::Shop->value,
+            'from' => ['unit' => 'Thaan', 'size' => 24, 'qty' => 1],
+            'to' => ['unit' => 'Thaan', 'qty' => 3, 'sizes' => [12, 6, 6]],
+        ]);
+
+    $response->assertSessionHasNoErrors();
+    expect(Conversion::query()->sole()->producedInventories()->orderBy('size')->get(['size', 'qty', 'meters'])->toArray())
+        ->toBe([['size' => 6.0, 'qty' => 2, 'meters' => 12.0], ['size' => 12.0, 'qty' => 1, 'meters' => 12.0]]);
+});
+
+test('mixed piece sizes must cover every piece and the meters cut', function (array $sizes, string $field, string $message) {
+    $product = Product::factory()->thaan()->create();
+    Inventory::factory()->withPurchase()->create([
+        'product_id' => $product->id,
+        'unit' => PackingType::Thaan,
+        'qty' => 1,
+        'size' => 0,
+        'meters' => 24,
+    ]);
+
+    $response = $this->actingAs($this->getAdmin())
+        ->post(route('stocks.conversions.store'), [
+            'product_id' => $product->id,
+            'location' => StockLocation::Shop->value,
+            'from' => ['unit' => 'Thaan', 'size' => 24, 'qty' => 1],
+            'to' => ['unit' => 'Thaan', 'qty' => 3, 'sizes' => $sizes],
+        ]);
+
+    $response->assertSessionHasErrors([$field => $message]);
+    expect(Conversion::query()->exists())->toBeFalse();
+})->with([
+    'leftover' => [[12, 6, 4], 'to.qty', 'Produced meters (22) must equal the thaan meters being cut (24), leftover is not allowed.'],
+    'missing piece' => [[12, 12], 'to.sizes', 'Enter the meters of every produced piece.'],
 ]);
 
 test('conversion requires its fields', function () {

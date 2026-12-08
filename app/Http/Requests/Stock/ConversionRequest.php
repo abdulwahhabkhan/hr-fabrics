@@ -34,12 +34,14 @@ class ConversionRequest extends FormRequest
             'from.size' => ['required', 'numeric', 'gt:0'],
             'to.unit' => ['required', Rule::in([PackingType::Suit->value, PackingType::Thaan->value])],
             'to.qty' => ['required', 'integer', 'min:1'],
-            'to.size' => ['required', 'numeric', 'gt:0'],
+            'to.size' => ['required_without:to.sizes', 'nullable', 'numeric', 'gt:0'],
+            'to.sizes' => ['nullable', 'array', 'list'],
+            'to.sizes.*' => ['required', 'numeric', 'gt:0'],
         ];
     }
 
     /**
-     * The produced meters must use up exactly the thaan meters being cut, so no leftover is lost from stock.
+     * Pieces are cut either all at one size, or each at its own size. Either way the produced meters must use up exactly the thaan meters being cut, so no leftover is lost from stock.
      *
      * @return array<int, callable>
      */
@@ -52,7 +54,17 @@ class ConversionRequest extends FormRequest
                 }
 
                 $fromMeters = round((float) $this->input('from.qty') * (float) $this->input('from.size'), 2);
-                $toMeters = round((float) $this->input('to.qty') * (float) $this->input('to.size'), 2);
+                $sizes = $this->input('to.sizes');
+
+                if (is_array($sizes) && count($sizes) !== (int) $this->input('to.qty')) {
+                    $validator->errors()->add('to.sizes', 'Enter the meters of every produced piece.');
+
+                    return;
+                }
+
+                $toMeters = is_array($sizes)
+                    ? round(array_sum(array_map('floatval', $sizes)), 2)
+                    : round((float) $this->input('to.qty') * (float) $this->input('to.size'), 2);
 
                 if ($toMeters !== $fromMeters) {
                     $validator->errors()->add(
@@ -77,6 +89,8 @@ class ConversionRequest extends FormRequest
             'to.unit' => 'conversion type',
             'to.qty' => 'produced quantity',
             'to.size' => 'meters per piece',
+            'to.sizes' => 'piece sizes',
+            'to.sizes.*' => 'piece size',
         ];
     }
 }
