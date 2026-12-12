@@ -63,7 +63,7 @@ class ConversionRequest extends FormRequest
                 }
 
                 $toMeters = is_array($sizes)
-                    ? round(array_sum(array_map('floatval', $sizes)), 2)
+                    ? round(array_sum(array_map(floatval(...), $sizes)), 2)
                     : round((float) $this->input('to.qty') * (float) $this->input('to.size'), 2);
 
                 if ($toMeters !== $fromMeters) {

@@ -134,7 +134,7 @@ class CreateConversion
     private function producedPieces(array $to): array
     {
         $qty = (int) $to['qty'];
-        $sizes = isset($to['sizes']) && is_array($to['sizes'])
+        $sizes = isset($to['sizes'])
             ? array_map(fn ($size) => round((float) $size, 2), $to['sizes'])
             : array_fill(0, $qty, round((float) ($to['size'] ?? 0), 2));
 
