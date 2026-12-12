@@ -1,9 +1,9 @@
-import React from "react";
-import { InputGroup } from "react-bootstrap";
-import Datetime from "react-datetime";
-import moment from "moment";
-import { settings } from "@/config/page-settings";
-import "react-datetime/css/react-datetime.css";
+import React from 'react';
+import { InputGroup } from 'react-bootstrap';
+import Datetime from 'react-datetime';
+import moment from 'moment';
+import { settings } from '@/config/page-settings';
+import 'react-datetime/css/react-datetime.css';
 
 const DatetimeComponent = Datetime.default ? Datetime.default : Datetime;
 
@@ -26,9 +26,9 @@ export default function DateRangePicker({
     endDate,
     onChangeStart,
     onChangeEnd,
-    startPlaceholder = "start date",
-    endPlaceholder = "end date",
-    className = "",
+    startPlaceholder = 'start date',
+    endPlaceholder = 'end date',
+    className = '',
 }) {
     return (
         <InputGroup className={className}>
@@ -39,8 +39,16 @@ export default function DateRangePicker({
                 timeFormat={false}
                 closeOnSelect={true}
                 placeholder={startPlaceholder}
-                isValidDate={(current) => !endDate || current.isSameOrBefore(moment(endDate), "day")}
-                onChange={(value) => onChangeStart(moment.isMoment(value) ? value.format("YYYY-MM-DD") : "")}
+                isValidDate={(current) =>
+                    !endDate || current.isSameOrBefore(moment(endDate), 'day')
+                }
+                onChange={(value) =>
+                    onChangeStart(
+                        moment.isMoment(value)
+                            ? value.format('YYYY-MM-DD')
+                            : '',
+                    )
+                }
             />
             <InputGroup.Text>to</InputGroup.Text>
             <DatetimeComponent
@@ -49,8 +57,17 @@ export default function DateRangePicker({
                 timeFormat={false}
                 closeOnSelect={true}
                 placeholder={endPlaceholder}
-                isValidDate={(current) => !startDate || current.isSameOrAfter(moment(startDate), "day")}
-                onChange={(value) => onChangeEnd(moment.isMoment(value) ? value.format("YYYY-MM-DD") : "")}
+                isValidDate={(current) =>
+                    !startDate ||
+                    current.isSameOrAfter(moment(startDate), 'day')
+                }
+                onChange={(value) =>
+                    onChangeEnd(
+                        moment.isMoment(value)
+                            ? value.format('YYYY-MM-DD')
+                            : '',
+                    )
+                }
             />
         </InputGroup>
     );

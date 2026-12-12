@@ -132,7 +132,11 @@ const FabricReceivingView = () => {
                                                             item.qty,
                                                         )}
                                                     </td>
-                                                    <td>{locationLabel(item.location)}</td>
+                                                    <td>
+                                                        {locationLabel(
+                                                            item.location,
+                                                        )}
+                                                    </td>
                                                     <td className="text-right">
                                                         <NumberFormat
                                                             displayType={'text'}

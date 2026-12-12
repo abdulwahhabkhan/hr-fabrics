@@ -1,20 +1,20 @@
-import React, { useState } from "react";
-import { Inertia, usePage } from "@/util/Inertia";
-import { usePrevious } from "react-use";
-import pickBy from "lodash/pickBy";
-import { Button, InputGroup } from "react-bootstrap";
-import Datetime from "react-datetime";
-import { settings } from "@/config/page-settings";
-import { useForm } from "react-hook-form";
-import "react-datetime/css/react-datetime.css";
-import { Icon } from "@iconify/react";
+import React, { useState } from 'react';
+import { Inertia, usePage } from '@/util/Inertia';
+import { usePrevious } from 'react-use';
+import pickBy from 'lodash/pickBy';
+import { Button, InputGroup } from 'react-bootstrap';
+import Datetime from 'react-datetime';
+import { settings } from '@/config/page-settings';
+import { useForm } from 'react-hook-form';
+import 'react-datetime/css/react-datetime.css';
+import { Icon } from '@iconify/react';
 
 export default () => {
     const { filters } = usePage().props;
     const DatetimeComponent = Datetime.default ? Datetime.default : Datetime;
     const [values, setValues] = useState({
-        start_date: filters.start_date || "",
-        end_date: filters.end_date || "",
+        start_date: filters.start_date || '',
+        end_date: filters.end_date || '',
     });
 
     const prevValues = usePrevious(values);
@@ -29,8 +29,8 @@ export default () => {
 
     function reset() {
         setValues({
-            start_date: "",
-            end_date: "",
+            start_date: '',
+            end_date: '',
         });
     }
 
@@ -63,7 +63,9 @@ export default () => {
 
     function doSearch(e) {
         e.preventDefault();
-        const query = Object.keys(pickBy(values)).length ? pickBy(values) : { remember: "forget" };
+        const query = Object.keys(pickBy(values)).length
+            ? pickBy(values)
+            : { remember: 'forget' };
         Inertia.get(window.location.pathname, query, {
             replace: true,
             preserveState: true,
@@ -80,12 +82,12 @@ export default () => {
                         onChange={(e) =>
                             setValues((values) => ({
                                 ...values,
-                                start_date: e.format("YYYY-MM-DD"),
+                                start_date: e.format('YYYY-MM-DD'),
                             }))
                         }
                         closeOnSelect={true}
-                        inputProps={{ name: "start_date" }}
-                        placeholder={"start date"}
+                        inputProps={{ name: 'start_date' }}
+                        placeholder={'start date'}
                         timeFormat={false}
                     />
 
@@ -95,17 +97,17 @@ export default () => {
                         onChange={(e) =>
                             setValues((values) => ({
                                 ...values,
-                                end_date: e.format("YYYY-MM-DD"),
+                                end_date: e.format('YYYY-MM-DD'),
                             }))
                         }
                         closeOnSelect={true}
-                        inputProps={{ name: "end_date" }}
-                        placeholder={"end date"}
+                        inputProps={{ name: 'end_date' }}
+                        placeholder={'end date'}
                         timeFormat={false}
                     />
 
                     <Button variant="outline-primary" onClick={doSearch}>
-                        <Icon icon={"andrsrxn:database-search"} />
+                        <Icon icon={'andrsrxn:database-search'} />
                         &nbsp;View Report
                     </Button>
                 </InputGroup>

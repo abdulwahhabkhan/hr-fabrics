@@ -22,7 +22,10 @@ const Customers = () => {
                 description={meta?.total ? `${meta.total} total` : undefined}
                 buttons={
                     canAdd && (
-                        <InertiaLink href={customersRoutes.create()} className="btn btn-sm btn-theme">
+                        <InertiaLink
+                            href={customersRoutes.create()}
+                            className="btn btn-sm btn-theme"
+                        >
                             <Icon icon="solar:add-bold-duotone" /> New customer
                         </InertiaLink>
                     )
@@ -37,7 +40,9 @@ const Customers = () => {
                 <Panel className="hf-table-panel">
                     <PanelBody>
                         <CustomerTable customers={data} canUpdate={canUpdate} />
-                        {data.length === 0 && <NoData label="No customers found." />}
+                        {data.length === 0 && (
+                            <NoData label="No customers found." />
+                        )}
                         <PaginationFull meta={meta} />
                     </PanelBody>
                 </Panel>

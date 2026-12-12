@@ -115,9 +115,7 @@ export default function PurchaseReturnTable({ returns: rows }) {
                                                 {can.inventory && (
                                                     <InertiaInventoryAction
                                                         target="_blank"
-                                                        href={por.inventory(
-                                                            id,
-                                                        )}
+                                                        href={por.inventory(id)}
                                                     />
                                                 )}
                                                 {can.unlock && (

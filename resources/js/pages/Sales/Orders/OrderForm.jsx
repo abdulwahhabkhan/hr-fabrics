@@ -374,7 +374,9 @@ const OrderForm = () => {
                                                     {getSOUnit(unit, size)}
                                                 </td>
                                                 <td>
-                                                    <StockLocationBadge location={location} />
+                                                    <StockLocationBadge
+                                                        location={location}
+                                                    />
                                                 </td>
                                                 <td className="num text-end hf-mono">
                                                     {qty}

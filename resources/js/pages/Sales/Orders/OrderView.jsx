@@ -114,7 +114,9 @@ const OrderView = () => {
                             <div className="hidden-print">
                                 {order.status === ORDER_CLOSED && (
                                     <div className="my-1">
-                                        <OrderAllocation allocation={order.allocation} />
+                                        <OrderAllocation
+                                            allocation={order.allocation}
+                                        />
                                     </div>
                                 )}
                                 <div className="small">
@@ -214,7 +216,10 @@ const OrderView = () => {
                                                         </span>
                                                         {item.location && (
                                                             <small className="hidden-print text-muted ms-2">
-                                                                · {locationLabel(item.location)}
+                                                                ·{' '}
+                                                                {locationLabel(
+                                                                    item.location,
+                                                                )}
                                                             </small>
                                                         )}
                                                     </td>

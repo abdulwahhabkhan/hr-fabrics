@@ -17,11 +17,7 @@ function Amount({ value }) {
     return <NumberFormat displayType="text" value={value} thousandSeparator />;
 }
 
-export default function JournalTable({
-    vouchers,
-    canView,
-    onAttachment,
-}) {
+export default function JournalTable({ vouchers, canView, onAttachment }) {
     return (
         <div className="table-responsive">
             <table className="table table-hover align-middle mb-0 hf-list-table hf-journal-table">

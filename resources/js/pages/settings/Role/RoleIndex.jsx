@@ -20,41 +20,61 @@ const Roles = () => {
             <PageHeader title="Roles List" />
             <PageContent>
                 <Panel>
-                    <PanelHeader heading={"Roles List"} buttons={(
-                        <>
-                            <InertiaLink href={rolesRoutes.create()} className="btn btn-xs  btn-primary">
-                                <Icon icon={"solar:add-bold-duotone"} /> Create Role
-                            </InertiaLink>
-                        </>
-                    )} />
+                    <PanelHeader
+                        heading={'Roles List'}
+                        buttons={
+                            <>
+                                <InertiaLink
+                                    href={rolesRoutes.create()}
+                                    className="btn btn-xs  btn-primary"
+                                >
+                                    <Icon icon={'solar:add-bold-duotone'} />{' '}
+                                    Create Role
+                                </InertiaLink>
+                            </>
+                        }
+                    />
                     <PanelBody>
                         <SearchFilter />
-                        <div className={"table-responsive"}>
-                            <table className={"table table-bordered"}>
+                        <div className={'table-responsive'}>
+                            <table className={'table table-bordered'}>
                                 <thead>
-                                <tr>
-                                    <th className="w-1">Sr</th>
-                                    <th>Role Name</th>
-                                    <th className="w-1">Actions</th>
-                                </tr>
+                                    <tr>
+                                        <th className="w-1">Sr</th>
+                                        <th>Role Name</th>
+                                        <th className="w-1">Actions</th>
+                                    </tr>
                                 </thead>
                                 <tbody>
-                                {data.map(({ id, name, updated_at }, index) => {
-                                    return (
-                                        <tr key={id}>
-                                            <td>{index + 1}</td>
-                                            <td>{name}</td>
+                                    {data.map(
+                                        ({ id, name, updated_at }, index) => {
+                                            return (
+                                                <tr key={id}>
+                                                    <td>{index + 1}</td>
+                                                    <td>{name}</td>
 
-                                            <td className={"actions"}>
-                                                <InertiaEdit href={rolesRoutes.edit(id)} />
-                                                <Delete action={rolesRoutes.destroy} id={id} />
-                                            </td>
-                                        </tr>
-                                    );
-                                })}
+                                                    <td className={'actions'}>
+                                                        <InertiaEdit
+                                                            href={rolesRoutes.edit(
+                                                                id,
+                                                            )}
+                                                        />
+                                                        <Delete
+                                                            action={
+                                                                rolesRoutes.destroy
+                                                            }
+                                                            id={id}
+                                                        />
+                                                    </td>
+                                                </tr>
+                                            );
+                                        },
+                                    )}
                                 </tbody>
                             </table>
-                            {data.length === 0 && (<NoData label="No roles found." />)}
+                            {data.length === 0 && (
+                                <NoData label="No roles found." />
+                            )}
                         </div>
                         <Pagination links={links} />
                     </PanelBody>

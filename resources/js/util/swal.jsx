@@ -20,13 +20,13 @@ const swalButtons = (confirmStyle, cancelStyle) => ({
  * @returns {Promise<import('sweetalert2').SweetAlertResult>}
  */
 export const confirmSwal = ({
-    title = "Are you sure?",
-    text = "",
-    icon = "warning",
-    confirmButtonText = "Proceed",
-    cancelButtonText = "Cancel",
-    confirmButtonStyle = "warning",
-    cancelButtonStyle = "white",
+    title = 'Are you sure?',
+    text = '',
+    icon = 'warning',
+    confirmButtonText = 'Proceed',
+    cancelButtonText = 'Cancel',
+    confirmButtonStyle = 'warning',
+    cancelButtonStyle = 'white',
 } = {}) =>
     ReactSwal.fire({
         theme: 'bootstrap-5',
@@ -49,24 +49,29 @@ export const confirmSwal = ({
  * @param {() => Promise<any>} [options.onConfirm]
  * @returns {Promise<import('sweetalert2').SweetAlertResult>}
  */
-export const confirmDelete = ({ text = "You will not be able to recover this resource!", onConfirm } = {}) =>
+export const confirmDelete = ({
+    text = 'You will not be able to recover this resource!',
+    onConfirm,
+} = {}) =>
     ReactSwal.fire({
         theme: 'bootstrap-5',
-        title: "Are you sure?",
+        title: 'Are you sure?',
         text,
-        icon: "warning",
+        icon: 'warning',
         showCancelButton: true,
-        confirmButtonText: "Delete",
-        cancelButtonText: "Cancel",
+        confirmButtonText: 'Delete',
+        cancelButtonText: 'Cancel',
         showLoaderOnConfirm: !!onConfirm,
         allowOutsideClick: () => !ReactSwal.isLoading(),
-        ...swalButtons("danger", "white"),
+        ...swalButtons('danger', 'white'),
         preConfirm: onConfirm
             ? async () => {
                   try {
                       await onConfirm();
                   } catch (error) {
-                      ReactSwal.showValidationMessage("Something went wrong, please try again.");
+                      ReactSwal.showValidationMessage(
+                          'Something went wrong, please try again.',
+                      );
                   }
               }
             : undefined,

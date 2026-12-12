@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from "react";
-import { usePage } from "@/util/Inertia";
-import TopMenuNavList from "./top-menu-nav-list.jsx";
-import menus from "./menu.jsx";
+import React, { useEffect, useState } from 'react';
+import { usePage } from '@/util/Inertia';
+import TopMenuNavList from './top-menu-nav-list.jsx';
+import menus from './menu.jsx';
 
 function TopMenuNav() {
     const [active, setActive] = useState(-1);

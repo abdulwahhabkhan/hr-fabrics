@@ -28,7 +28,11 @@ const redirectWhenPasswordConfirmRequired = (httpResponse) => {
 
 const StatusBadge = ({ enabled }) => (
     <span className={`hf-pill ${enabled ? 'tone-green' : 'tone-red'} ms-2`}>
-        <Icon icon={enabled ? 'solar:check-circle-bold' : 'solar:close-circle-bold'} />
+        <Icon
+            icon={
+                enabled ? 'solar:check-circle-bold' : 'solar:close-circle-bold'
+            }
+        />
         {enabled ? 'Enabled' : 'Disabled'}
     </span>
 );
@@ -41,7 +45,9 @@ const passwordStrength = (password) => {
         return 0;
     }
 
-    const varietyCount = [/[a-z]/, /[A-Z]/, /\d/, /[^A-Za-z0-9]/].filter((pattern) => pattern.test(password)).length;
+    const varietyCount = [/[a-z]/, /[A-Z]/, /\d/, /[^A-Za-z0-9]/].filter(
+        (pattern) => pattern.test(password),
+    ).length;
     let score = Math.min(varietyCount, 3);
 
     if (password.length >= 12) {
@@ -62,10 +68,15 @@ const StrengthMeter = ({ password }) => {
         <div className={`hf-settings-strength is-${score}`}>
             <div className="hf-settings-strength__bars">
                 {[1, 2, 3, 4].map((bar) => (
-                    <span key={bar} className={bar <= score ? 'is-filled' : undefined} />
+                    <span
+                        key={bar}
+                        className={bar <= score ? 'is-filled' : undefined}
+                    />
                 ))}
             </div>
-            <span className="hf-settings-strength__label">{strengthLabels[score]}</span>
+            <span className="hf-settings-strength__label">
+                {strengthLabels[score]}
+            </span>
         </div>
     );
 };
@@ -75,7 +86,13 @@ const PasswordInput = React.forwardRef(({ id, isInvalid, ...rest }, ref) => {
 
     return (
         <div className="hf-settings-password">
-            <Form.Control ref={ref} id={id} type={visible ? 'text' : 'password'} isInvalid={isInvalid} {...rest} />
+            <Form.Control
+                ref={ref}
+                id={id}
+                type={visible ? 'text' : 'password'}
+                isInvalid={isInvalid}
+                {...rest}
+            />
             <button
                 type="button"
                 className="hf-settings-password__toggle"
@@ -83,7 +100,13 @@ const PasswordInput = React.forwardRef(({ id, isInvalid, ...rest }, ref) => {
                 aria-label={visible ? 'Hide password' : 'Show password'}
                 aria-controls={id}
             >
-                <Icon icon={visible ? 'solar:eye-closed-bold-duotone' : 'solar:eye-bold-duotone'} />
+                <Icon
+                    icon={
+                        visible
+                            ? 'solar:eye-closed-bold-duotone'
+                            : 'solar:eye-bold-duotone'
+                    }
+                />
             </button>
         </div>
     );
@@ -101,7 +124,12 @@ const CopyButton = ({ text, label = 'Copy' }) => {
 
     return (
         <button type="button" className="btn btn-white" onClick={copy}>
-            <Icon icon={copied ? 'solar:check-read-bold' : 'solar:copy-bold-duotone'} className="me-1" />
+            <Icon
+                icon={
+                    copied ? 'solar:check-read-bold' : 'solar:copy-bold-duotone'
+                }
+                className="me-1"
+            />
             {copied ? 'Copied' : label}
         </button>
     );
@@ -110,7 +138,15 @@ const CopyButton = ({ text, label = 'Copy' }) => {
 const UpdatePasswordSection = () => {
     const currentPasswordInput = useRef(null);
     const passwordInput = useRef(null);
-    const { data, setData, put, processing, errors, reset, recentlySuccessful } = useForm({
+    const {
+        data,
+        setData,
+        put,
+        processing,
+        errors,
+        reset,
+        recentlySuccessful,
+    } = useForm({
         current_password: '',
         password: '',
         password_confirmation: '',
@@ -148,7 +184,9 @@ const UpdatePasswordSection = () => {
                 onChange={(e) => setData(name, e.target.value)}
             />
             {name === 'password' && <StrengthMeter password={data.password} />}
-            {errors[name] && <div className="invalid-feedback d-block">{errors[name]}</div>}
+            {errors[name] && (
+                <div className="invalid-feedback d-block">{errors[name]}</div>
+            )}
         </FormField>
     );
 
@@ -161,14 +199,33 @@ const UpdatePasswordSection = () => {
             />
 
             <form onSubmit={submit} className="hf-settings-fields">
-                {field('current_password', 'Current password', currentPasswordInput, 'current-password')}
+                {field(
+                    'current_password',
+                    'Current password',
+                    currentPasswordInput,
+                    'current-password',
+                )}
                 <div className="hf-settings-grid">
-                    {field('password', 'New password', passwordInput, 'new-password')}
-                    {field('password_confirmation', 'Confirm password', null, 'new-password')}
+                    {field(
+                        'password',
+                        'New password',
+                        passwordInput,
+                        'new-password',
+                    )}
+                    {field(
+                        'password_confirmation',
+                        'Confirm password',
+                        null,
+                        'new-password',
+                    )}
                 </div>
 
                 <div className="hf-settings-actions">
-                    <LoadingButton type="submit" variant="theme" processing={processing}>
+                    <LoadingButton
+                        type="submit"
+                        variant="theme"
+                        processing={processing}
+                    >
                         Save password
                     </LoadingButton>
                     {recentlySuccessful && (
@@ -206,8 +263,10 @@ const TwoFactorSection = ({ initialEnabled }) => {
                         setQr(response);
                         setSetupOpen(true);
                         http.get(twoFactor.secretKey().url, {
-                            onSuccess: (keyResponse) => setSecretKey(keyResponse.secretKey),
-                            onHttpException: redirectWhenPasswordConfirmRequired,
+                            onSuccess: (keyResponse) =>
+                                setSecretKey(keyResponse.secretKey),
+                            onHttpException:
+                                redirectWhenPasswordConfirmRequired,
                         });
                     },
                     onHttpException: redirectWhenPasswordConfirmRequired,
@@ -269,15 +328,23 @@ const TwoFactorSection = ({ initialEnabled }) => {
                     <div className="hf-settings-callout tone-warning">
                         <Icon icon="solar:shield-warning-bold-duotone" />
                         <div>
-                            <div className="hf-settings-callout__title">Your account is protected by a password only</div>
+                            <div className="hf-settings-callout__title">
+                                Your account is protected by a password only
+                            </div>
                             <div className="hf-settings-callout__desc">
-                                When enabled, you will be prompted for a secure code during login. The code
-                                comes from a TOTP app on your phone, such as Google Authenticator or 1Password.
+                                When enabled, you will be prompted for a secure
+                                code during login. The code comes from a TOTP
+                                app on your phone, such as Google Authenticator
+                                or 1Password.
                             </div>
                         </div>
                     </div>
                     <div className="hf-settings-actions">
-                        <LoadingButton variant="theme" processing={http.processing} onClick={startSetup}>
+                        <LoadingButton
+                            variant="theme"
+                            processing={http.processing}
+                            onClick={startSetup}
+                        >
                             Enable 2FA
                         </LoadingButton>
                     </div>
@@ -288,25 +355,42 @@ const TwoFactorSection = ({ initialEnabled }) => {
                 <form onSubmit={confirm} className="hf-settings-fields">
                     <ol className="hf-settings-steps">
                         <li>
-                            <div className="hf-settings-steps__title">Scan the QR code</div>
+                            <div className="hf-settings-steps__title">
+                                Scan the QR code
+                            </div>
                             <div className="hf-settings-steps__desc">
                                 Open your authenticator app and scan this code.
                             </div>
                             <div className="hf-settings-setup">
-                                <div className="hf-settings-qr" dangerouslySetInnerHTML={{ __html: qr.svg }} />
+                                <div
+                                    className="hf-settings-qr"
+                                    dangerouslySetInnerHTML={{ __html: qr.svg }}
+                                />
                                 {secretKey && (
                                     <div className="hf-settings-secret">
-                                        <div className="hf-settings-secret__label">Can't scan? Enter this key</div>
+                                        <div className="hf-settings-secret__label">
+                                            Can't scan? Enter this key
+                                        </div>
                                         <code>{secretKey}</code>
-                                        <CopyButton text={secretKey} label="Copy key" />
+                                        <CopyButton
+                                            text={secretKey}
+                                            label="Copy key"
+                                        />
                                     </div>
                                 )}
                             </div>
                         </li>
                         <li>
-                            <div className="hf-settings-steps__title">Enter the 6-digit code</div>
-                            <div className="hf-settings-steps__desc">Type the code your app generates to confirm.</div>
-                            <FormField label="Authentication code" htmlFor="code">
+                            <div className="hf-settings-steps__title">
+                                Enter the 6-digit code
+                            </div>
+                            <div className="hf-settings-steps__desc">
+                                Type the code your app generates to confirm.
+                            </div>
+                            <FormField
+                                label="Authentication code"
+                                htmlFor="code"
+                            >
                                 <Form.Control
                                     id="code"
                                     className="hf-settings-otp"
@@ -317,14 +401,27 @@ const TwoFactorSection = ({ initialEnabled }) => {
                                     autoFocus
                                     isInvalid={Boolean(http.errors.code)}
                                     value={http.data.code}
-                                    onChange={(e) => http.setData('code', e.target.value.replace(/\D/g, ''))}
+                                    onChange={(e) =>
+                                        http.setData(
+                                            'code',
+                                            e.target.value.replace(/\D/g, ''),
+                                        )
+                                    }
                                 />
-                                {http.errors.code && <div className="invalid-feedback d-block">{http.errors.code}</div>}
+                                {http.errors.code && (
+                                    <div className="invalid-feedback d-block">
+                                        {http.errors.code}
+                                    </div>
+                                )}
                             </FormField>
                         </li>
                     </ol>
                     <div className="hf-settings-actions">
-                        <button type="button" className="btn btn-white" onClick={cancelSetup}>
+                        <button
+                            type="button"
+                            className="btn btn-white"
+                            onClick={cancelSetup}
+                        >
                             Cancel
                         </button>
                         <LoadingButton
@@ -344,9 +441,12 @@ const TwoFactorSection = ({ initialEnabled }) => {
                     <div className="hf-settings-callout tone-success">
                         <Icon icon="solar:shield-check-bold-duotone" />
                         <div>
-                            <div className="hf-settings-callout__title">Two-factor authentication is on</div>
+                            <div className="hf-settings-callout__title">
+                                Two-factor authentication is on
+                            </div>
                             <div className="hf-settings-callout__desc">
-                                You will be asked for a code from your authenticator app each time you sign in.
+                                You will be asked for a code from your
+                                authenticator app each time you sign in.
                             </div>
                         </div>
                     </div>
@@ -355,10 +455,13 @@ const TwoFactorSection = ({ initialEnabled }) => {
                         <div className="hf-settings-card__head">
                             <Icon icon="solar:key-square-2-bold-duotone" />
                             <div>
-                                <div className="hf-settings-card__title">Recovery codes</div>
+                                <div className="hf-settings-card__title">
+                                    Recovery codes
+                                </div>
                                 <div className="hf-settings-card__desc">
-                                    Use one to sign in if you lose your 2FA device. Each code works once —
-                                    store them in a secure password manager.
+                                    Use one to sign in if you lose your 2FA
+                                    device. Each code works once — store them in
+                                    a secure password manager.
                                 </div>
                             </div>
                         </div>
@@ -374,7 +477,10 @@ const TwoFactorSection = ({ initialEnabled }) => {
                         <div className="hf-settings-actions">
                             {recoveryCodes ? (
                                 <>
-                                    <CopyButton text={recoveryCodes.join('\n')} label="Copy codes" />
+                                    <CopyButton
+                                        text={recoveryCodes.join('\n')}
+                                        label="Copy codes"
+                                    />
                                     <LoadingButton
                                         variant="white"
                                         processing={http.processing}
@@ -404,10 +510,19 @@ const TwoFactorSection = ({ initialEnabled }) => {
 
                     <div className="hf-settings-danger">
                         <div>
-                            <div className="hf-settings-danger__title">Disable two-factor authentication</div>
-                            <div className="hf-settings-danger__desc">Your account will be protected by a password only.</div>
+                            <div className="hf-settings-danger__title">
+                                Disable two-factor authentication
+                            </div>
+                            <div className="hf-settings-danger__desc">
+                                Your account will be protected by a password
+                                only.
+                            </div>
                         </div>
-                        <LoadingButton variant="danger" processing={http.processing} onClick={disable}>
+                        <LoadingButton
+                            variant="danger"
+                            processing={http.processing}
+                            onClick={disable}
+                        >
                             Disable 2FA
                         </LoadingButton>
                     </div>
@@ -462,10 +577,16 @@ const PasskeysSection = ({ passkeys }) => {
                             <li key={item.id}>
                                 <Icon icon="solar:key-minimalistic-bold-duotone" />
                                 <div className="hf-settings-list__meta">
-                                    <div className="hf-settings-list__title">{item.name}</div>
+                                    <div className="hf-settings-list__title">
+                                        {item.name}
+                                    </div>
                                     <div className="hf-settings-list__desc">
-                                        {item.authenticator && <>{item.authenticator} · </>}
-                                        {item.last_used_at_diff ? `Last used ${item.last_used_at_diff}` : 'Never used'}
+                                        {item.authenticator && (
+                                            <>{item.authenticator} · </>
+                                        )}
+                                        {item.last_used_at_diff
+                                            ? `Last used ${item.last_used_at_diff}`
+                                            : 'Never used'}
                                     </div>
                                 </div>
                                 <LoadingButton
@@ -481,7 +602,9 @@ const PasskeysSection = ({ passkeys }) => {
                         ))}
                     </ul>
                 ) : (
-                    <p className="hf-settings-text">No passkeys registered yet.</p>
+                    <p className="hf-settings-text">
+                        No passkeys registered yet.
+                    </p>
                 )}
 
                 {canAddPasskey ? (
@@ -493,16 +616,27 @@ const PasskeysSection = ({ passkeys }) => {
                                 onChange={(e) => setName(e.target.value)}
                                 placeholder="e.g. MacBook Pro"
                             />
-                            {registerError && <div className="invalid-feedback d-block">{registerError}</div>}
+                            {registerError && (
+                                <div className="invalid-feedback d-block">
+                                    {registerError}
+                                </div>
+                            )}
                         </FormField>
                         <div className="hf-settings-actions mt-3">
-                            <LoadingButton type="submit" variant="theme" disabled={!name} processing={registering}>
+                            <LoadingButton
+                                type="submit"
+                                variant="theme"
+                                disabled={!name}
+                                processing={registering}
+                            >
                                 Add passkey
                             </LoadingButton>
                         </div>
                     </form>
                 ) : (
-                    <p className="hf-settings-text">Passkeys are not supported in this browser.</p>
+                    <p className="hf-settings-text">
+                        Passkeys are not supported in this browser.
+                    </p>
                 )}
             </div>
         </section>
@@ -510,14 +644,21 @@ const PasskeysSection = ({ passkeys }) => {
 };
 
 const Security = () => {
-    const { canManageTwoFactor, twoFactorEnabled, canManagePasskeys, passkeys } = usePage().props;
+    const {
+        canManageTwoFactor,
+        twoFactorEnabled,
+        canManagePasskeys,
+        passkeys,
+    } = usePage().props;
 
     return (
         <>
             <Head title="Security settings" />
 
             <UpdatePasswordSection />
-            {canManageTwoFactor && <TwoFactorSection initialEnabled={twoFactorEnabled} />}
+            {canManageTwoFactor && (
+                <TwoFactorSection initialEnabled={twoFactorEnabled} />
+            )}
             {canManagePasskeys && <PasskeysSection passkeys={passkeys} />}
         </>
     );

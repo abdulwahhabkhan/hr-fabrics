@@ -323,7 +323,9 @@ const ReturnForm = () => {
                                                 )}
                                             </td>
                                             <td>
-                                                <StockLocationBadge location={row.location} />
+                                                <StockLocationBadge
+                                                    location={row.location}
+                                                />
                                             </td>
                                             <td className="num text-end hf-mono">
                                                 <NumberFormat

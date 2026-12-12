@@ -21,7 +21,12 @@ const uploadErrorMessage = (error) => {
 
     const validationMessage = Object.values(data?.errors ?? {}).flat()[0];
 
-    return validationMessage ?? data?.message ?? error?.message ?? 'The file could not be uploaded.';
+    return (
+        validationMessage ??
+        data?.message ??
+        error?.message ??
+        'The file could not be uploaded.'
+    );
 };
 
 const notifyUploadError = (error) => {

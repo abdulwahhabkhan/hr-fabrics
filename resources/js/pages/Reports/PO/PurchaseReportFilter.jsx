@@ -1,37 +1,37 @@
-import React, { useEffect, useState } from "react";
-import { Inertia, usePage } from "@/util/Inertia";
-import { usePrevious } from "react-use";
-import pickBy from "lodash/pickBy";
-import { FormControl, FormSelect, InputGroup } from "react-bootstrap";
-import { UNIT_BOX, UNIT_THAAN } from "@/util/util";
-import FilterButton from "@/components/button/FilterButton.jsx";
+import React, { useEffect, useState } from 'react';
+import { Inertia, usePage } from '@/util/Inertia';
+import { usePrevious } from 'react-use';
+import pickBy from 'lodash/pickBy';
+import { FormControl, FormSelect, InputGroup } from 'react-bootstrap';
+import { UNIT_BOX, UNIT_THAAN } from '@/util/util';
+import FilterButton from '@/components/button/FilterButton.jsx';
 
 export default () => {
     const { filters } = usePage().props;
 
     const [values, setValues] = useState({
-        supplier_name: filters.supplier_name || "",
-        bill_no: filters.bill_no || "",
-        bilti_no: filters.bilti_no || "",
-        product_name: filters.product_name || "",
-        finish: filters.finish || "",
-        invoice_no: filters.invoice_no || "",
-        type: filters.type || "",
-        thaan: filters.thaan || "",
+        supplier_name: filters.supplier_name || '',
+        bill_no: filters.bill_no || '',
+        bilti_no: filters.bilti_no || '',
+        product_name: filters.product_name || '',
+        finish: filters.finish || '',
+        invoice_no: filters.invoice_no || '',
+        type: filters.type || '',
+        thaan: filters.thaan || '',
     });
 
     const prevValues = usePrevious(values);
 
     function reset() {
         setValues({
-            supplier_name: "",
-            invoice_no: "",
-            type: "",
-            thaan: "",
-            bill_no: "",
-            bilti_no: "",
-            finish: "",
-            product_name: "",
+            supplier_name: '',
+            invoice_no: '',
+            type: '',
+            thaan: '',
+            bill_no: '',
+            bilti_no: '',
+            finish: '',
+            product_name: '',
         });
     }
 
@@ -40,13 +40,16 @@ export default () => {
         if (prevValues) {
             const { cancel, token } = axios.CancelToken.source();
             const timeOutId = setTimeout(() => {
-                const query = Object.keys(pickBy(values)).length ? pickBy(values) : { remember: "forget" };
+                const query = Object.keys(pickBy(values)).length
+                    ? pickBy(values)
+                    : { remember: 'forget' };
                 Inertia.get(window.location.pathname, query, {
                     replace: true,
                     preserveState: true,
                 });
             }, 500);
-            return () => cancel("No longer latest query") || clearTimeout(timeOutId);
+            return () =>
+                cancel('No longer latest query') || clearTimeout(timeOutId);
         }
     }, [values]);
 
@@ -62,7 +65,9 @@ export default () => {
 
     function doSearch(e) {
         e.preventDefault();
-        const query = Object.keys(pickBy(values)).length ? pickBy(values) : { remember: "forget" };
+        const query = Object.keys(pickBy(values)).length
+            ? pickBy(values)
+            : { remember: 'forget' };
         Inertia.get(window.location.pathname, query, {
             replace: true,
             preserveState: true,
@@ -76,7 +81,7 @@ export default () => {
                     <FormControl
                         placeholder="invoice no"
                         type="text"
-                        name={"invoice_no"}
+                        name={'invoice_no'}
                         className="input-150"
                         autoComplete="off"
                         value={values.invoice_no}
@@ -85,7 +90,7 @@ export default () => {
                     <FormControl
                         placeholder="bilti no"
                         type="text"
-                        name={"bilti_no"}
+                        name={'bilti_no'}
                         className="input-150"
                         autoComplete="off"
                         value={values.bilti_no}
@@ -94,7 +99,7 @@ export default () => {
                     <FormControl
                         placeholder="bill no"
                         type="text"
-                        name={"bill_no"}
+                        name={'bill_no'}
                         className="input-150"
                         autoComplete="off"
                         value={values.bill_no}
@@ -103,7 +108,7 @@ export default () => {
                     <FormControl
                         placeholder="product"
                         type="text"
-                        name={"product_name"}
+                        name={'product_name'}
                         autoComplete="off"
                         value={values.product_name}
                         onChange={handleChange}
@@ -112,20 +117,20 @@ export default () => {
                     <FormControl
                         placeholder="finish"
                         type="text"
-                        name={"finish"}
+                        name={'finish'}
                         className="input-white input-150"
                         autoComplete="off"
                         value={values.finish}
                         onChange={handleChange}
                     />
                     <FormSelect
-                        name={"type"}
+                        name={'type'}
                         className="input-150"
                         autoComplete="off"
                         value={values.type}
                         onChange={handleChange}
                     >
-                        <option value={""}>Type</option>
+                        <option value={''}>Type</option>
                         <option value={UNIT_BOX}>{UNIT_BOX}</option>
                         <option value={UNIT_THAAN}>{UNIT_THAAN}</option>
                     </FormSelect>

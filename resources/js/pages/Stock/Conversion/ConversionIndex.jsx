@@ -18,11 +18,19 @@ const ConversionIndex = () => {
             <Head title="Conversions" />
             <PageHeader
                 title="Conversions"
-                description={meta?.total ? `${meta.total} total` : 'Cut thaan stock into suits or thaans of another length'}
+                description={
+                    meta?.total
+                        ? `${meta.total} total`
+                        : 'Cut thaan stock into suits or thaans of another length'
+                }
                 buttons={
                     canAdd && (
-                        <InertiaLink href={conversions.create()} className="btn btn-sm btn-theme">
-                            <Icon icon="solar:add-bold-duotone" /> New Conversion
+                        <InertiaLink
+                            href={conversions.create()}
+                            className="btn btn-sm btn-theme"
+                        >
+                            <Icon icon="solar:add-bold-duotone" /> New
+                            Conversion
                         </InertiaLink>
                     )
                 }
@@ -36,7 +44,9 @@ const ConversionIndex = () => {
                 <Panel className="hf-table-panel">
                     <PanelBody>
                         <ConversionTable items={data} />
-                        {data.length === 0 && <NoData label="No conversions found." />}
+                        {data.length === 0 && (
+                            <NoData label="No conversions found." />
+                        )}
                         <PaginationFull meta={meta} />
                     </PanelBody>
                 </Panel>

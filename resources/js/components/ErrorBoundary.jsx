@@ -36,24 +36,45 @@ export default class ErrorBoundary extends React.Component {
         return (
             <Panel theme={'danger'} className={'m-3'}>
                 <div className="panel-heading bg-danger d-flex align-items-center">
-                    <Icon icon={'solar:danger-triangle-bold-duotone'} className={'me-2'} width={20} />
-                    <h4 className="panel-title mb-0 flex-grow-1">Something went wrong while showing this page</h4>
+                    <Icon
+                        icon={'solar:danger-triangle-bold-duotone'}
+                        className={'me-2'}
+                        width={20}
+                    />
+                    <h4 className="panel-title mb-0 flex-grow-1">
+                        Something went wrong while showing this page
+                    </h4>
                 </div>
                 <PanelBody>
                     <p className="mb-2">
-                        An unexpected error occurred. You can try again, reload the page, or go back.
+                        An unexpected error occurred. You can try again, reload
+                        the page, or go back.
                     </p>
                     {import.meta.env.DEV && (
-                        <pre className="small text-danger bg-light p-2 rounded mb-3">{String(error?.message ?? error)}</pre>
+                        <pre className="small text-danger bg-light p-2 rounded mb-3">
+                            {String(error?.message ?? error)}
+                        </pre>
                     )}
                     <div className="d-flex gap-2">
-                        <button type="button" className="btn btn-sm btn-theme" onClick={() => this.setState({ error: null })}>
+                        <button
+                            type="button"
+                            className="btn btn-sm btn-theme"
+                            onClick={() => this.setState({ error: null })}
+                        >
                             Try again
                         </button>
-                        <button type="button" className="btn btn-sm btn-white" onClick={() => window.location.reload()}>
+                        <button
+                            type="button"
+                            className="btn btn-sm btn-white"
+                            onClick={() => window.location.reload()}
+                        >
                             Reload page
                         </button>
-                        <button type="button" className="btn btn-sm btn-white" onClick={() => window.history.back()}>
+                        <button
+                            type="button"
+                            className="btn btn-sm btn-white"
+                            onClick={() => window.history.back()}
+                        >
                             Go back
                         </button>
                     </div>

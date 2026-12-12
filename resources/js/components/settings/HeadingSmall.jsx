@@ -15,7 +15,9 @@ export default function HeadingSmall({ title, description, badge, icon }) {
                     {title}
                     {badge}
                 </h3>
-                {description && <p className="hf-settings-heading__desc">{description}</p>}
+                {description && (
+                    <p className="hf-settings-heading__desc">{description}</p>
+                )}
             </div>
         </header>
     );

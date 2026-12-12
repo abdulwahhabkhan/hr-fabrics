@@ -7,7 +7,13 @@ class TopMenu extends React.Component {
         return (
             <PageSettings.Consumer>
                 {({ pageMobileTopMenu }) => (
-                    <div id="top-menu" className={"animate-fade-up app-top-menu " + (pageMobileTopMenu ? "d-block " : "")}>
+                    <div
+                        id="top-menu"
+                        className={
+                            'animate-fade-up app-top-menu ' +
+                            (pageMobileTopMenu ? 'd-block ' : '')
+                        }
+                    >
                         <TopMenuNav />
                     </div>
                 )}

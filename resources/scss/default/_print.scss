@@ -1,350 +1,361 @@
-
 .print-only {
-  display: none;
+    display: none;
 }
 
 /* Applied by DownloadPdf while capturing, so the PDF matches the printed page. */
 .pdf-export .hidden-print {
-  display: none !important;
+    display: none !important;
 }
 
 @page {
-  size: A4;
-  margin: 10mm;
+    size: A4;
+    margin: 10mm;
 }
 
 @media print {
-  /* Targets all the pages */
-  .page-break {
-    page-break-before: always;
-  }
-  body {
-    background-color: white;
-  }
-  .print-only {
-    display: table-row;
-  }
-  .app-with-top-menu.app-header-fixed {
-    padding-top: 0;
-  }
-  #header, #top-menu, .page-header, .hidden-print, .app-footer,
-  .hf-sidebar, .hf-mobile-bar, .hf-footer, .page-header-wrapper, .Toastify {
-    display: none !important;
-  }
-  .hf-app, .hf-main {
-    display: block;
-    min-height: auto;
-  }
-  .animate-fade-up {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-  }
-  .invoice {
-    border: 0 !important;
-    box-shadow: none !important;
-    padding: 0 !important;
-  }
-  .invoice .invoice-header {
-    display: flex !important;
-
-    & > div {
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-      background: white !important;
+    /* Targets all the pages */
+    .page-break {
+        page-break-before: always;
     }
-  }
-  .invoice-company {
-    .sub-title {
-      padding-right: 0;
+    body {
+        background-color: white;
     }
-  }
-  .app-content, .hf-app .app-content {
-    padding-right: 1cm;
-    padding-left: 2cm;
-    background: white !important;
-  }
-
-  .table-responsive {
-    overflow-x: inherit
-  }
-  .table {
-    page-break-before: auto;
-  }
-
-  .table > :not(caption) > * > * {
-    box-shadow: none;
-    background-color: white;
-  }
-  .table thead tr th {
-    border-bottom: 1px solid #565353;
-  }
-
-  .table tr, .invoice-price {
-    page-break-inside: avoid;
-    page-break-after: auto;
-  }
-
-  table {
-    --bs-table-border-color: #565353 !important;
-  }
-  .table > thead > tr > th {
-    background: transparent !important;
-  }
-  span.urdu {
-    font-size: 1.0em;
-    text-align: right;
-  }
-  .invoice .invoice-price {
-    background: transparent !important;
-    border: 1px solid #565353;
-  }
-  /* Browsers drop backgrounds when printing, so the light-on-dark total would vanish. */
-  .invoice .invoice-price .invoice-price-right {
-    color: #000 !important;
-    background: transparent !important;
-    border-inline-start: 1px solid #565353;
-    font-weight: 600;
-
-    small {
-      color: #333 !important;
-      opacity: 1;
+    .print-only {
+        display: table-row;
     }
-  }
-
-  /* Keep the contact block and QR together, at the same size as on screen. */
-  .invoice .invoice-note {
-    margin-top: 1rem;
-    align-items: center;
-    gap: 1.5rem;
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-  .invoice-contact-remark,
-  .invoice-contact-lead {
-    margin: 0 0 .375rem;
-    color: #333;
-  }
-  .invoice-contact-grid {
-    display: flex;
-    border: 1px solid #565353;
-    border-radius: .375rem;
-  }
-  .invoice-contact-item {
-    display: flex;
-    align-items: flex-start;
-    gap: .5rem;
-    padding: .5rem .625rem;
-    flex: 1 1 0;
-    color: #000;
-
-    & + .invoice-contact-item {
-      border-inline-start: 1px solid #565353;
+    .app-with-top-menu.app-header-fixed {
+        padding-top: 0;
     }
-    &.is-wide {
-      flex-grow: 2;
+    #header,
+    #top-menu,
+    .page-header,
+    .hidden-print,
+    .app-footer,
+    .hf-sidebar,
+    .hf-mobile-bar,
+    .hf-footer,
+    .page-header-wrapper,
+    .Toastify {
+        display: none !important;
     }
-    > .iconify {
-      flex-shrink: 0;
-      width: 1.25rem;
-      height: 1.25rem;
+    .hf-app,
+    .hf-main {
+        display: block;
+        min-height: auto;
     }
-    > div {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.35;
+    .animate-fade-up {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
     }
-    small {
-      font-size: .5625rem;
-      font-weight: 600;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      color: #333;
+    .invoice {
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
     }
-    span {
-      font-size: .75rem;
-      font-weight: 700;
-    }
-  }
-  .invoice-qr {
-    display: flex;
-    align-items: center;
-    gap: .75rem;
-    flex-shrink: 0;
-  }
-  .invoice-qr-frame {
-    width: 6.5rem;
-    height: 6.5rem;
-    flex-shrink: 0;
-    padding: .375rem;
-    border: 1px solid #565353;
-    border-radius: .375rem;
+    .invoice .invoice-header {
+        display: flex !important;
 
-    img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      max-width: none;
-      object-fit: contain;
-    }
-  }
-}
-@media print {
-  /* Gate pass: bordered quantity totals that survive background stripping. */
-  .invoice.gate-pass {
-    .table-invoice > tfoot > tr > td {
-      font-weight: 700;
-      border-top: 2px solid #000;
-      border-bottom: 2px solid #000;
-    }
-
-    .gate-pass-totals {
-      display: flex;
-      gap: 0;
-      margin-top: .75rem;
-      border: 1px solid #565353;
-      break-inside: avoid;
-      page-break-inside: avoid;
-    }
-
-    .gate-pass-total {
-      flex: 1 1 0;
-      display: flex;
-      flex-direction: column;
-      padding: .5rem .75rem;
-      color: #000;
-
-      & + .gate-pass-total {
-        border-inline-start: 1px solid #565353;
-      }
-
-      small {
-        font-size: .625rem;
-        font-weight: 600;
-        letter-spacing: .06em;
-        text-transform: uppercase;
-        color: #333;
-      }
-
-      span {
-        font-size: 1.125rem;
-        font-weight: 700;
-        font-variant-numeric: tabular-nums;
-      }
-
-      &.is-primary {
-        flex-grow: 1.4;
-        border-inline-start: 2px solid #000;
-
-        span {
-          font-size: 1.5rem;
+        & > div {
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+            background: white !important;
         }
-      }
     }
-  }
-}
-@media print {
-  /* Daily summary report: flat, high-contrast sections with side-by-side sale/return tables. */
-  .summary-report {
-    color: #000;
-    font-variant-numeric: tabular-nums;
+    .invoice-company {
+        .sub-title {
+            padding-right: 0;
+        }
+    }
+    .app-content,
+    .hf-app .app-content {
+        padding-right: 1cm;
+        padding-left: 2cm;
+        background: white !important;
+    }
 
-    .summary-report-print-title {
-      margin-bottom: .75rem;
-      padding-bottom: .375rem;
-      border-bottom: 2px solid #000;
+    .table-responsive {
+        overflow-x: inherit;
+    }
+    .table {
+        page-break-before: auto;
+    }
 
-      h1 {
-        margin: 0;
-        font-size: 1.125rem;
-        font-weight: 700;
-        color: #000;
-      }
+    .table > :not(caption) > * > * {
+        box-shadow: none;
+        background-color: white;
+    }
+    .table thead tr th {
+        border-bottom: 1px solid #565353;
+    }
 
-      div {
-        font-size: .75rem;
+    .table tr,
+    .invoice-price {
+        page-break-inside: avoid;
+        page-break-after: auto;
+    }
+
+    table {
+        --bs-table-border-color: #565353 !important;
+    }
+    .table > thead > tr > th {
+        background: transparent !important;
+    }
+    span.urdu {
+        font-size: 1em;
+        text-align: right;
+    }
+    .invoice .invoice-price {
+        background: transparent !important;
+        border: 1px solid #565353;
+    }
+    /* Browsers drop backgrounds when printing, so the light-on-dark total would vanish. */
+    .invoice .invoice-price .invoice-price-right {
+        color: #000 !important;
+        background: transparent !important;
+        border-inline-start: 1px solid #565353;
         font-weight: 600;
-      }
+
+        small {
+            color: #333 !important;
+            opacity: 1;
+        }
     }
 
-    .panel {
-      margin-bottom: .75rem;
-      border: 0 !important;
-      box-shadow: none !important;
-      background: transparent !important;
+    /* Keep the contact block and QR together, at the same size as on screen. */
+    .invoice .invoice-note {
+        margin-top: 1rem;
+        align-items: center;
+        gap: 1.5rem;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+    .invoice-contact-remark,
+    .invoice-contact-lead {
+        margin: 0 0 0.375rem;
+        color: #333;
+    }
+    .invoice-contact-grid {
+        display: flex;
+        border: 1px solid #565353;
+        border-radius: 0.375rem;
+    }
+    .invoice-contact-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.5rem;
+        padding: 0.5rem 0.625rem;
+        flex: 1 1 0;
+        color: #000;
 
-      > .panel-heading {
+        & + .invoice-contact-item {
+            border-inline-start: 1px solid #565353;
+        }
+        &.is-wide {
+            flex-grow: 2;
+        }
+        > .iconify {
+            flex-shrink: 0;
+            width: 1.25rem;
+            height: 1.25rem;
+        }
+        > div {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.35;
+        }
+        small {
+            font-size: 0.5625rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #333;
+        }
+        span {
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+    }
+    .invoice-qr {
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        padding: 0 0 .25rem;
-        margin-bottom: .5rem;
-        border-bottom: 1.5px solid #000 !important;
-        background: transparent !important;
+        gap: 0.75rem;
+        flex-shrink: 0;
+    }
+    .invoice-qr-frame {
+        width: 6.5rem;
+        height: 6.5rem;
+        flex-shrink: 0;
+        padding: 0.375rem;
+        border: 1px solid #565353;
+        border-radius: 0.375rem;
 
-        .panel-title {
-          font-size: .8125rem;
-          font-weight: 700;
-          color: #000;
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            max-width: none;
+            object-fit: contain;
+        }
+    }
+}
+@media print {
+    /* Gate pass: bordered quantity totals that survive background stripping. */
+    .invoice.gate-pass {
+        .table-invoice > tfoot > tr > td {
+            font-weight: 700;
+            border-top: 2px solid #000;
+            border-bottom: 2px solid #000;
         }
 
-        .btn {
-          padding: 0;
-          border: 0;
-          font-size: .8125rem;
-          font-weight: 700;
-          color: #000 !important;
-          background: transparent !important;
-
-          .iconify {
-            display: none;
-          }
+        .gate-pass-totals {
+            display: flex;
+            gap: 0;
+            margin-top: 0.75rem;
+            border: 1px solid #565353;
+            break-inside: avoid;
+            page-break-inside: avoid;
         }
-      }
 
-      > .panel-body {
-        padding: 0;
-      }
+        .gate-pass-total {
+            flex: 1 1 0;
+            display: flex;
+            flex-direction: column;
+            padding: 0.5rem 0.75rem;
+            color: #000;
+
+            & + .gate-pass-total {
+                border-inline-start: 1px solid #565353;
+            }
+
+            small {
+                font-size: 0.625rem;
+                font-weight: 600;
+                letter-spacing: 0.06em;
+                text-transform: uppercase;
+                color: #333;
+            }
+
+            span {
+                font-size: 1.125rem;
+                font-weight: 700;
+                font-variant-numeric: tabular-nums;
+            }
+
+            &.is-primary {
+                flex-grow: 1.4;
+                border-inline-start: 2px solid #000;
+
+                span {
+                    font-size: 1.5rem;
+                }
+            }
+        }
     }
-
-    .row > .col-lg-6 {
-      flex: 0 0 50%;
-      max-width: 50%;
-    }
-
-    .table {
-      margin-bottom: .5rem;
-      font-size: .6875rem;
-      color: #000;
-
-      > caption {
-        padding: 0 0 .25rem;
-        font-size: .6875rem;
-        font-weight: 700;
-        letter-spacing: .04em;
-        text-transform: uppercase;
+}
+@media print {
+    /* Daily summary report: flat, high-contrast sections with side-by-side sale/return tables. */
+    .summary-report {
         color: #000;
-      }
+        font-variant-numeric: tabular-nums;
 
-      > :not(caption) > * > * {
-        padding: .1875rem .375rem;
-        color: #000;
-      }
+        .summary-report-print-title {
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.375rem;
+            border-bottom: 2px solid #000;
 
-      tr.fw-bold > td, tr.fw-semibold > td {
-        border-top: 1.5px solid #000;
-      }
+            h1 {
+                margin: 0;
+                font-size: 1.125rem;
+                font-weight: 700;
+                color: #000;
+            }
+
+            div {
+                font-size: 0.75rem;
+                font-weight: 600;
+            }
+        }
+
+        .panel {
+            margin-bottom: 0.75rem;
+            border: 0 !important;
+            box-shadow: none !important;
+            background: transparent !important;
+
+            > .panel-heading {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 0 0 0.25rem;
+                margin-bottom: 0.5rem;
+                border-bottom: 1.5px solid #000 !important;
+                background: transparent !important;
+
+                .panel-title {
+                    font-size: 0.8125rem;
+                    font-weight: 700;
+                    color: #000;
+                }
+
+                .btn {
+                    padding: 0;
+                    border: 0;
+                    font-size: 0.8125rem;
+                    font-weight: 700;
+                    color: #000 !important;
+                    background: transparent !important;
+
+                    .iconify {
+                        display: none;
+                    }
+                }
+            }
+
+            > .panel-body {
+                padding: 0;
+            }
+        }
+
+        .row > .col-lg-6 {
+            flex: 0 0 50%;
+            max-width: 50%;
+        }
+
+        .table {
+            margin-bottom: 0.5rem;
+            font-size: 0.6875rem;
+            color: #000;
+
+            > caption {
+                padding: 0 0 0.25rem;
+                font-size: 0.6875rem;
+                font-weight: 700;
+                letter-spacing: 0.04em;
+                text-transform: uppercase;
+                color: #000;
+            }
+
+            > :not(caption) > * > * {
+                padding: 0.1875rem 0.375rem;
+                color: #000;
+            }
+
+            tr.fw-bold > td,
+            tr.fw-semibold > td {
+                border-top: 1.5px solid #000;
+            }
+        }
+
+        .summary-report-notes {
+            min-height: 4rem;
+            resize: none;
+            border: 1px solid #565353;
+            color: #000;
+
+            &::placeholder {
+                color: transparent;
+            }
+        }
     }
-
-    .summary-report-notes {
-      min-height: 4rem;
-      resize: none;
-      border: 1px solid #565353;
-      color: #000;
-
-      &::placeholder {
-        color: transparent;
-      }
-    }
-  }
 }

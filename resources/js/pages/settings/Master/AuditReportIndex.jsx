@@ -16,7 +16,10 @@ import master from '@/routes/settings/master';
 import auditReports from '@/routes/settings/master/audit-reports';
 
 function RunAuditControls({ today }) {
-    const { data, setData, post, processing } = useForm({ start_date: today, end_date: today });
+    const { data, setData, post, processing } = useForm({
+        start_date: today,
+        end_date: today,
+    });
 
     const submit = (event) => {
         event.preventDefault();
@@ -29,9 +32,16 @@ function RunAuditControls({ today }) {
                 today={today}
                 startDate={data.start_date}
                 endDate={data.end_date}
-                onChange={(start, end) => setData({ start_date: start, end_date: end })}
+                onChange={(start, end) =>
+                    setData({ start_date: start, end_date: end })
+                }
             />
-            <LoadingButton type="submit" variant="theme" processing={processing} disabled={!data.start_date || !data.end_date}>
+            <LoadingButton
+                type="submit"
+                variant="theme"
+                processing={processing}
+                disabled={!data.start_date || !data.end_date}
+            >
                 Run audit
             </LoadingButton>
         </form>
@@ -57,7 +67,10 @@ function ReportsTable({ reports }) {
                     {reports.map((report) => (
                         <tr key={report.id}>
                             <td className="hf-mono">
-                                <InertiaLink href={auditReports.show(report.id)} className="hf-link">
+                                <InertiaLink
+                                    href={auditReports.show(report.id)}
+                                    className="hf-link"
+                                >
                                     {report.id}
                                 </InertiaLink>
                             </td>
@@ -71,19 +84,31 @@ function ReportsTable({ reports }) {
                                 )}
                             </td>
                             <td>
-                                <AuditReportStatus count={report.issues_count} />
+                                <AuditReportStatus
+                                    count={report.issues_count}
+                                />
                             </td>
-                            <td className="num text-end hf-mono">{report.checked_count}</td>
-                            <td className="text-nowrap">{report.run_by ?? 'Console'}</td>
+                            <td className="num text-end hf-mono">
+                                {report.checked_count}
+                            </td>
+                            <td className="text-nowrap">
+                                {report.run_by ?? 'Console'}
+                            </td>
                             <td className="text-nowrap">
                                 <MomentFull date={report.created_at} />
                             </td>
                             <td className="text-end">
                                 <div className="hf-row-actions">
-                                    <InertiaLink href={auditReports.show(report.id)} className="btn btn-sm btn-white">
+                                    <InertiaLink
+                                        href={auditReports.show(report.id)}
+                                        className="btn btn-sm btn-white"
+                                    >
                                         View
                                     </InertiaLink>
-                                    <Delete action={auditReports.destroy} id={report.id} />
+                                    <Delete
+                                        action={auditReports.destroy}
+                                        id={report.id}
+                                    />
                                 </div>
                             </td>
                         </tr>
@@ -107,19 +132,29 @@ const AuditReportIndex = () => {
                 buttons={
                     <>
                         <RunAuditControls today={today} />
-                        <BackButton href={master.index()} label="Master Actions" />
+                        <BackButton
+                            href={master.index()}
+                            label="Master Actions"
+                        />
                     </>
                 }
             />
 
             <PageContent>
                 <ValidationErrors errors={errors} />
-                <div className="alert alert-info d-flex align-items-start gap-2" role="alert">
-                    <Icon icon="solar:info-circle-bold-duotone" className="fs-5 flex-shrink-0 mt-1" />
+                <div
+                    className="alert alert-info d-flex align-items-start gap-2"
+                    role="alert"
+                >
+                    <Icon
+                        icon="solar:info-circle-bold-duotone"
+                        className="fs-5 flex-shrink-0 mt-1"
+                    />
                     <span>
-                        Checks sales, sale returns, receivings and fabric purchases created in the range. Confirmed
-                        ones must have their inventory and ledger postings; open or reopened ones must have none. The
-                        result is stored.
+                        Checks sales, sale returns, receivings and fabric
+                        purchases created in the range. Confirmed ones must have
+                        their inventory and ledger postings; open or reopened
+                        ones must have none. The result is stored.
                     </span>
                 </div>
 
@@ -128,7 +163,10 @@ const AuditReportIndex = () => {
                     <PanelBody>
                         <ReportsTable reports={data} />
                         {data.length === 0 && (
-                            <NoData label="No audit reports yet." description="Run an audit above to see the result here." />
+                            <NoData
+                                label="No audit reports yet."
+                                description="Run an audit above to see the result here."
+                            />
                         )}
                         <PaginationFull meta={meta} />
                     </PanelBody>

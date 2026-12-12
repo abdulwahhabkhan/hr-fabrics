@@ -1,7 +1,13 @@
-import {InertiaLink} from "@/util/Inertia";
+import { InertiaLink } from '@/util/Inertia';
 import React from 'react';
 
-export default function ResponsiveNavLink({method = 'get', as = 'a', href, active = false, children}) {
+export default function ResponsiveNavLink({
+    method = 'get',
+    as = 'a',
+    href,
+    active = false,
+    children,
+}) {
     return (
         <InertiaLink
             method={method}

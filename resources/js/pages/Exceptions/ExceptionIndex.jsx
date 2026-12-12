@@ -9,7 +9,7 @@ const ExceptionIndex = () => {
 
     const links = [
         { label: 'Accounts', href: accounts().url, count: account_exceptions },
-        { label: 'Stock', href: stock().url, count: stock_exceptions }
+        { label: 'Stock', href: stock().url, count: stock_exceptions },
     ];
 
     return (
@@ -25,7 +25,11 @@ const ExceptionIndex = () => {
                                 <div className="d-grid col-md-3" key={label}>
                                     <InertiaLink
                                         href={href}
-                                        className={count > 0 ? 'btn btn-primary btn-lg' : 'btn btn-success btn-lg'}
+                                        className={
+                                            count > 0
+                                                ? 'btn btn-primary btn-lg'
+                                                : 'btn btn-success btn-lg'
+                                        }
                                     >
                                         {label} ({count})
                                     </InertiaLink>

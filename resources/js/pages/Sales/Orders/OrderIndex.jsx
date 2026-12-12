@@ -21,7 +21,10 @@ const OrderIndex = () => {
                 description={meta?.total ? `${meta.total} total` : undefined}
                 buttons={
                     canAdd && (
-                        <InertiaLink href={orders.create()} className="btn btn-sm btn-theme">
+                        <InertiaLink
+                            href={orders.create()}
+                            className="btn btn-sm btn-theme"
+                        >
                             <Icon icon="solar:add-bold-duotone" /> New invoice
                         </InertiaLink>
                     )
@@ -36,7 +39,9 @@ const OrderIndex = () => {
                 <Panel className="hf-table-panel">
                     <PanelBody>
                         <OrderTable orders={data} />
-                        {data.length === 0 && <NoData label="No sales invoices found." />}
+                        {data.length === 0 && (
+                            <NoData label="No sales invoices found." />
+                        )}
                         <PaginationFull meta={meta} />
                     </PanelBody>
                 </Panel>

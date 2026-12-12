@@ -21,7 +21,11 @@ import masterOrders from '@/routes/settings/master/orders';
 const allocationTones = { 0: 'red', 1: 'gold', 2: 'green' };
 
 function AllocationStatus({ allocation, label }) {
-    return <span className={`hf-pill tone-${allocationTones[allocation]}`}>{label}</span>;
+    return (
+        <span className={`hf-pill tone-${allocationTones[allocation]}`}>
+            {label}
+        </span>
+    );
 }
 
 function Meters({ value }) {
@@ -54,26 +58,46 @@ function ItemsPanel({ items }) {
                         <tbody>
                             {items.map((item) => (
                                 <tr key={item.id}>
-                                    <td className="text-nowrap hf-cell-title">{item.product_name}</td>
+                                    <td className="text-nowrap hf-cell-title">
+                                        {item.product_name}
+                                    </td>
                                     <td className="text-nowrap">{item.unit}</td>
-                                    <td className="text-nowrap">{item.location || '—'}</td>
-                                    <td className="num text-end hf-mono">{item.size}</td>
-                                    <td className="num text-end hf-mono">{item.qty}</td>
+                                    <td className="text-nowrap">
+                                        {item.location || '—'}
+                                    </td>
+                                    <td className="num text-end hf-mono">
+                                        {item.size}
+                                    </td>
+                                    <td className="num text-end hf-mono">
+                                        {item.qty}
+                                    </td>
                                     <td className="num text-end text-nowrap hf-mono">
-                                        <NumberFormat displayType="text" value={item.meters} thousandSeparator />
+                                        <NumberFormat
+                                            displayType="text"
+                                            value={item.meters}
+                                            thousandSeparator
+                                        />
                                     </td>
                                     <td
                                         className={`num text-end text-nowrap hf-mono ${
-                                            item.allocated_meters < item.meters ? 'text-danger' : ''
+                                            item.allocated_meters < item.meters
+                                                ? 'text-danger'
+                                                : ''
                                         }`}
                                     >
-                                        <NumberFormat displayType="text" value={item.allocated_meters} thousandSeparator />
+                                        <NumberFormat
+                                            displayType="text"
+                                            value={item.allocated_meters}
+                                            thousandSeparator
+                                        />
                                     </td>
                                 </tr>
                             ))}
                         </tbody>
                     </table>
-                    {items.length === 0 && <NoData label="This order has no items." />}
+                    {items.length === 0 && (
+                        <NoData label="This order has no items." />
+                    )}
                 </div>
             </PanelBody>
         </Panel>
@@ -90,11 +114,15 @@ function OrderDetail({ order }) {
             confirmButtonText: 'Allocate',
         });
         if (isConfirmed) {
-            router.post(masterOrders.allocate(order.id), {}, {
-                preserveScroll: true,
-                onStart: () => setProcessing(true),
-                onFinish: () => setProcessing(false),
-            });
+            router.post(
+                masterOrders.allocate(order.id),
+                {},
+                {
+                    preserveScroll: true,
+                    onStart: () => setProcessing(true),
+                    onFinish: () => setProcessing(false),
+                },
+            );
         }
     };
 
@@ -104,7 +132,10 @@ function OrderDetail({ order }) {
                 <PanelHeader
                     heading={
                         <>
-                            <InertiaLink href={orders.show(order.id)} className="hf-link hf-mono">
+                            <InertiaLink
+                                href={orders.show(order.id)}
+                                className="hf-link hf-mono"
+                            >
                                 {order.invoice_no}
                             </InertiaLink>{' '}
                             · {order.customer_name}
@@ -112,7 +143,12 @@ function OrderDetail({ order }) {
                     }
                     buttons={
                         order.can_allocate ? (
-                            <LoadingButton size="xs" variant="theme" processing={processing} onClick={allocate}>
+                            <LoadingButton
+                                size="xs"
+                                variant="theme"
+                                processing={processing}
+                                onClick={allocate}
+                            >
                                 Allocate inventory
                             </LoadingButton>
                         ) : (
@@ -125,26 +161,56 @@ function OrderDetail({ order }) {
                 />
                 <PanelBody>
                     <div className="hf-order-summary">
-                        <SummaryStat icon="solar:calendar-date-bold-duotone" label="Date">
+                        <SummaryStat
+                            icon="solar:calendar-date-bold-duotone"
+                            label="Date"
+                        >
                             {order.transaction_date ? (
-                                <Moment format={settings.DATE_FORMAT} date={order.transaction_date} />
+                                <Moment
+                                    format={settings.DATE_FORMAT}
+                                    date={order.transaction_date}
+                                />
                             ) : (
                                 '—'
                             )}
                         </SummaryStat>
-                        <SummaryStat icon="solar:ruler-bold-duotone" label="Meters" tone="brand">
+                        <SummaryStat
+                            icon="solar:ruler-bold-duotone"
+                            label="Meters"
+                            tone="brand"
+                        >
                             <Meters value={order.required_meters} />
                         </SummaryStat>
-                        <SummaryStat icon="solar:box-bold-duotone" label="Allocated">
+                        <SummaryStat
+                            icon="solar:box-bold-duotone"
+                            label="Allocated"
+                        >
                             <Meters value={order.allocated_meters} />
                         </SummaryStat>
-                        <SummaryStat icon="solar:wallet-money-bold-duotone" label="Net Total">
-                            <NumberFormat displayType="text" value={order.net_total} thousandSeparator />
+                        <SummaryStat
+                            icon="solar:wallet-money-bold-duotone"
+                            label="Net Total"
+                        >
+                            <NumberFormat
+                                displayType="text"
+                                value={order.net_total}
+                                thousandSeparator
+                            />
                         </SummaryStat>
-                        <SummaryStat icon="solar:bill-list-bold-duotone" label="Status">
+                        <SummaryStat
+                            icon="solar:bill-list-bold-duotone"
+                            label="Status"
+                        >
                             <span className="d-inline-flex gap-1">
-                                <PurchaseStatus status={order.status === 1 ? 'Close' : 'Open'} />
-                                <AllocationStatus allocation={order.allocation} label={order.allocation_label} />
+                                <PurchaseStatus
+                                    status={
+                                        order.status === 1 ? 'Close' : 'Open'
+                                    }
+                                />
+                                <AllocationStatus
+                                    allocation={order.allocation}
+                                    label={order.allocation_label}
+                                />
                             </span>
                         </SummaryStat>
                     </div>
@@ -162,10 +228,16 @@ const OrderAllocateIndex = () => {
 
     const search = (event) => {
         event.preventDefault();
-        router.get(masterOrders.index({ query: refNo.trim() ? { ref_no: refNo.trim() } : {} }), {}, {
-            preserveState: true,
-            replace: true,
-        });
+        router.get(
+            masterOrders.index({
+                query: refNo.trim() ? { ref_no: refNo.trim() } : {},
+            }),
+            {},
+            {
+                preserveState: true,
+                replace: true,
+            },
+        );
     };
 
     return (
@@ -174,7 +246,9 @@ const OrderAllocateIndex = () => {
             <PageHeader
                 title="Allocate Order"
                 description="Find a confirmed order by its invoice number and book stock for it when it is unallocated or partially allocated."
-                buttons={<BackButton href={master.index()} label="Master Actions" />}
+                buttons={
+                    <BackButton href={master.index()} label="Master Actions" />
+                }
             />
 
             <PageContent>
@@ -187,11 +261,17 @@ const OrderAllocateIndex = () => {
                                 <FormControl
                                     name="ref_no"
                                     value={refNo}
-                                    onChange={(event) => setRefNo(event.target.value)}
+                                    onChange={(event) =>
+                                        setRefNo(event.target.value)
+                                    }
                                     placeholder="Invoice No, e.g. 261012345"
                                     autoFocus
                                 />
-                                <Button type="submit" variant="outline-primary" disabled={!refNo.trim()}>
+                                <Button
+                                    type="submit"
+                                    variant="outline-primary"
+                                    disabled={!refNo.trim()}
+                                >
                                     <Icon icon="andrsrxn:database-search" />
                                     &nbsp;Search
                                 </Button>
@@ -201,7 +281,11 @@ const OrderAllocateIndex = () => {
                 </Panel>
 
                 {order && <OrderDetail order={order} />}
-                {!order && ref_no && <NoData label={`No sale order found for invoice ${ref_no}.`} />}
+                {!order && ref_no && (
+                    <NoData
+                        label={`No sale order found for invoice ${ref_no}.`}
+                    />
+                )}
             </PageContent>
         </>
     );

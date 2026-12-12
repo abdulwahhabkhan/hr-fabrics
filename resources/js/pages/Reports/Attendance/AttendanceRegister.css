@@ -21,9 +21,9 @@
 }
 
 .ar-page .ar-eyebrow {
-    font-size: .6875rem;
+    font-size: 0.6875rem;
     font-weight: 600;
-    letter-spacing: .14em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--ar-ink-3);
 }
@@ -48,13 +48,13 @@
     display: grid;
     place-items: center;
     font-weight: 700;
-    font-size: .8rem;
+    font-size: 0.8rem;
 }
 
 .ar-page .ar-title {
     font-size: 1.0625rem;
     font-weight: 600;
-    letter-spacing: -.01em;
+    letter-spacing: -0.01em;
     margin: 0;
     line-height: 1.2;
 }
@@ -65,12 +65,12 @@
 }
 
 .ar-page .ar-field-label {
-    font-size: .6875rem;
+    font-size: 0.6875rem;
     font-weight: 600;
-    letter-spacing: .1em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--ar-ink-3);
-    margin-bottom: .35rem;
+    margin-bottom: 0.35rem;
     display: block;
 }
 
@@ -102,16 +102,16 @@
     border: 0;
     border-left: 1px solid var(--ar-rule-soft);
     border-right: 1px solid var(--ar-rule-soft);
-    padding: .5rem .7rem;
+    padding: 0.5rem 0.7rem;
     font-family: 'IBM Plex Mono', monospace;
-    font-size: .9rem;
+    font-size: 0.9rem;
     font-weight: 500;
     min-width: 0;
     flex: 1;
 }
 
 .ar-page .ar-datestep input:focus {
-    outline: 2px solid rgba(31, 58, 95, .25);
+    outline: 2px solid rgba(31, 58, 95, 0.25);
     outline-offset: -2px;
 }
 
@@ -125,7 +125,7 @@
 .ar-page .ar-tally {
     flex: 1 1 0;
     min-width: 132px;
-    padding: .85rem 1.15rem;
+    padding: 0.85rem 1.15rem;
     border-right: 1px solid var(--ar-rule-soft);
 }
 
@@ -138,16 +138,16 @@
     font-size: 1.5rem;
     font-weight: 600;
     line-height: 1;
-    letter-spacing: -.02em;
+    letter-spacing: -0.02em;
 }
 
 .ar-page .ar-tally .ar-k {
-    font-size: .6875rem;
+    font-size: 0.6875rem;
     font-weight: 600;
-    letter-spacing: .1em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--ar-ink-3);
-    margin-top: .3rem;
+    margin-top: 0.3rem;
 }
 
 .ar-page .ar-tally.present .ar-n {
@@ -172,7 +172,7 @@
     background: transparent;
     text-align: left;
     cursor: pointer;
-    transition: background-color .12s ease;
+    transition: background-color 0.12s ease;
 }
 
 .ar-page .ar-tally-btn:last-of-type {
@@ -194,9 +194,9 @@
     border: 1px solid var(--ar-rule);
     background: var(--ar-paper);
     color: var(--ar-ink-2);
-    font-size: .75rem;
+    font-size: 0.75rem;
     font-weight: 600;
-    padding: .35rem .75rem;
+    padding: 0.35rem 0.75rem;
     border-radius: 999px;
     cursor: pointer;
 }
@@ -211,7 +211,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding: .85rem 1.15rem;
+    padding: 0.85rem 1.15rem;
     border-bottom: 1px solid var(--ar-rule);
 }
 
@@ -249,7 +249,7 @@
 .ar-page .ar-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: .85rem;
+    gap: 0.85rem;
     padding: 1.15rem;
 }
 
@@ -260,12 +260,14 @@
     overflow: hidden;
     color: inherit;
     text-decoration: none;
-    transition: border-color .12s ease, box-shadow .12s ease;
+    transition:
+        border-color 0.12s ease,
+        box-shadow 0.12s ease;
 }
 
 .ar-page .ar-card-item:hover {
     border-color: var(--ar-ink-3);
-    box-shadow: 0 1px 6px rgba(20, 24, 29, .08);
+    box-shadow: 0 1px 6px rgba(20, 24, 29, 0.08);
 }
 
 .ar-page .ar-card-spine {
@@ -274,32 +276,36 @@
     background: var(--ar-rule);
 }
 
-.ar-page .ar-card-item[data-status="present"] .ar-card-spine {
+.ar-page .ar-card-item[data-status='present'] .ar-card-spine {
     background: var(--ar-present);
 }
 
-.ar-page .ar-card-item[data-status="absent"] .ar-card-spine {
+.ar-page .ar-card-item[data-status='absent'] .ar-card-spine {
     background: var(--ar-absent);
 }
 
-.ar-page .ar-card-item[data-status="half_day"] .ar-card-spine {
+.ar-page .ar-card-item[data-status='half_day'] .ar-card-spine {
     background: var(--ar-half);
 }
 
-.ar-page .ar-card-item[data-status="leave"] .ar-card-spine {
+.ar-page .ar-card-item[data-status='leave'] .ar-card-spine {
     background: var(--ar-leave);
 }
 
-.ar-page .ar-card-item[data-status="absent"] {
-    background-image: repeating-linear-gradient(135deg, rgba(179, 38, 30, .045) 0 6px, transparent 6px 12px);
+.ar-page .ar-card-item[data-status='absent'] {
+    background-image: repeating-linear-gradient(
+        135deg,
+        rgba(179, 38, 30, 0.045) 0 6px,
+        transparent 6px 12px
+    );
 }
 
 .ar-page .ar-card-body {
     flex: 1;
-    padding: .85rem 1rem;
+    padding: 0.85rem 1rem;
     display: flex;
     flex-direction: column;
-    gap: .75rem;
+    gap: 0.75rem;
     min-width: 0;
 }
 
@@ -307,29 +313,29 @@
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: .5rem;
+    gap: 0.5rem;
 }
 
 .ar-page .ar-card-top .ar-seq {
     color: var(--ar-ink-3);
-    margin-top: .1rem;
+    margin-top: 0.1rem;
 }
 
 .ar-page .ar-card-stats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: .5rem;
-    padding-top: .6rem;
+    gap: 0.5rem;
+    padding-top: 0.6rem;
     border-top: 1px solid var(--ar-rule-soft);
 }
 
 .ar-page .ar-card-stats .ar-field-label {
-    margin-bottom: .2rem;
+    margin-bottom: 0.2rem;
 }
 
 .ar-page .ar-table {
     margin: 0;
-    font-size: .875rem;
+    font-size: 0.875rem;
     --bs-table-bg: transparent;
 }
 
@@ -337,18 +343,18 @@
     background: #f7f8fa;
     border-bottom: 1px solid var(--ar-rule);
     color: var(--ar-ink-3);
-    font-size: .6875rem;
+    font-size: 0.6875rem;
     font-weight: 600;
-    letter-spacing: .1em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    padding: .65rem .75rem;
+    padding: 0.65rem 0.75rem;
     white-space: nowrap;
     vertical-align: middle;
 }
 
 .ar-page .ar-table tbody td {
     border-bottom: 1px solid var(--ar-rule-soft);
-    padding: .6rem .75rem;
+    padding: 0.6rem 0.75rem;
     vertical-align: middle;
 }
 
@@ -366,25 +372,25 @@
     background: var(--ar-rule);
 }
 
-.ar-page tr[data-status="present"] td.ar-spine {
+.ar-page tr[data-status='present'] td.ar-spine {
     background: var(--ar-present);
 }
 
-.ar-page tr[data-status="absent"] td.ar-spine {
+.ar-page tr[data-status='absent'] td.ar-spine {
     background: var(--ar-absent);
 }
 
-.ar-page tr[data-status="half_day"] td.ar-spine {
+.ar-page tr[data-status='half_day'] td.ar-spine {
     background: var(--ar-half);
 }
 
-.ar-page tr[data-status="leave"] td.ar-spine {
+.ar-page tr[data-status='leave'] td.ar-spine {
     background: var(--ar-leave);
 }
 
 .ar-page .ar-seq {
     font-family: 'IBM Plex Mono', monospace;
-    font-size: .75rem;
+    font-size: 0.75rem;
     color: var(--ar-ink-3);
     width: 34px;
 }
@@ -392,7 +398,7 @@
 .ar-page .ar-who {
     display: flex;
     align-items: center;
-    gap: .65rem;
+    gap: 0.65rem;
     min-width: 210px;
 }
 
@@ -405,7 +411,7 @@
     color: var(--ar-stamp);
     display: grid;
     place-items: center;
-    font-size: .7rem;
+    font-size: 0.7rem;
     font-weight: 600;
 }
 
@@ -416,13 +422,13 @@
 
 .ar-page .ar-who .ar-code {
     font-family: 'IBM Plex Mono', monospace;
-    font-size: .7rem;
+    font-size: 0.7rem;
     color: var(--ar-ink-3);
 }
 
 .ar-page .ar-time {
     font-family: 'IBM Plex Mono', monospace;
-    font-size: .85rem;
+    font-size: 0.85rem;
     font-weight: 500;
     white-space: nowrap;
 }
@@ -433,7 +439,7 @@
 
 .ar-page .ar-hours {
     font-family: 'IBM Plex Mono', monospace;
-    font-size: .85rem;
+    font-size: 0.85rem;
     font-weight: 500;
     white-space: nowrap;
 }
@@ -445,12 +451,12 @@
 .ar-page .ar-pill {
     display: inline-flex;
     align-items: center;
-    gap: .35rem;
-    font-size: .7rem;
+    gap: 0.35rem;
+    font-size: 0.7rem;
     font-weight: 600;
-    letter-spacing: .04em;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
-    padding: .22rem .55rem;
+    padding: 0.22rem 0.55rem;
     border-radius: 999px;
     border: 1px solid transparent;
     white-space: nowrap;
@@ -488,7 +494,11 @@
 }
 
 .ar-page tr.ar-is-absent td {
-    background-image: repeating-linear-gradient(135deg, rgba(179, 38, 30, .045) 0 6px, transparent 6px 12px);
+    background-image: repeating-linear-gradient(
+        135deg,
+        rgba(179, 38, 30, 0.045) 0 6px,
+        transparent 6px 12px
+    );
 }
 
 .ar-page tr.ar-is-absent:hover td {
@@ -509,7 +519,7 @@
     font-size: 1.6rem;
     color: var(--ar-ink-3);
     display: block;
-    margin: 0 auto .5rem;
+    margin: 0 auto 0.5rem;
 }
 
 @media (max-width: 991.98px) {

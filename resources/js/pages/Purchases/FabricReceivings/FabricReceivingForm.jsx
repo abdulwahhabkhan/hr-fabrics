@@ -18,7 +18,11 @@ import Back from '@/components/button/back';
 import PreviewButton from '@/components/button/PreviewButton.jsx';
 import NoData from '@/components/NoData.jsx';
 import SummaryStat from '@/components/SummaryStat.jsx';
-import { FormActions, FormField, OptionCards } from '@/components/form/FormSection';
+import {
+    FormActions,
+    FormField,
+    OptionCards,
+} from '@/components/form/FormSection';
 import fabricReceivings from '@/routes/purchases/fabric-receivings';
 import { StockLocationBadge } from '@/components/stock/StockLocation';
 import fabricReceivingAjax from '@/routes/ajax/fabric-receiving';
@@ -26,9 +30,21 @@ import fabricReceivingAjax from '@/routes/ajax/fabric-receiving';
 const toNumber = (value) => parseFloat(value) || 0;
 
 const statusOptions = {
-    Open: { icon: 'solar:clock-circle-bold-duotone', description: 'Still receiving', tone: 'warning' },
-    Close: { icon: 'solar:check-circle-bold-duotone', description: 'All stock received', tone: 'success' },
-    Cancel: { icon: 'solar:close-circle-bold-duotone', description: 'Not going ahead', tone: 'danger' },
+    Open: {
+        icon: 'solar:clock-circle-bold-duotone',
+        description: 'Still receiving',
+        tone: 'warning',
+    },
+    Close: {
+        icon: 'solar:check-circle-bold-duotone',
+        description: 'All stock received',
+        tone: 'success',
+    },
+    Cancel: {
+        icon: 'solar:close-circle-bold-duotone',
+        description: 'Not going ahead',
+        tone: 'danger',
+    },
 };
 
 const FabricReceivingForm = () => {
@@ -120,8 +136,14 @@ const FabricReceivingForm = () => {
                 description={order.supplier?.name}
                 buttons={
                     <>
-                        <Back href={fabricReceivings.index()} label="Receivings" />
-                        <PreviewButton href={fabricReceivings.show(order.id)} size="sm" />
+                        <Back
+                            href={fabricReceivings.index()}
+                            label="Receivings"
+                        />
+                        <PreviewButton
+                            href={fabricReceivings.show(order.id)}
+                            size="sm"
+                        />
                     </>
                 }
             />
@@ -185,7 +207,9 @@ const FabricReceivingForm = () => {
                                         <th className="w-1">Location</th>
                                         <th className="w-1 text-end">Qty</th>
                                         <th className="w-1 text-end">Meters</th>
-                                        <th className="w-1 text-end">Actions</th>
+                                        <th className="w-1 text-end">
+                                            Actions
+                                        </th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -212,7 +236,9 @@ const FabricReceivingForm = () => {
                                                     <button
                                                         type="button"
                                                         className="btn btn-link p-0 hf-cell-title hf-link text-start"
-                                                        onClick={() => openItemForm(row)}
+                                                        onClick={() =>
+                                                            openItemForm(row)
+                                                        }
                                                     >
                                                         {product_name}
                                                     </button>
@@ -221,7 +247,9 @@ const FabricReceivingForm = () => {
                                                     {getPOUnit(unit, size, qty)}
                                                 </td>
                                                 <td>
-                                                    <StockLocationBadge location={location} />
+                                                    <StockLocationBadge
+                                                        location={location}
+                                                    />
                                                 </td>
                                                 <td className="num text-end hf-mono">
                                                     {qty}
@@ -236,7 +264,11 @@ const FabricReceivingForm = () => {
                                                             className="hf-icon-btn hf-icon-btn--boxed"
                                                             title="Edit item"
                                                             aria-label={`Edit ${product_name}`}
-                                                            onClick={() => openItemForm(row)}
+                                                            onClick={() =>
+                                                                openItemForm(
+                                                                    row,
+                                                                )
+                                                            }
                                                         >
                                                             <Icon icon="solar:pen-2-bold-duotone" />
                                                         </button>
@@ -245,7 +277,9 @@ const FabricReceivingForm = () => {
                                                             title="Remove item"
                                                         >
                                                             <DeleteAjax
-                                                                onDelete={deleteItem}
+                                                                onDelete={
+                                                                    deleteItem
+                                                                }
                                                                 id={id}
                                                             />
                                                         </span>
@@ -307,7 +341,9 @@ const FabricReceivingForm = () => {
                                             <p className="hf-form-section__desc">
                                                 Created{' '}
                                                 <Moment
-                                                    format={settings.FULL_DATE_FORMAT}
+                                                    format={
+                                                        settings.FULL_DATE_FORMAT
+                                                    }
                                                     date={order.created_at}
                                                 />
                                             </p>
@@ -315,7 +351,10 @@ const FabricReceivingForm = () => {
                                     </div>
                                     <Row className="g-3">
                                         <Col sm={6}>
-                                            <FormField label="Bilti no" htmlFor="bilti_no">
+                                            <FormField
+                                                label="Bilti no"
+                                                htmlFor="bilti_no"
+                                            >
                                                 <Form.Control
                                                     id="bilti_no"
                                                     isInvalid={errors.bilti_no}
@@ -325,7 +364,10 @@ const FabricReceivingForm = () => {
                                             </FormField>
                                         </Col>
                                         <Col sm={6}>
-                                            <FormField label="Lot no" htmlFor="lot_no">
+                                            <FormField
+                                                label="Lot no"
+                                                htmlFor="lot_no"
+                                            >
                                                 <Form.Control
                                                     id="lot_no"
                                                     isInvalid={errors.lot_no}
@@ -342,23 +384,36 @@ const FabricReceivingForm = () => {
                                             >
                                                 <OptionCards
                                                     name="status"
-                                                    register={(name) => register(name, { required: true })}
+                                                    register={(name) =>
+                                                        register(name, {
+                                                            required: true,
+                                                        })
+                                                    }
                                                     invalid={!!errors.status}
-                                                    options={status_list?.map((value) => ({
-                                                        value,
-                                                        label: value,
-                                                        ...statusOptions[value],
-                                                    }))}
+                                                    options={status_list?.map(
+                                                        (value) => ({
+                                                            value,
+                                                            label: value,
+                                                            ...statusOptions[
+                                                                value
+                                                            ],
+                                                        }),
+                                                    )}
                                                 />
                                             </FormField>
                                         </Col>
                                         <Col sm={12}>
-                                            <FormField label="Comments" htmlFor="comments">
+                                            <FormField
+                                                label="Comments"
+                                                htmlFor="comments"
+                                            >
                                                 <Form.Control
                                                     id="comments"
                                                     as="textarea"
                                                     rows={2}
-                                                    {...register('info.comments')}
+                                                    {...register(
+                                                        'info.comments',
+                                                    )}
                                                     placeholder="Receiving notes"
                                                 />
                                             </FormField>
@@ -379,7 +434,8 @@ const FabricReceivingForm = () => {
                                                 Attachments
                                             </h2>
                                             <p className="hf-form-section__desc">
-                                                Bilti, vouchers and other documents.
+                                                Bilti, vouchers and other
+                                                documents.
                                             </p>
                                         </div>
                                     </div>

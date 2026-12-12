@@ -1,26 +1,26 @@
-import React, { useEffect, useState } from "react";
-import { Inertia, usePage } from "@/util/Inertia";
-import { usePrevious } from "react-use";
-import pickBy from "lodash/pickBy";
-import { FormControl, InputGroup } from "react-bootstrap";
-import FilterButton from "@/components/button/FilterButton.jsx";
+import React, { useEffect, useState } from 'react';
+import { Inertia, usePage } from '@/util/Inertia';
+import { usePrevious } from 'react-use';
+import pickBy from 'lodash/pickBy';
+import { FormControl, InputGroup } from 'react-bootstrap';
+import FilterButton from '@/components/button/FilterButton.jsx';
 
 export default () => {
     const { filters } = usePage().props;
 
     const [values, setValues] = useState({
-        product_name: filters.product_name || "",
-        vendor_name: filters.vendor_name || "",
-        has_vendor: filters.has_vendor || "",
+        product_name: filters.product_name || '',
+        vendor_name: filters.vendor_name || '',
+        has_vendor: filters.has_vendor || '',
     });
 
     const prevValues = usePrevious(values);
 
     function reset() {
         setValues({
-            product_name: "",
-            has_vendor: "",
-            vendor_name: "",
+            product_name: '',
+            has_vendor: '',
+            vendor_name: '',
         });
     }
 
@@ -29,13 +29,16 @@ export default () => {
         if (prevValues) {
             const { cancel, token } = axios.CancelToken.source();
             const timeOutId = setTimeout(() => {
-                const query = Object.keys(pickBy(values)).length ? pickBy(values) : { remember: "forget" };
+                const query = Object.keys(pickBy(values)).length
+                    ? pickBy(values)
+                    : { remember: 'forget' };
                 Inertia.get(window.location.pathname, query, {
                     replace: true,
                     preserveState: true,
                 });
             }, 500);
-            return () => cancel("No longer latest query") || clearTimeout(timeOutId);
+            return () =>
+                cancel('No longer latest query') || clearTimeout(timeOutId);
         }
     }, [values]);
 
@@ -51,7 +54,9 @@ export default () => {
 
     function doSearch(e) {
         e.preventDefault();
-        const query = Object.keys(pickBy(values)).length ? pickBy(values) : { remember: "forget" };
+        const query = Object.keys(pickBy(values)).length
+            ? pickBy(values)
+            : { remember: 'forget' };
         Inertia.get(window.location.pathname, query, {
             replace: true,
             preserveState: true,
@@ -65,7 +70,7 @@ export default () => {
                     <FormControl
                         placeholder="Search products by name..."
                         type="text"
-                        name={"product_name"}
+                        name={'product_name'}
                         className="input-white"
                         autoComplete="off"
                         value={values.product_name}
@@ -82,18 +87,20 @@ export default () => {
                     />*/}
                     <FormControl
                         as="select"
-                        name={"has_vendor"}
+                        name={'has_vendor'}
                         className="form-select input-150"
                         autoComplete="off"
                         value={values.has_vendor}
                         onChange={handleChange}
                     >
-                        <option value={""}>All vendors</option>
+                        <option value={''}>All vendors</option>
                         <option value="yes">With vendor</option>
                         <option value="no">No vendor</option>
                     </FormControl>
 
-                    {Object.keys(pickBy(values)).length > 0 && <FilterButton onClick={reset} />}
+                    {Object.keys(pickBy(values)).length > 0 && (
+                        <FilterButton onClick={reset} />
+                    )}
                 </InputGroup>
             </div>
         </div>

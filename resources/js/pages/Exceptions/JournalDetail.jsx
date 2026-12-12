@@ -19,7 +19,13 @@ const JournalDetail = () => {
                 <Panel>
                     <PanelHeader
                         heading="Exceptions : Journal"
-                        buttons={<BackButton href={accounts()} label="Accounts" size="xs" />}
+                        buttons={
+                            <BackButton
+                                href={accounts()}
+                                label="Accounts"
+                                size="xs"
+                            />
+                        }
                     />
                     <PanelBody>
                         <div className="table-responsive">
@@ -41,7 +47,12 @@ const JournalDetail = () => {
                                                 <td>{ledger.reference_no}</td>
                                                 <td>{ledger.user?.name}</td>
                                                 <td>{ledger.resource_type}</td>
-                                                <td title={ledger.posted_at}>{ledger.posted_at?.substring(0, 10)}</td>
+                                                <td title={ledger.posted_at}>
+                                                    {ledger.posted_at?.substring(
+                                                        0,
+                                                        10,
+                                                    )}
+                                                </td>
                                                 <td></td>
                                                 <td className="actions">
                                                     <InertiaLink
@@ -49,30 +60,44 @@ const JournalDetail = () => {
                                                             query: {
                                                                 id: ledger.id,
                                                                 type: ledger.resource_type,
-                                                                resource_id: ledger.resource_id,
-                                                                action: 'delete'
-                                                            }
+                                                                resource_id:
+                                                                    ledger.resource_id,
+                                                                action: 'delete',
+                                                            },
                                                         })}
                                                     >
                                                         <Icon icon="solar:trash-bin-trash-bold-duotone" />
                                                     </InertiaLink>
                                                 </td>
                                             </tr>
-                                            {ledger.transactions.map((detail) => (
-                                                <tr key={detail.id}>
-                                                    <td></td>
-                                                    <td></td>
-                                                    <td>{detail.account?.name}</td>
-                                                    <td></td>
-                                                    <td>{detail.dr > 0 ? detail.dr : detail.cr}</td>
-                                                    <td></td>
-                                                </tr>
-                                            ))}
+                                            {ledger.transactions.map(
+                                                (detail) => (
+                                                    <tr key={detail.id}>
+                                                        <td></td>
+                                                        <td></td>
+                                                        <td>
+                                                            {
+                                                                detail.account
+                                                                    ?.name
+                                                            }
+                                                        </td>
+                                                        <td></td>
+                                                        <td>
+                                                            {detail.dr > 0
+                                                                ? detail.dr
+                                                                : detail.cr}
+                                                        </td>
+                                                        <td></td>
+                                                    </tr>
+                                                ),
+                                            )}
                                         </React.Fragment>
                                     ))}
                                 </tbody>
                             </table>
-                            {ledgers.length === 0 && <NoData label="All okay, no journal exceptions." />}
+                            {ledgers.length === 0 && (
+                                <NoData label="All okay, no journal exceptions." />
+                            )}
                         </div>
                     </PanelBody>
                 </Panel>

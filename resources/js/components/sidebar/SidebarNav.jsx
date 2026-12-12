@@ -19,15 +19,35 @@ function SubnavGroup({ group }) {
     }, [group.active]);
 
     return (
-        <div className={cx('hf-subnav-group', { 'is-open': isOpen, 'is-active': group.active })}>
-            <button type="button" className="hf-subnav-link hf-subnav-toggle" aria-expanded={isOpen} onClick={() => setIsOpen((open) => !open)}>
+        <div
+            className={cx('hf-subnav-group', {
+                'is-open': isOpen,
+                'is-active': group.active,
+            })}
+        >
+            <button
+                type="button"
+                className="hf-subnav-link hf-subnav-toggle"
+                aria-expanded={isOpen}
+                onClick={() => setIsOpen((open) => !open)}
+            >
                 <span>{group.title}</span>
-                <SidebarGlyph name="chevronDown" size={12} className="hf-nav-caret" />
+                <SidebarGlyph
+                    name="chevronDown"
+                    size={12}
+                    className="hf-nav-caret"
+                />
             </button>
             <div className="hf-subnav" aria-hidden={!isOpen}>
                 <div className="hf-subnav-inner">
                     {group.children.map((child) => (
-                        <InertiaLink key={child.name} href={child.path} className={cx('hf-subnav-link', { 'is-active': child.active })}>
+                        <InertiaLink
+                            key={child.name}
+                            href={child.path}
+                            className={cx('hf-subnav-link', {
+                                'is-active': child.active,
+                            })}
+                        >
                             {child.title}
                         </InertiaLink>
                     ))}
@@ -39,7 +59,10 @@ function SubnavGroup({ group }) {
 
 function FlyoutLink({ item }) {
     return (
-        <InertiaLink href={item.path} className={cx('hf-flyout-link', { 'is-active': item.active })}>
+        <InertiaLink
+            href={item.path}
+            className={cx('hf-flyout-link', { 'is-active': item.active })}
+        >
             {item.title}
         </InertiaLink>
     );
@@ -61,7 +84,8 @@ function FlyoutGroup({ group, isOpen, onOpen }) {
         }
 
         panel.style.transform = '';
-        const overflow = panel.getBoundingClientRect().bottom - window.innerHeight + 12;
+        const overflow =
+            panel.getBoundingClientRect().bottom - window.innerHeight + 12;
 
         if (overflow > 0) {
             panel.style.transform = `translateY(-${overflow}px)`;
@@ -69,10 +93,18 @@ function FlyoutGroup({ group, isOpen, onOpen }) {
     }, [isOpen]);
 
     return (
-        <div className={cx('hf-flyout-group', { 'is-open': isOpen, 'is-active': group.active })} onMouseEnter={onOpen}>
+        <div
+            className={cx('hf-flyout-group', {
+                'is-open': isOpen,
+                'is-active': group.active,
+            })}
+            onMouseEnter={onOpen}
+        >
             <button
                 type="button"
-                className={cx('hf-flyout-link hf-flyout-group-toggle', { 'is-active': group.active })}
+                className={cx('hf-flyout-link hf-flyout-group-toggle', {
+                    'is-active': group.active,
+                })}
                 aria-haspopup="menu"
                 aria-expanded={isOpen}
                 onClick={onOpen}
@@ -81,12 +113,18 @@ function FlyoutGroup({ group, isOpen, onOpen }) {
                     if (event.key === 'ArrowRight') {
                         event.preventDefault();
                         onOpen();
-                        requestAnimationFrame(() => panelRef.current?.querySelector('a')?.focus());
+                        requestAnimationFrame(() =>
+                            panelRef.current?.querySelector('a')?.focus(),
+                        );
                     }
                 }}
             >
                 <span>{group.title}</span>
-                <SidebarGlyph name="chevronRight" size={12} className="hf-flyout-caret" />
+                <SidebarGlyph
+                    name="chevronRight"
+                    size={12}
+                    className="hf-flyout-caret"
+                />
             </button>
             <div
                 ref={panelRef}
@@ -116,7 +154,11 @@ function Flyout({ item }) {
     const [openGroup, setOpenGroup] = useState(null);
 
     return (
-        <div className="hf-flyout" role="menu" onMouseLeave={() => setOpenGroup(null)}>
+        <div
+            className="hf-flyout"
+            role="menu"
+            onMouseLeave={() => setOpenGroup(null)}
+        >
             <div className="hf-flyout-title">{item.title}</div>
             {item.children.map((child) =>
                 child.children.length ? (
@@ -127,7 +169,10 @@ function Flyout({ item }) {
                         onOpen={() => setOpenGroup(child.name)}
                     />
                 ) : (
-                    <div key={child.name} onMouseEnter={() => setOpenGroup(null)}>
+                    <div
+                        key={child.name}
+                        onMouseEnter={() => setOpenGroup(null)}
+                    >
                         <FlyoutLink item={child} />
                     </div>
                 ),
@@ -145,7 +190,8 @@ function Flyout({ item }) {
 export default function SidebarNav({ collapsed = false }) {
     const items = useSidebarMenu();
     const { url } = usePage();
-    const activeSection = items.find((item) => item.active && item.children.length)?.name ?? null;
+    const activeSection =
+        items.find((item) => item.active && item.children.length)?.name ?? null;
     const [openSection, setOpenSection] = useState(activeSection);
 
     // Follow navigation: open the section that owns the new page.
@@ -154,7 +200,12 @@ export default function SidebarNav({ collapsed = false }) {
     }, [url, activeSection]);
 
     const handleItemClick = (item) => {
-        const isRail = collapsed || (typeof document !== 'undefined' && document.documentElement.classList.contains('hf-sidebar-collapsed'));
+        const isRail =
+            collapsed ||
+            (typeof document !== 'undefined' &&
+                document.documentElement.classList.contains(
+                    'hf-sidebar-collapsed',
+                ));
 
         if (isRail) {
             return;
@@ -166,7 +217,8 @@ export default function SidebarNav({ collapsed = false }) {
     return (
         <nav className="hf-nav" aria-label="Main">
             {items.map((item, index) => {
-                const startsGroup = item.group && item.group !== items[index - 1]?.group;
+                const startsGroup =
+                    item.group && item.group !== items[index - 1]?.group;
                 const hasChildren = item.children.length > 0;
                 const isOpen = hasChildren && openSection === item.name;
 
@@ -184,7 +236,12 @@ export default function SidebarNav({ collapsed = false }) {
                                 <span>{item.group}</span>
                             </div>
                         )}
-                        <div className={cx('hf-nav-item', { 'is-active': item.active, 'is-open': isOpen })}>
+                        <div
+                            className={cx('hf-nav-item', {
+                                'is-active': item.active,
+                                'is-open': isOpen,
+                            })}
+                        >
                             {hasChildren ? (
                                 <button
                                     type="button"
@@ -193,28 +250,51 @@ export default function SidebarNav({ collapsed = false }) {
                                     onClick={() => handleItemClick(item)}
                                 >
                                     {icon}
-                                    <span className="hf-nav-text">{item.title}</span>
-                                    <SidebarGlyph name="chevronDown" size={14} className="hf-nav-caret" />
+                                    <span className="hf-nav-text">
+                                        {item.title}
+                                    </span>
+                                    <SidebarGlyph
+                                        name="chevronDown"
+                                        size={14}
+                                        className="hf-nav-caret"
+                                    />
                                 </button>
                             ) : (
-                                <InertiaLink href={item.path} className="hf-nav-link">
+                                <InertiaLink
+                                    href={item.path}
+                                    className="hf-nav-link"
+                                >
                                     {icon}
-                                    <span className="hf-nav-text">{item.title}</span>
+                                    <span className="hf-nav-text">
+                                        {item.title}
+                                    </span>
                                 </InertiaLink>
                             )}
 
                             {hasChildren && (
                                 // Outer grid animates 0fr -> 1fr (smooth height); inner wrapper clips.
-                                <div className="hf-subnav" aria-hidden={!isOpen}>
+                                <div
+                                    className="hf-subnav"
+                                    aria-hidden={!isOpen}
+                                >
                                     <div className="hf-subnav-inner">
                                         {item.children.map((child) =>
                                             child.children.length ? (
-                                                <SubnavGroup key={child.name} group={child} />
+                                                <SubnavGroup
+                                                    key={child.name}
+                                                    group={child}
+                                                />
                                             ) : (
                                                 <InertiaLink
                                                     key={child.name}
                                                     href={child.path}
-                                                    className={cx('hf-subnav-link', { 'is-active': child.active })}
+                                                    className={cx(
+                                                        'hf-subnav-link',
+                                                        {
+                                                            'is-active':
+                                                                child.active,
+                                                        },
+                                                    )}
                                                 >
                                                     {child.title}
                                                 </InertiaLink>
@@ -229,7 +309,9 @@ export default function SidebarNav({ collapsed = false }) {
                                 <Flyout item={item} />
                             ) : (
                                 <div className="hf-flyout" role="tooltip">
-                                    <div className="hf-flyout-title">{item.title}</div>
+                                    <div className="hf-flyout-title">
+                                        {item.title}
+                                    </div>
                                 </div>
                             )}
                         </div>

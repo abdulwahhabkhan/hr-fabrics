@@ -21,7 +21,10 @@ const ReturnIndex = () => {
                 description={meta?.total ? `${meta.total} total` : undefined}
                 buttons={
                     canAdd && (
-                        <InertiaLink href={returns.create()} className="btn btn-sm btn-theme">
+                        <InertiaLink
+                            href={returns.create()}
+                            className="btn btn-sm btn-theme"
+                        >
                             <Icon icon="solar:add-bold-duotone" /> New return
                         </InertiaLink>
                     )
@@ -36,7 +39,9 @@ const ReturnIndex = () => {
                 <Panel className="hf-table-panel">
                     <PanelBody>
                         <ReturnTable returns={data} canView={canView} />
-                        {data.length === 0 && <NoData label="No sales returns found." />}
+                        {data.length === 0 && (
+                            <NoData label="No sales returns found." />
+                        )}
                         <PaginationFull meta={meta} />
                     </PanelBody>
                 </Panel>

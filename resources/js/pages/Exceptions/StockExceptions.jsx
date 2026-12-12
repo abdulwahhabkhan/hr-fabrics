@@ -17,7 +17,13 @@ const StockExceptions = () => {
                 <Panel>
                     <PanelHeader
                         heading="Exceptions : Stock"
-                        buttons={<BackButton href={home()} label="Exceptions" size="xs" />}
+                        buttons={
+                            <BackButton
+                                href={home()}
+                                label="Exceptions"
+                                size="xs"
+                            />
+                        }
                     />
                     <PanelBody>
                         <div className="table-responsive">
@@ -34,7 +40,9 @@ const StockExceptions = () => {
                                 </thead>
                                 <tbody>
                                     {exceptions.map((exception, index) => (
-                                        <tr key={`${exception.type}-${exception.id}`}>
+                                        <tr
+                                            key={`${exception.type}-${exception.id}`}
+                                        >
                                             <td>{index + 1}</td>
                                             <td>{exception.type}</td>
                                             <td>{exception.ref_no}</td>
@@ -45,7 +53,9 @@ const StockExceptions = () => {
                                     ))}
                                 </tbody>
                             </table>
-                            {exceptions.length === 0 && <NoData label="All okay, no stock exceptions." />}
+                            {exceptions.length === 0 && (
+                                <NoData label="All okay, no stock exceptions." />
+                            )}
                         </div>
                     </PanelBody>
                 </Panel>

@@ -17,8 +17,7 @@ const humanizeKey = (key) => {
 
 export const ErrorPanel = ({ errors }) => {
     const [collapsed, setCollapsed] = useState(false);
-    if (_.isEmpty(errors))
-        return <></>;
+    if (_.isEmpty(errors)) return <></>;
 
     const errorEntries = Object.entries(errors);
 
@@ -29,7 +28,11 @@ export const ErrorPanel = ({ errors }) => {
                 onClick={() => setCollapsed(!collapsed)}
                 style={{ cursor: 'pointer' }}
             >
-                <Icon icon={'solar:danger-triangle-bold-duotone'} className={'me-2'} width={20} />
+                <Icon
+                    icon={'solar:danger-triangle-bold-duotone'}
+                    className={'me-2'}
+                    width={20}
+                />
                 <h4 className="panel-title mb-0 flex-grow-1">
                     {errorEntries.length === 1
                         ? 'Please fix the following before continuing'
@@ -38,7 +41,11 @@ export const ErrorPanel = ({ errors }) => {
                 <div className="panel-heading-btn">
                     <OverlayTrigger
                         placement={'bottom-end'}
-                        overlay={<Tooltip>{collapsed ? 'Expand' : 'Collapse'}</Tooltip>}
+                        overlay={
+                            <Tooltip>
+                                {collapsed ? 'Expand' : 'Collapse'}
+                            </Tooltip>
+                        }
                     >
                         <button
                             type={'button'}
@@ -48,7 +55,13 @@ export const ErrorPanel = ({ errors }) => {
                                 setCollapsed(!collapsed);
                             }}
                         >
-                            <Icon icon={collapsed ? 'solar:alt-arrow-down-bold-duotone' : 'solar:alt-arrow-up-bold-duotone'} />
+                            <Icon
+                                icon={
+                                    collapsed
+                                        ? 'solar:alt-arrow-down-bold-duotone'
+                                        : 'solar:alt-arrow-up-bold-duotone'
+                                }
+                            />
                         </button>
                     </OverlayTrigger>
                 </div>
@@ -60,12 +73,16 @@ export const ErrorPanel = ({ errors }) => {
                             key={key}
                             className={
                                 'd-flex align-items-start py-2' +
-                                (index < errorEntries.length - 1 ? ' border-bottom' : '')
+                                (index < errorEntries.length - 1
+                                    ? ' border-bottom'
+                                    : '')
                             }
                         >
                             <Icon
                                 icon={'solar:close-circle-bold-duotone'}
-                                className={'text-danger me-2 mt-1 flex-shrink-0'}
+                                className={
+                                    'text-danger me-2 mt-1 flex-shrink-0'
+                                }
                                 width={16}
                             />
                             <span>
@@ -82,8 +99,8 @@ export const ErrorPanel = ({ errors }) => {
 export const updateErrors = (errorList, setError) => {
     Object.entries(errorList).map(([key, error]) => {
         setError(key, {
-            type: "manual",
+            type: 'manual',
             message: error,
-        })
-    })
-}
+        });
+    });
+};

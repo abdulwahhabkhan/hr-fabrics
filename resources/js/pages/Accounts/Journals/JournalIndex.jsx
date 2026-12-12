@@ -35,13 +35,23 @@ const JournalIndex = () => {
                 buttons={
                     <>
                         {canAddSingle && (
-                            <InertiaLink href={journals.single()} className="btn btn-sm btn-white">
-                                <Icon icon={'solar:document-add-bold-duotone'} /> Single entry
+                            <InertiaLink
+                                href={journals.single()}
+                                className="btn btn-sm btn-white"
+                            >
+                                <Icon
+                                    icon={'solar:document-add-bold-duotone'}
+                                />{' '}
+                                Single entry
                             </InertiaLink>
                         )}
                         {canAdd && (
-                            <InertiaLink href={journals.create()} className="btn btn-sm btn-theme">
-                                <Icon icon={'solar:add-bold-duotone'} /> New voucher
+                            <InertiaLink
+                                href={journals.create()}
+                                className="btn btn-sm btn-theme"
+                            >
+                                <Icon icon={'solar:add-bold-duotone'} /> New
+                                voucher
                             </InertiaLink>
                         )}
                     </>
@@ -51,11 +61,15 @@ const JournalIndex = () => {
                 <JournalFilter />
             </PageFilters>
             <PageContent>
-                <div className="alert alert-info d-flex align-items-center gap-2" role="alert">
+                <div
+                    className="alert alert-info d-flex align-items-center gap-2"
+                    role="alert"
+                >
                     <Icon icon="solar:info-circle-bold-duotone" />
                     <span>
-                        Vouchers cannot be deleted. To fix a mistake, post a negative (reversing) entry
-                        with the debit and credit swapped.
+                        Vouchers cannot be deleted. To fix a mistake, post a
+                        negative (reversing) entry with the debit and credit
+                        swapped.
                     </span>
                 </div>
                 <Panel className="hf-table-panel">
@@ -65,7 +79,9 @@ const JournalIndex = () => {
                             canView={canView}
                             onAttachment={showAttachmentForm}
                         />
-                        {data.length === 0 && <NoData label="No journal entries found." />}
+                        {data.length === 0 && (
+                            <NoData label="No journal entries found." />
+                        )}
                         <PaginationFull meta={meta} />
                     </PanelBody>
                 </Panel>

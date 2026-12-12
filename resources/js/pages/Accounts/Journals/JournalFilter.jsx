@@ -1,30 +1,30 @@
-import React, { useEffect, useState } from "react";
-import { Inertia, usePage } from "@/util/Inertia";
-import { usePrevious } from "react-use";
-import pickBy from "lodash/pickBy";
-import { FormControl, FormSelect, InputGroup } from "react-bootstrap";
-import FilterButton from "@/components/button/FilterButton.jsx";
+import React, { useEffect, useState } from 'react';
+import { Inertia, usePage } from '@/util/Inertia';
+import { usePrevious } from 'react-use';
+import pickBy from 'lodash/pickBy';
+import { FormControl, FormSelect, InputGroup } from 'react-bootstrap';
+import FilterButton from '@/components/button/FilterButton.jsx';
 
 export default () => {
     const { filters, types } = usePage().props;
 
     const [values, setValues] = useState({
-        from_name: filters.from_name || "",
-        to_name: filters.to_name || "",
-        account: filters.account || "",
-        reference_no: filters.reference_no || "",
-        type: filters.type || "",
+        from_name: filters.from_name || '',
+        to_name: filters.to_name || '',
+        account: filters.account || '',
+        reference_no: filters.reference_no || '',
+        type: filters.type || '',
     });
 
     const prevValues = usePrevious(values);
 
     function reset() {
         setValues({
-            from_name: "",
-            account: "",
-            reference_no: "",
-            to_name: "",
-            type: "",
+            from_name: '',
+            account: '',
+            reference_no: '',
+            to_name: '',
+            type: '',
         });
     }
 
@@ -33,13 +33,16 @@ export default () => {
         if (prevValues) {
             const { cancel, token } = axios.CancelToken.source();
             const timeOutId = setTimeout(() => {
-                const query = Object.keys(pickBy(values)).length ? pickBy(values) : { remember: "forget" };
+                const query = Object.keys(pickBy(values)).length
+                    ? pickBy(values)
+                    : { remember: 'forget' };
                 Inertia.get(window.location.pathname, query, {
                     replace: true,
                     preserveState: true,
                 });
             }, 500);
-            return () => cancel("No longer latest query") || clearTimeout(timeOutId);
+            return () =>
+                cancel('No longer latest query') || clearTimeout(timeOutId);
         }
     }, [values]);
 
@@ -55,7 +58,9 @@ export default () => {
 
     function doSearch(e) {
         e.preventDefault();
-        const query = Object.keys(pickBy(values)).length ? pickBy(values) : { remember: "forget" };
+        const query = Object.keys(pickBy(values)).length
+            ? pickBy(values)
+            : { remember: 'forget' };
         Inertia.get(window.location.pathname, query, {
             replace: true,
             preserveState: true,
@@ -69,7 +74,7 @@ export default () => {
                     <FormControl
                         placeholder="Search by account name..."
                         type="text"
-                        name={"account"}
+                        name={'account'}
                         className="input-white"
                         autoComplete="off"
                         value={values.account}
@@ -78,14 +83,14 @@ export default () => {
                     <FormControl
                         placeholder="Voucher no"
                         type="text"
-                        name={"reference_no"}
+                        name={'reference_no'}
                         className="input-150"
                         autoComplete="off"
                         value={values.reference_no}
                         onChange={handleChange}
                     />
                     <FormSelect
-                        name={"type"}
+                        name={'type'}
                         className="input-150"
                         autoComplete="off"
                         value={values.type}
@@ -95,13 +100,16 @@ export default () => {
                         {types.map((type) => {
                             return (
                                 <option key={type} value={type}>
-                                    {type.charAt(0).toUpperCase() + type.slice(1)}
+                                    {type.charAt(0).toUpperCase() +
+                                        type.slice(1)}
                                 </option>
                             );
                         })}
                     </FormSelect>
 
-                    {Object.keys(pickBy(values)).length > 0 && <FilterButton onClick={reset} />}
+                    {Object.keys(pickBy(values)).length > 0 && (
+                        <FilterButton onClick={reset} />
+                    )}
                 </InputGroup>
             </div>
         </div>

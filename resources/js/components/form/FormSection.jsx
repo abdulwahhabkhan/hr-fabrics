@@ -17,7 +17,9 @@ export function FormSection({ icon, title, description, className, children }) {
                 )}
                 <div>
                     <h2 className="hf-form-section__title">{title}</h2>
-                    {description && <p className="hf-form-section__desc">{description}</p>}
+                    {description && (
+                        <p className="hf-form-section__desc">{description}</p>
+                    )}
                 </div>
             </header>
             <div className="hf-form-section__body">{children}</div>
@@ -26,13 +28,24 @@ export function FormSection({ icon, title, description, className, children }) {
 }
 
 /** Label + control + optional hint. */
-export function FormField({ label, htmlFor, required = false, hint, className, children }) {
+export function FormField({
+    label,
+    htmlFor,
+    required = false,
+    hint,
+    className,
+    children,
+}) {
     return (
         <div className={cx('hf-field', className)}>
             {label && (
                 <label className="form-label" htmlFor={htmlFor}>
                     {label}
-                    {required && <span className="hf-required" aria-hidden="true">*</span>}
+                    {required && (
+                        <span className="hf-required" aria-hidden="true">
+                            *
+                        </span>
+                    )}
                 </label>
             )}
             {children}
@@ -63,29 +76,61 @@ export function SegmentedControl({ name, options, register, className }) {
  * Options may be `disabled`, e.g. a payment mode not allowed for the customer, and may set a `tone`
  * (success, warning, danger) to color the card when selected.
  */
-export function OptionCards({ name, options, register, invalid = false, className }) {
+export function OptionCards({
+    name,
+    options,
+    register,
+    invalid = false,
+    className,
+}) {
     return (
-        <div className={cx('hf-option-cards', { 'is-invalid': invalid }, className)} role="radiogroup">
-            {options.map(({ value, label, description, icon, disabled, tone }) => (
-                <label
-                    key={value}
-                    className={cx('hf-option-card', { 'is-disabled': disabled, [`is-${tone}`]: tone })}
-                >
-                    <input type="radio" value={value} disabled={disabled} {...register(name)} />
-                    <span className="hf-option-card__box">
-                        {icon && (
-                            <span className="hf-option-card__icon">
-                                <Icon icon={icon} />
+        <div
+            className={cx(
+                'hf-option-cards',
+                { 'is-invalid': invalid },
+                className,
+            )}
+            role="radiogroup"
+        >
+            {options.map(
+                ({ value, label, description, icon, disabled, tone }) => (
+                    <label
+                        key={value}
+                        className={cx('hf-option-card', {
+                            'is-disabled': disabled,
+                            [`is-${tone}`]: tone,
+                        })}
+                    >
+                        <input
+                            type="radio"
+                            value={value}
+                            disabled={disabled}
+                            {...register(name)}
+                        />
+                        <span className="hf-option-card__box">
+                            {icon && (
+                                <span className="hf-option-card__icon">
+                                    <Icon icon={icon} />
+                                </span>
+                            )}
+                            <span className="hf-option-card__text">
+                                <span className="hf-option-card__title">
+                                    {label}
+                                </span>
+                                {description && (
+                                    <span className="hf-option-card__desc">
+                                        {description}
+                                    </span>
+                                )}
                             </span>
-                        )}
-                        <span className="hf-option-card__text">
-                            <span className="hf-option-card__title">{label}</span>
-                            {description && <span className="hf-option-card__desc">{description}</span>}
+                            <Icon
+                                icon="solar:check-circle-bold"
+                                className="hf-option-card__check"
+                            />
                         </span>
-                        <Icon icon="solar:check-circle-bold" className="hf-option-card__check" />
-                    </span>
-                </label>
-            ))}
+                    </label>
+                ),
+            )}
         </div>
     );
 }

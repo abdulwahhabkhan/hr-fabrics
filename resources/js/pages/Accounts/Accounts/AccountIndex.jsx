@@ -18,10 +18,15 @@ const AccountIndex = () => {
             <Head title="Accounts" />
             <PageHeader
                 title="Accounts"
-                description={accounts.total ? `${accounts.total} total` : undefined}
+                description={
+                    accounts.total ? `${accounts.total} total` : undefined
+                }
                 buttons={
                     canAdd && (
-                        <InertiaLink href={accountsRoutes.create()} className="btn btn-sm btn-theme">
+                        <InertiaLink
+                            href={accountsRoutes.create()}
+                            className="btn btn-sm btn-theme"
+                        >
                             <Icon icon="solar:add-bold-duotone" /> New account
                         </InertiaLink>
                     )
@@ -39,7 +44,9 @@ const AccountIndex = () => {
                             canUpdate={canUpdate}
                             canDelete={canDelete}
                         />
-                        {data.length === 0 && <NoData label="No accounts found." />}
+                        {data.length === 0 && (
+                            <NoData label="No accounts found." />
+                        )}
                         <PaginationFull meta={accounts} />
                     </PanelBody>
                 </Panel>

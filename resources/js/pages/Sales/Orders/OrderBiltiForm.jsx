@@ -13,7 +13,10 @@ import NoData from '@/components/NoData.jsx';
 import { DeleteAjax } from '@/components/Actions';
 import orderRoute from '@/routes/sales/order';
 import orders from '@/routes/sales/orders';
-import { deleteMethod as deleteFileRoute, show as showFile } from '@/routes/file';
+import {
+    deleteMethod as deleteFileRoute,
+    show as showFile,
+} from '@/routes/file';
 
 const OrderBiltiForm = () => {
     const {
@@ -117,9 +120,11 @@ const OrderBiltiForm = () => {
                                                             className={
                                                                 'btn btn-sm btn-outline-cyan flex-fill'
                                                             }
-                                                            href={showFile(
-                                                                file.id,
-                                                            ).url}
+                                                            href={
+                                                                showFile(
+                                                                    file.id,
+                                                                ).url
+                                                            }
                                                             target={'_blank'}
                                                             rel={
                                                                 'noopener noreferrer'
@@ -225,9 +230,10 @@ const OrderBiltiForm = () => {
                                                     className={
                                                         'btn btn-sm btn-outline-cyan flex-fill'
                                                     }
-                                                    href={showFile(
-                                                        attachment.id,
-                                                    ).url}
+                                                    href={
+                                                        showFile(attachment.id)
+                                                            .url
+                                                    }
                                                     target={'_blank'}
                                                     rel={'noopener noreferrer'}
                                                     title={'Download file'}

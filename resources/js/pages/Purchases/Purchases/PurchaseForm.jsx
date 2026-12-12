@@ -62,7 +62,11 @@ const PurchaseForm = () => {
     };
     const sendRequest = async (data) => {
         setProcessing(true);
-        Inertia.put(pos.update(order['id']), { ...data, status: status_open }, options);
+        Inertia.put(
+            pos.update(order['id']),
+            { ...data, status: status_open },
+            options,
+        );
     };
     const confirmRequest = async (data) => {
         if (items.length === 0) {
@@ -85,7 +89,11 @@ const PurchaseForm = () => {
         }
 
         setProcessing(true);
-        Inertia.put(pos.update(order['id']), { ...data, status: status_close }, options);
+        Inertia.put(
+            pos.update(order['id']),
+            { ...data, status: status_close },
+            options,
+        );
     };
 
     const openItemForm = (row) => {
@@ -248,7 +256,9 @@ const PurchaseForm = () => {
                                                             type="button"
                                                             className="btn btn-link p-0 hf-cell-title hf-link text-start"
                                                             onClick={() =>
-                                                                openItemForm(row)
+                                                                openItemForm(
+                                                                    row,
+                                                                )
                                                             }
                                                         >
                                                             {product_name}
@@ -283,7 +293,9 @@ const PurchaseForm = () => {
                                                                 title="Edit item"
                                                                 aria-label={`Edit ${product_name}`}
                                                                 onClick={() =>
-                                                                    openItemForm(row)
+                                                                    openItemForm(
+                                                                        row,
+                                                                    )
                                                                 }
                                                             >
                                                                 <Icon icon="solar:pen-2-bold-duotone" />
@@ -293,7 +305,9 @@ const PurchaseForm = () => {
                                                                 title="Remove item"
                                                             >
                                                                 <DeleteAjax
-                                                                    onDelete={deleteItem}
+                                                                    onDelete={
+                                                                        deleteItem
+                                                                    }
                                                                     id={id}
                                                                 />
                                                             </span>
@@ -368,27 +382,43 @@ const PurchaseForm = () => {
                             </div>
                             <Row className="g-3">
                                 <Col sm={4}>
-                                    <FormField label="Bill no" htmlFor="bill_no" required>
+                                    <FormField
+                                        label="Bill no"
+                                        htmlFor="bill_no"
+                                        required
+                                    >
                                         <Form.Control
                                             id="bill_no"
                                             isInvalid={errors.bill_no}
-                                            {...register('bill_no', { required: true })}
+                                            {...register('bill_no', {
+                                                required: true,
+                                            })}
                                             placeholder="Bill no"
                                         />
                                     </FormField>
                                 </Col>
                                 <Col sm={4}>
-                                    <FormField label="Lot no" htmlFor="lot_no" required>
+                                    <FormField
+                                        label="Lot no"
+                                        htmlFor="lot_no"
+                                        required
+                                    >
                                         <Form.Control
                                             id="lot_no"
                                             isInvalid={errors.lot_no}
-                                            {...register('lot_no', { required: true })}
+                                            {...register('lot_no', {
+                                                required: true,
+                                            })}
                                             placeholder="Lot no"
                                         />
                                     </FormField>
                                 </Col>
                                 <Col sm={4}>
-                                    <FormField label="Bilti no" htmlFor="bilti_no" hint="Taken from the fabric receiving.">
+                                    <FormField
+                                        label="Bilti no"
+                                        htmlFor="bilti_no"
+                                        hint="Taken from the fabric receiving."
+                                    >
                                         <Form.Control
                                             id="bilti_no"
                                             readOnly
@@ -397,7 +427,10 @@ const PurchaseForm = () => {
                                     </FormField>
                                 </Col>
                                 <Col sm={12}>
-                                    <FormField label="Remarks" htmlFor="remarks">
+                                    <FormField
+                                        label="Remarks"
+                                        htmlFor="remarks"
+                                    >
                                         <Form.Control
                                             id="remarks"
                                             as="textarea"

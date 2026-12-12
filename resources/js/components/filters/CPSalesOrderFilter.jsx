@@ -1,31 +1,31 @@
-import React, { useEffect, useState } from "react";
-import { Inertia, usePage } from "@/util/Inertia";
-import { usePrevious } from "react-use";
-import pickBy from "lodash/pickBy";
-import { FormControl, InputGroup } from "react-bootstrap";
-import { STATUS_CLOSE, STATUS_OPEN } from "@/util/util";
-import FilterButton from "@/components/button/FilterButton.jsx";
+import React, { useEffect, useState } from 'react';
+import { Inertia, usePage } from '@/util/Inertia';
+import { usePrevious } from 'react-use';
+import pickBy from 'lodash/pickBy';
+import { FormControl, InputGroup } from 'react-bootstrap';
+import { STATUS_CLOSE, STATUS_OPEN } from '@/util/util';
+import FilterButton from '@/components/button/FilterButton.jsx';
 
 export default () => {
     const { filters } = usePage().props;
 
     const [values, setValues] = useState({
-        customer_name: filters.customer_name || "",
-        invoice_no: filters.invoice_no || "",
-        lot_no: filters.lot_no || "",
-        paid: filters.paid || "",
-        shipped: filters.shipped || "",
+        customer_name: filters.customer_name || '',
+        invoice_no: filters.invoice_no || '',
+        lot_no: filters.lot_no || '',
+        paid: filters.paid || '',
+        shipped: filters.shipped || '',
     });
 
     const prevValues = usePrevious(values);
 
     function reset() {
         setValues({
-            customer_name: "",
-            invoice_no: "",
-            lot_no: "",
-            paid: "",
-            shipped: "",
+            customer_name: '',
+            invoice_no: '',
+            lot_no: '',
+            paid: '',
+            shipped: '',
         });
     }
 
@@ -34,13 +34,16 @@ export default () => {
         if (prevValues) {
             const { cancel, token } = axios.CancelToken.source();
             const timeOutId = setTimeout(() => {
-                const query = Object.keys(pickBy(values)).length ? pickBy(values) : { remember: "forget" };
+                const query = Object.keys(pickBy(values)).length
+                    ? pickBy(values)
+                    : { remember: 'forget' };
                 Inertia.get(window.location.pathname, query, {
                     replace: true,
                     preserveState: true,
                 });
             }, 500);
-            return () => cancel("No longer latest query") || clearTimeout(timeOutId);
+            return () =>
+                cancel('No longer latest query') || clearTimeout(timeOutId);
         }
     }, [values]);
 
@@ -56,7 +59,9 @@ export default () => {
 
     function doSearch(e) {
         e.preventDefault();
-        const query = Object.keys(pickBy(values)).length ? pickBy(values) : { remember: "forget" };
+        const query = Object.keys(pickBy(values)).length
+            ? pickBy(values)
+            : { remember: 'forget' };
         Inertia.get(window.location.pathname, query, {
             replace: true,
             preserveState: true,
@@ -70,7 +75,7 @@ export default () => {
                     <FormControl
                         placeholder="invoice no"
                         type="text"
-                        name={"invoice_no"}
+                        name={'invoice_no'}
                         className="input-150"
                         autoComplete="off"
                         value={values.invoice_no}
@@ -79,7 +84,7 @@ export default () => {
                     <FormControl
                         placeholder="lot no"
                         type="text"
-                        name={"lot_no"}
+                        name={'lot_no'}
                         className="input-150"
                         autoComplete="off"
                         value={values.lot_no}
@@ -88,7 +93,7 @@ export default () => {
                     <FormControl
                         placeholder="customer name"
                         type="text"
-                        name={"customer_name"}
+                        name={'customer_name'}
                         className="input-white"
                         autoComplete="off"
                         value={values.customer_name}
@@ -96,13 +101,13 @@ export default () => {
                     />
                     <FormControl
                         as="select"
-                        name={"paid"}
+                        name={'paid'}
                         className="form-select input-150"
                         autoComplete="off"
                         value={values.paid}
                         onChange={handleChange}
                     >
-                        <option value={""}>Paid</option>
+                        <option value={''}>Paid</option>
                         <option value={1}>Yes</option>
                         <option value={0}>No</option>
                     </FormControl>
@@ -120,13 +125,13 @@ export default () => {
                     </FormControl>*/}
                     <FormControl
                         as="select"
-                        name={"status"}
+                        name={'status'}
                         className="form-select input-150"
                         autoComplete="off"
                         value={values.status}
                         onChange={handleChange}
                     >
-                        <option value={""}>Status</option>
+                        <option value={''}>Status</option>
                         <option value={STATUS_CLOSE}>Close</option>
                         <option value={STATUS_OPEN}>Open</option>
                     </FormControl>

@@ -32,5 +32,9 @@ export default function AccountTypeBadge({ type }) {
         return <span className="hf-muted-value">—</span>;
     }
 
-    return <span className={`hf-pill tone-${toneForType(type)}`}>{type.replace(/[_-]+/g, ' ')}</span>;
+    return (
+        <span className={`hf-pill tone-${toneForType(type)}`}>
+            {type.replace(/[_-]+/g, ' ')}
+        </span>
+    );
 }

@@ -103,12 +103,16 @@ const JournalBookIndex = () => {
                                                     <td className={'actions'}>
                                                         {canUpdate && (
                                                             <InertiaEdit
-                                                                href={journals.show(id)}
+                                                                href={journals.show(
+                                                                    id,
+                                                                )}
                                                             />
                                                         )}
                                                         {canDelete && (
                                                             <Delete
-                                                                action={journals.destroy}
+                                                                action={
+                                                                    journals.destroy
+                                                                }
                                                                 id={id}
                                                             />
                                                         )}

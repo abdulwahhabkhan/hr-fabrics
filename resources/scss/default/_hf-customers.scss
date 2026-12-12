@@ -3,64 +3,112 @@
 // Shared list primitives live in _hf-list.scss
 // ===========================================================================
 
-.hf-credit { font-weight: 600; color: var(--hf-text); font-variant-numeric: tabular-nums; }
-.hf-currency { margin-right: .2em; font-size: .85em; font-weight: 500; color: var(--hf-text-3); }
+.hf-credit {
+    font-weight: 600;
+    color: var(--hf-text);
+    font-variant-numeric: tabular-nums;
+}
+.hf-currency {
+    margin-right: 0.2em;
+    font-size: 0.85em;
+    font-weight: 500;
+    color: var(--hf-text-3);
+}
 .hf-discount {
-  display: inline-block;
-  padding: .1rem .5rem;
-  border-radius: 999px;
-  background: var(--hf-gold-50);
-  color: var(--hf-gold-text);
-  font-size: .75rem;
-  font-weight: 600;
-  white-space: nowrap;
+    display: inline-block;
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    background: var(--hf-gold-50);
+    color: var(--hf-gold-text);
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
 }
 
 // ---------------------------------------------------------------------------
 // Table view
 // ---------------------------------------------------------------------------
 .hf-cust-name {
-  margin: 0;
-  font-weight: 600;
-  line-height: 1.3;
-  color: var(--hf-navy);
-  letter-spacing: -.01em;
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--hf-navy);
+    letter-spacing: -0.01em;
 }
 
 .hf-cust-table {
-  .hf-cust-cell {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    column-gap: .75rem;
-    min-width: 190px;
-    .urdu { font-size: .9rem; color: var(--hf-text-2); white-space: nowrap; }
-  }
-  > :not(caption) > * > * { padding-inline: .6rem; }
-  .hf-cust-name { font-size: .8125rem; }
-  .hf-cust-sub {
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: .6rem;
-    justify-content: flex-start;
-    margin-top: .1rem;
-    font-size: .75rem;
-    color: var(--hf-text-3);
-    .urdu { font-size: .9rem; color: var(--hf-text-2); white-space: nowrap; }
-  }
-  .hf-cust-address { min-width: 160px; max-width: 200px; color: var(--hf-text-3); font-size: .75rem; }
-  .hf-cust-city { font-size: .8125rem; font-weight: 500; color: var(--hf-text); margin-bottom: .1rem; }
+    .hf-cust-cell {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        column-gap: 0.75rem;
+        min-width: 190px;
+        .urdu {
+            font-size: 0.9rem;
+            color: var(--hf-text-2);
+            white-space: nowrap;
+        }
+    }
+    > :not(caption) > * > * {
+        padding-inline: 0.6rem;
+    }
+    .hf-cust-name {
+        font-size: 0.8125rem;
+    }
+    .hf-cust-sub {
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: 0.6rem;
+        justify-content: flex-start;
+        margin-top: 0.1rem;
+        font-size: 0.75rem;
+        color: var(--hf-text-3);
+        .urdu {
+            font-size: 0.9rem;
+            color: var(--hf-text-2);
+            white-space: nowrap;
+        }
+    }
+    .hf-cust-address {
+        min-width: 160px;
+        max-width: 200px;
+        color: var(--hf-text-3);
+        font-size: 0.75rem;
+    }
+    .hf-cust-city {
+        font-size: 0.8125rem;
+        font-weight: 500;
+        color: var(--hf-text);
+        margin-bottom: 0.1rem;
+    }
 
-  > tbody > tr.is-suspended > td { background: #fdf6f4; }
-  > tbody > tr.is-suspended > td:first-child { box-shadow: inset 3px 0 0 #c9503f; }
-  > tbody > tr > td:first-child, > thead > tr > th:first-child { padding-left: .9rem; }
+    > tbody > tr.is-suspended > td {
+        background: #fdf6f4;
+    }
+    > tbody > tr.is-suspended > td:first-child {
+        box-shadow: inset 3px 0 0 #c9503f;
+    }
+    > tbody > tr > td:first-child,
+    > thead > tr > th:first-child {
+        padding-left: 0.9rem;
+    }
 }
 
 // Condensed variant (customers & suppliers lists): 8px cell padding.
 .hf-cust-table.is-condensed {
-  > :not(caption) > * > * { padding: 8px; }
-  > tbody > tr > td:first-child, > thead > tr > th:first-child { padding-left: 8px; }
+    > :not(caption) > * > * {
+        padding: 8px;
+    }
+    > tbody > tr > td:first-child,
+    > thead > tr > th:first-child {
+        padding-left: 8px;
+    }
 }
 
 // Suppliers table reuses .hf-cust-table; address stays on one line.
-.hf-supplier-address { max-width: 0; width: 100%; color: var(--hf-text-3); font-size: .75rem; }
+.hf-supplier-address {
+    max-width: 0;
+    width: 100%;
+    color: var(--hf-text-3);
+    font-size: 0.75rem;
+}

@@ -46,7 +46,11 @@ export const InventoryFilter = ({ filters }) => {
                     <Col lg={2}>
                         <Form.Group className="mb-3">
                             <Form.Label>Location:</Form.Label>
-                            <Form.Control className={'form-select'} as={'select'} {...register('location')}>
+                            <Form.Control
+                                className={'form-select'}
+                                as={'select'}
+                                {...register('location')}
+                            >
                                 <option value="">All Locations</option>
                                 {locations.map(({ id, name }) => (
                                     <option key={id} value={id}>

@@ -21,14 +21,29 @@ class Header extends React.Component {
                 {({ toggleMobileTopMenu }) => (
                     <div id="header" className="app-header animate-fade-up">
                         <div className="navbar-header">
-                            <Navbar.Brand href="/" className="fw-500 text-theme py-1">
-                                <img src={logo} alt={this.props.appName} className={"logo me-1"} />
+                            <Navbar.Brand
+                                href="/"
+                                className="fw-500 text-theme py-1"
+                            >
+                                <img
+                                    src={logo}
+                                    alt={this.props.appName}
+                                    className={'logo me-1'}
+                                />
                                 <span className="brand-text">
-                                    <span className="brand-name">{this.props.appName}</span>
-                                    <small className="brand-sub">{AppSubName}</small>
+                                    <span className="brand-name">
+                                        {this.props.appName}
+                                    </span>
+                                    <small className="brand-sub">
+                                        {AppSubName}
+                                    </small>
                                 </span>
                             </Navbar.Brand>
-                            <button type="button" className="navbar-mobile-toggler" onClick={toggleMobileTopMenu}>
+                            <button
+                                type="button"
+                                className="navbar-mobile-toggler"
+                                onClick={toggleMobileTopMenu}
+                            >
                                 <span className="icon-bar"></span>
                                 <span className="icon-bar"></span>
                                 <span className="icon-bar"></span>

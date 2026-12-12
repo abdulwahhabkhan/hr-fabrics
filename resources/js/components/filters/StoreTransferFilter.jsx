@@ -10,18 +10,18 @@ export default () => {
     const { filters } = usePage().props;
 
     const [values, setValues] = useState({
-        transfer_no: filters.transfer_no || "",
-        store: filters.store || "",
-        status: filters.status || "",
+        transfer_no: filters.transfer_no || '',
+        store: filters.store || '',
+        status: filters.status || '',
     });
 
     const prevValues = usePrevious(values);
 
     function reset() {
         setValues({
-            transfer_no: "",
-            store: "",
-            status: "",
+            transfer_no: '',
+            store: '',
+            status: '',
         });
     }
 
@@ -30,13 +30,16 @@ export default () => {
         if (prevValues) {
             const { cancel, token } = axios.CancelToken.source();
             const timeOutId = setTimeout(() => {
-                const query = Object.keys(pickBy(values)).length ? pickBy(values) : { remember: "forget" };
+                const query = Object.keys(pickBy(values)).length
+                    ? pickBy(values)
+                    : { remember: 'forget' };
                 Inertia.get(window.location.pathname, query, {
                     replace: true,
                     preserveState: true,
                 });
             }, 500);
-            return () => cancel("No longer latest query") || clearTimeout(timeOutId);
+            return () =>
+                cancel('No longer latest query') || clearTimeout(timeOutId);
         }
     }, [values]);
 
@@ -57,7 +60,7 @@ export default () => {
                     <FormControl
                         placeholder="Transfer No"
                         type="text"
-                        name={"transfer_no"}
+                        name={'transfer_no'}
                         className="input-150"
                         autoComplete="off"
                         value={values.transfer_no}
@@ -66,7 +69,7 @@ export default () => {
                     <FormControl
                         placeholder="Store"
                         type="text"
-                        name={"store"}
+                        name={'store'}
                         className="input-white"
                         autoComplete="off"
                         value={values.store}
@@ -74,18 +77,20 @@ export default () => {
                     />
                     <FormControl
                         as="select"
-                        name={"status"}
+                        name={'status'}
                         className="form-select input-150"
                         autoComplete="off"
                         value={values.status}
                         onChange={handleChange}
                     >
-                        <option value={""}>Status</option>
+                        <option value={''}>Status</option>
                         <option value={ORDER_OPEN}>Open</option>
                         <option value={ORDER_CLOSED}>Closed</option>
                     </FormControl>
 
-                    {Object.keys(pickBy(values)).length > 0 && <FilterButton onClick={reset} />}
+                    {Object.keys(pickBy(values)).length > 0 && (
+                        <FilterButton onClick={reset} />
+                    )}
                 </InputGroup>
             </div>
         </div>

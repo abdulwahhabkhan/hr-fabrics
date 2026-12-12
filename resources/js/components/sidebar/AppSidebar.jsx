@@ -5,10 +5,18 @@ import SidebarNav from './SidebarNav';
 import SidebarUser from './SidebarUser';
 import SidebarGlyph from './SidebarGlyph';
 
-export default function AppSidebar({ collapsed, onToggle, mobileOpen, onMobileClose }) {
+export default function AppSidebar({
+    collapsed,
+    onToggle,
+    mobileOpen,
+    onMobileClose,
+}) {
     return (
         <>
-            <aside id="sidebar" className={cx('hf-sidebar', { 'is-mobile-open': mobileOpen })}>
+            <aside
+                id="sidebar"
+                className={cx('hf-sidebar', { 'is-mobile-open': mobileOpen })}
+            >
                 <div className="hf-sidebar-head">
                     <SidebarBrand tone="light" />
                     <button
@@ -25,10 +33,15 @@ export default function AppSidebar({ collapsed, onToggle, mobileOpen, onMobileCl
                     type="button"
                     className="hf-sidebar-toggle"
                     onClick={onToggle}
-                    aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+                    aria-label={
+                        collapsed ? 'Expand sidebar' : 'Collapse sidebar'
+                    }
                     title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
                 >
-                    <SidebarGlyph name={collapsed ? 'chevronRight' : 'chevronLeft'} size={14} />
+                    <SidebarGlyph
+                        name={collapsed ? 'chevronRight' : 'chevronLeft'}
+                        size={14}
+                    />
                 </button>
 
                 <div className="hf-sidebar-body">
@@ -40,7 +53,9 @@ export default function AppSidebar({ collapsed, onToggle, mobileOpen, onMobileCl
                 </div>
             </aside>
 
-            {mobileOpen && <div className="hf-sidebar-backdrop" onClick={onMobileClose} />}
+            {mobileOpen && (
+                <div className="hf-sidebar-backdrop" onClick={onMobileClose} />
+            )}
         </>
     );
 }

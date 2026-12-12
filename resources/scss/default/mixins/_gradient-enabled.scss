@@ -1,5 +1,5 @@
 @mixin gradient-enabled() {
-	.app-gradient-enabled & {
-		@content;
-	}
+    .app-gradient-enabled & {
+        @content;
+    }
 }

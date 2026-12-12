@@ -8,7 +8,10 @@ import { PageContent, PageHeader } from '@/components/page.jsx';
 import { Panel, PanelBody, PanelHeader } from '@/components/panel/panel';
 import { Moment } from '@/components/Moment';
 import NoData from '@/components/NoData.jsx';
-import { OrderAllocation, OrderStatus } from '@/components/sales/OrderTable.jsx';
+import {
+    OrderAllocation,
+    OrderStatus,
+} from '@/components/sales/OrderTable.jsx';
 import orders from '@/routes/sales/orders';
 import pos from '@/routes/purchases/pos';
 import reports from '@/routes/reports';
@@ -324,44 +327,67 @@ function UnallocatedOrders({ data, canView }) {
                 heading={
                     <>
                         Confirmed, not allocated{' '}
-                        {total > 0 && <span className="hf-count-badge">{total}</span>}
+                        {total > 0 && (
+                            <span className="hf-count-badge">{total}</span>
+                        )}
                     </>
                 }
                 buttons={
                     total > rows.length && (
-                        <span className="hf-muted-value small">Oldest {rows.length} of {total}</span>
+                        <span className="hf-muted-value small">
+                            Oldest {rows.length} of {total}
+                        </span>
                     )
                 }
             />
             <PanelBody>
                 {rows.length ? (
                     <ul className="hf-activity">
-                        {rows.map(({ id, invoice_no, customer_name, city, net_total, allocation, transaction_date }) => (
-                            <li key={id}>
-                                <div className="hf-activity-main">
-                                    {canView ? (
-                                        <InertiaLink href={orders.show(id)} className="hf-link hf-mono">
-                                            {invoice_no || `#${id}`}
-                                        </InertiaLink>
-                                    ) : (
-                                        <span className="hf-mono">{invoice_no || `#${id}`}</span>
-                                    )}
-                                    <span className="hf-activity-party">
-                                        {customer_name}
-                                        {city && <span className="hf-muted-value">, {city}</span>}
-                                    </span>
-                                </div>
-                                <div className="hf-activity-side">
-                                    <span className="hf-mono fw-semibold">
-                                        <Amount value={net_total} />
-                                    </span>
-                                    <span className="hf-muted-value small">
-                                        <Moment date={transaction_date} />
-                                    </span>
-                                </div>
-                                <OrderAllocation allocation={allocation} />
-                            </li>
-                        ))}
+                        {rows.map(
+                            ({
+                                id,
+                                invoice_no,
+                                customer_name,
+                                city,
+                                net_total,
+                                allocation,
+                                transaction_date,
+                            }) => (
+                                <li key={id}>
+                                    <div className="hf-activity-main">
+                                        {canView ? (
+                                            <InertiaLink
+                                                href={orders.show(id)}
+                                                className="hf-link hf-mono"
+                                            >
+                                                {invoice_no || `#${id}`}
+                                            </InertiaLink>
+                                        ) : (
+                                            <span className="hf-mono">
+                                                {invoice_no || `#${id}`}
+                                            </span>
+                                        )}
+                                        <span className="hf-activity-party">
+                                            {customer_name}
+                                            {city && (
+                                                <span className="hf-muted-value">
+                                                    , {city}
+                                                </span>
+                                            )}
+                                        </span>
+                                    </div>
+                                    <div className="hf-activity-side">
+                                        <span className="hf-mono fw-semibold">
+                                            <Amount value={net_total} />
+                                        </span>
+                                        <span className="hf-muted-value small">
+                                            <Moment date={transaction_date} />
+                                        </span>
+                                    </div>
+                                    <OrderAllocation allocation={allocation} />
+                                </li>
+                            ),
+                        )}
                     </ul>
                 ) : (
                     <NoData
@@ -396,7 +422,8 @@ function UnallocatedOrdersSkeleton() {
 }
 
 const Dashboard = () => {
-    const { stats, trend, recent_orders, unallocated_orders, auth } = usePage().props;
+    const { stats, trend, recent_orders, unallocated_orders, auth } =
+        usePage().props;
     const permissions = auth?.permissions ?? [];
     const can = (name) => permissions.includes(name);
     const firstName = auth?.user?.name?.split(' ')[0];
@@ -454,7 +481,10 @@ const Dashboard = () => {
                     />
                 </div>
 
-                <Deferred data="unallocated_orders" fallback={<UnallocatedOrdersSkeleton />}>
+                <Deferred
+                    data="unallocated_orders"
+                    fallback={<UnallocatedOrdersSkeleton />}
+                >
                     <UnallocatedOrders
                         data={unallocated_orders}
                         canView={can('sales.orders.index')}

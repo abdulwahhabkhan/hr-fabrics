@@ -1,7 +1,7 @@
-import {InertiaLink} from "@/util/Inertia";
+import { InertiaLink } from '@/util/Inertia';
 import React from 'react';
 
-export default function NavLink({href, active, children}) {
+export default function NavLink({ href, active, children }) {
     return (
         <InertiaLink
             href={href}

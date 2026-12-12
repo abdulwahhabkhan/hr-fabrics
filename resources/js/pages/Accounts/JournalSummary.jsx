@@ -15,16 +15,36 @@ import SummaryStat from '@/components/SummaryStat.jsx';
 const toNumber = (value) => parseFloat(value) || 0;
 
 function Money({ value }) {
-    return <NumberFormat displayType="text" value={value} thousandSeparator decimalScale={2} />;
+    return (
+        <NumberFormat
+            displayType="text"
+            value={value}
+            thousandSeparator
+            decimalScale={2}
+        />
+    );
 }
 
 const JournalSummary = () => {
-    const { page_header, back_url, journal, source_info, detail, reference_no } = usePage().props;
+    const {
+        page_header,
+        back_url,
+        journal,
+        source_info,
+        detail,
+        reference_no,
+    } = usePage().props;
     const transactions = journal?.transactions ?? [];
 
     const totals = useMemo(() => {
-        const debit = transactions.reduce((total, row) => total + toNumber(row.dr), 0);
-        const credit = transactions.reduce((total, row) => total + toNumber(row.cr), 0);
+        const debit = transactions.reduce(
+            (total, row) => total + toNumber(row.dr),
+            0,
+        );
+        const credit = transactions.reduce(
+            (total, row) => total + toNumber(row.cr),
+            0,
+        );
 
         return { debit, credit };
     }, [transactions]);
@@ -44,14 +64,23 @@ const JournalSummary = () => {
             />
             <PageContent>
                 <div className="hf-order-summary mb-3">
-                    <SummaryStat icon="solar:list-check-bold-duotone" label="Entries">
+                    <SummaryStat
+                        icon="solar:list-check-bold-duotone"
+                        label="Entries"
+                    >
                         {transactions.length}
                     </SummaryStat>
-                    <SummaryStat icon="solar:arrow-right-down-bold-duotone" label="Total debit">
+                    <SummaryStat
+                        icon="solar:arrow-right-down-bold-duotone"
+                        label="Total debit"
+                    >
                         <span className="hf-currency">Rs</span>
                         <Money value={totals.debit} />
                     </SummaryStat>
-                    <SummaryStat icon="solar:arrow-left-up-bold-duotone" label="Total credit">
+                    <SummaryStat
+                        icon="solar:arrow-left-up-bold-duotone"
+                        label="Total credit"
+                    >
                         <span className="hf-currency">Rs</span>
                         <Money value={totals.credit} />
                     </SummaryStat>
@@ -64,7 +93,9 @@ const JournalSummary = () => {
                                 heading={
                                     <>
                                         Entries{' '}
-                                        <span className="hf-muted-value fw-normal">({transactions.length})</span>
+                                        <span className="hf-muted-value fw-normal">
+                                            ({transactions.length})
+                                        </span>
                                     </>
                                 }
                             />
@@ -74,56 +105,102 @@ const JournalSummary = () => {
                                         <thead>
                                             <tr>
                                                 <th>Account</th>
-                                                <th className="w-1 text-end">Debit</th>
-                                                <th className="w-1 text-end">Credit</th>
+                                                <th className="w-1 text-end">
+                                                    Debit
+                                                </th>
+                                                <th className="w-1 text-end">
+                                                    Credit
+                                                </th>
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            {transactions.map((transaction, index) => (
-                                                <tr key={transaction.id ?? index}>
-                                                    <td>
-                                                        <span className="hf-cell-title">
-                                                            {transaction.account_summary?.name}
-                                                        </span>
-                                                        {transaction.account_summary?.city && (
-                                                            <span className="hf-order-meta">
-                                                                , {transaction.account_summary.city}
+                                            {transactions.map(
+                                                (transaction, index) => (
+                                                    <tr
+                                                        key={
+                                                            transaction.id ??
+                                                            index
+                                                        }
+                                                    >
+                                                        <td>
+                                                            <span className="hf-cell-title">
+                                                                {
+                                                                    transaction
+                                                                        .account_summary
+                                                                        ?.name
+                                                                }
                                                             </span>
-                                                        )}
-                                                    </td>
-                                                    <td className="num text-end text-nowrap hf-mono">
-                                                        {toNumber(transaction.dr) > 0 ? (
-                                                            <Money value={transaction.dr} />
-                                                        ) : (
-                                                            <span className="hf-muted-value">—</span>
-                                                        )}
-                                                    </td>
-                                                    <td className="num text-end text-nowrap hf-mono">
-                                                        {toNumber(transaction.cr) > 0 ? (
-                                                            <Money value={transaction.cr} />
-                                                        ) : (
-                                                            <span className="hf-muted-value">—</span>
-                                                        )}
-                                                    </td>
-                                                </tr>
-                                            ))}
+                                                            {transaction
+                                                                .account_summary
+                                                                ?.city && (
+                                                                <span className="hf-order-meta">
+                                                                    ,{' '}
+                                                                    {
+                                                                        transaction
+                                                                            .account_summary
+                                                                            .city
+                                                                    }
+                                                                </span>
+                                                            )}
+                                                        </td>
+                                                        <td className="num text-end text-nowrap hf-mono">
+                                                            {toNumber(
+                                                                transaction.dr,
+                                                            ) > 0 ? (
+                                                                <Money
+                                                                    value={
+                                                                        transaction.dr
+                                                                    }
+                                                                />
+                                                            ) : (
+                                                                <span className="hf-muted-value">
+                                                                    —
+                                                                </span>
+                                                            )}
+                                                        </td>
+                                                        <td className="num text-end text-nowrap hf-mono">
+                                                            {toNumber(
+                                                                transaction.cr,
+                                                            ) > 0 ? (
+                                                                <Money
+                                                                    value={
+                                                                        transaction.cr
+                                                                    }
+                                                                />
+                                                            ) : (
+                                                                <span className="hf-muted-value">
+                                                                    —
+                                                                </span>
+                                                            )}
+                                                        </td>
+                                                    </tr>
+                                                ),
+                                            )}
                                         </tbody>
                                         {transactions.length > 0 && (
                                             <tfoot>
                                                 <tr>
                                                     <th>Total</th>
                                                     <th className="num text-end text-nowrap hf-mono">
-                                                        <Money value={totals.debit} />
+                                                        <Money
+                                                            value={totals.debit}
+                                                        />
                                                     </th>
                                                     <th className="num text-end text-nowrap hf-mono">
-                                                        <Money value={totals.credit} />
+                                                        <Money
+                                                            value={
+                                                                totals.credit
+                                                            }
+                                                        />
                                                     </th>
                                                 </tr>
                                             </tfoot>
                                         )}
                                     </table>
                                 </div>
-                                {transactions.length === 0 && <NoData label="No ledger entries posted." />}
+                                {transactions.length === 0 && (
+                                    <NoData label="No ledger entries posted." />
+                                )}
                             </PanelBody>
                         </Panel>
                     </Col>
@@ -135,21 +212,32 @@ const JournalSummary = () => {
                                         <Icon icon="solar:document-text-bold-duotone" />
                                     </span>
                                     <div>
-                                        <h2 className="hf-form-section__title">Voucher info</h2>
-                                        <p className="hf-form-section__desc">Journal posted for this document.</p>
+                                        <h2 className="hf-form-section__title">
+                                            Voucher info
+                                        </h2>
+                                        <p className="hf-form-section__desc">
+                                            Journal posted for this document.
+                                        </p>
                                     </div>
                                 </div>
 
                                 <dl className="hf-order-breakdown mt-0">
                                     <div>
                                         <dt>Voucher no</dt>
-                                        <dd className="hf-mono">{journal?.reference_no ?? '—'}</dd>
+                                        <dd className="hf-mono">
+                                            {journal?.reference_no ?? '—'}
+                                        </dd>
                                     </div>
                                     <div>
                                         <dt>Transaction date</dt>
                                         <dd>
                                             {journal?.posted_at ? (
-                                                <Moment format={settings.DATE_FORMAT} date={journal.posted_at} />
+                                                <Moment
+                                                    format={
+                                                        settings.DATE_FORMAT
+                                                    }
+                                                    date={journal.posted_at}
+                                                />
                                             ) : (
                                                 '—'
                                             )}
@@ -169,7 +257,9 @@ const JournalSummary = () => {
 
                                 {detail && (
                                     <div className="mt-3">
-                                        <div className="hf-order-stat__label mb-1">Detail</div>
+                                        <div className="hf-order-stat__label mb-1">
+                                            Detail
+                                        </div>
                                         <p className="mb-0">{detail}</p>
                                     </div>
                                 )}

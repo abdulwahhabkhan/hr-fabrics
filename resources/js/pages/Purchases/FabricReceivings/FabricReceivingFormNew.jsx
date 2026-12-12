@@ -7,7 +7,11 @@ import { Controller, useForm } from 'react-hook-form';
 import StyledSelect from '@/components/StyledSelect';
 import ValidationErrors from '@/components/ValidationErrors';
 import BackButton from '@/components/button/back';
-import { FormActions, FormField, FormSection } from '@/components/form/FormSection';
+import {
+    FormActions,
+    FormField,
+    FormSection,
+} from '@/components/form/FormSection';
 import fabricReceivings from '@/routes/purchases/fabric-receivings';
 
 const FabricReceivingFormNew = () => {
@@ -37,7 +41,12 @@ const FabricReceivingFormNew = () => {
             <PageHeader
                 title="New Fabric Receiving"
                 description="Pick a supplier to start a draft receiving"
-                buttons={<BackButton href={fabricReceivings.index()} label="Receivings" />}
+                buttons={
+                    <BackButton
+                        href={fabricReceivings.index()}
+                        label="Receivings"
+                    />
+                }
             />
 
             <PageContent>
@@ -50,14 +59,22 @@ const FabricReceivingFormNew = () => {
                                 title="Supplier"
                                 description="The receiving is created as a draft. You can add items, bilti and lot details on the next step."
                             >
-                                <FormField label="Supplier" required hint="Search by supplier name.">
+                                <FormField
+                                    label="Supplier"
+                                    required
+                                    hint="Search by supplier name."
+                                >
                                     <Controller
                                         render={({ field }) => (
                                             <StyledSelect
                                                 {...field}
                                                 options={suppliers}
-                                                getOptionValue={(option) => option['supplier_id']}
-                                                getOptionLabel={(option) => option['supplier_name']}
+                                                getOptionValue={(option) =>
+                                                    option['supplier_id']
+                                                }
+                                                getOptionLabel={(option) =>
+                                                    option['supplier_name']
+                                                }
                                                 placeholder="Select supplier..."
                                                 isClearable
                                                 autoFocus
@@ -67,13 +84,31 @@ const FabricReceivingFormNew = () => {
                                         name="supplier"
                                         rules={{ required: true }}
                                     />
-                                    {errors.supplier && <div className="invalid-feedback d-block">Please select a supplier.</div>}
+                                    {errors.supplier && (
+                                        <div className="invalid-feedback d-block">
+                                            Please select a supplier.
+                                        </div>
+                                    )}
                                 </FormField>
                             </FormSection>
                         </PanelBody>
-                        <FormActions hint={<><span className="hf-required">*</span> Required fields</>}>
-                            <BackButton href={fabricReceivings.index()} label="Cancel" />
-                            <LoadingButton type="submit" variant="theme" processing={processing}>
+                        <FormActions
+                            hint={
+                                <>
+                                    <span className="hf-required">*</span>{' '}
+                                    Required fields
+                                </>
+                            }
+                        >
+                            <BackButton
+                                href={fabricReceivings.index()}
+                                label="Cancel"
+                            />
+                            <LoadingButton
+                                type="submit"
+                                variant="theme"
+                                processing={processing}
+                            >
                                 Create receiving
                             </LoadingButton>
                         </FormActions>

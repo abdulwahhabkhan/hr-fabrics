@@ -27,17 +27,15 @@ export default ({ id, show, callback }) => {
     useEffect(() => {
         if (id) {
             setLoading(true);
-            axios
-                .get(journals.attachment(id).url)
-                .then((res) => {
-                    const {
-                        data: { journal, files, directory, morph_class },
-                    } = res;
-                    setFiles(files);
-                    setLoading(false);
-                    setJournal(journal);
-                    setFileMeta({ ...fileMeta, morph_class, directory });
-                });
+            axios.get(journals.attachment(id).url).then((res) => {
+                const {
+                    data: { journal, files, directory, morph_class },
+                } = res;
+                setFiles(files);
+                setLoading(false);
+                setJournal(journal);
+                setFileMeta({ ...fileMeta, morph_class, directory });
+            });
         }
     }, [id]);
     const appendFile = (file) => {
@@ -54,11 +52,7 @@ export default ({ id, show, callback }) => {
     const sendRequest = async (data) => {
         const post_data = { ...data, file: file };
         setProcessing(true);
-        Inertia.post(
-            attachmentRoutes.store(id),
-            post_data,
-            options,
-        );
+        Inertia.post(attachmentRoutes.store(id), post_data, options);
     };
     return (
         <>

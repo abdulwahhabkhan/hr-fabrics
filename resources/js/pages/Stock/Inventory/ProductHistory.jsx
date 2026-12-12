@@ -15,14 +15,52 @@ import NoData from '@/components/NoData.jsx';
  * InventoryService::getProductHistory(). Meters are stored unsigned.
  */
 const MOVEMENT_TYPES = {
-    Purchase: { totalKey: 'purchased', direction: 1, tone: 'green', icon: 'solar:download-minimalistic-bold-duotone' },
-    'Sale Return': { totalKey: 'saleReturns', direction: 1, tone: 'gold', icon: 'solar:undo-left-round-bold-duotone' },
-    Sale: { totalKey: 'sold', direction: -1, tone: 'navy', icon: 'solar:upload-minimalistic-bold-duotone' },
-    'PO Return': { totalKey: 'purchaseReturns', direction: -1, tone: 'red', icon: 'solar:undo-right-round-bold-duotone' },
-    'Transfer In': { totalKey: 'transferredIn', direction: 1, tone: 'teal', icon: 'solar:login-2-bold-duotone' },
-    'Transfer Out': { totalKey: 'transferredOut', direction: -1, tone: 'slate', icon: 'solar:logout-2-bold-duotone' },
-    'Conversion In': { direction: 1, tone: 'teal', icon: 'solar:scissors-bold-duotone' },
-    'Conversion Out': { direction: -1, tone: 'slate', icon: 'solar:scissors-bold-duotone' },
+    Purchase: {
+        totalKey: 'purchased',
+        direction: 1,
+        tone: 'green',
+        icon: 'solar:download-minimalistic-bold-duotone',
+    },
+    'Sale Return': {
+        totalKey: 'saleReturns',
+        direction: 1,
+        tone: 'gold',
+        icon: 'solar:undo-left-round-bold-duotone',
+    },
+    Sale: {
+        totalKey: 'sold',
+        direction: -1,
+        tone: 'navy',
+        icon: 'solar:upload-minimalistic-bold-duotone',
+    },
+    'PO Return': {
+        totalKey: 'purchaseReturns',
+        direction: -1,
+        tone: 'red',
+        icon: 'solar:undo-right-round-bold-duotone',
+    },
+    'Transfer In': {
+        totalKey: 'transferredIn',
+        direction: 1,
+        tone: 'teal',
+        icon: 'solar:login-2-bold-duotone',
+    },
+    'Transfer Out': {
+        totalKey: 'transferredOut',
+        direction: -1,
+        tone: 'slate',
+        icon: 'solar:logout-2-bold-duotone',
+    },
+    'Conversion In': {
+        direction: 1,
+        tone: 'teal',
+        icon: 'solar:scissors-bold-duotone',
+    },
+    'Conversion Out': {
+        direction: -1,
+        tone: 'slate',
+        icon: 'solar:scissors-bold-duotone',
+    },
 };
 
 const Meters = ({ value, className }) => (
@@ -44,7 +82,8 @@ const StatTile = ({ tone, icon, label, value, footer }) => (
             </span>
         </div>
         <div className="hf-stat-value">
-            <Meters value={value} /> <small className="fs-13px fw-semibold text-muted">m</small>
+            <Meters value={value} />{' '}
+            <small className="fs-13px fw-semibold text-muted">m</small>
         </div>
         {footer && <div className="hf-stat-footer">{footer}</div>}
     </div>
@@ -55,11 +94,24 @@ const ProductHistory = () => {
     const { locationLabel } = useStockLocations();
 
     const { rows, totals } = useMemo(() => {
-        const totals = { purchased: 0, sold: 0, purchaseReturns: 0, saleReturns: 0, transferredIn: 0, transferredOut: 0, in: 0, out: 0 };
+        const totals = {
+            purchased: 0,
+            sold: 0,
+            purchaseReturns: 0,
+            saleReturns: 0,
+            transferredIn: 0,
+            transferredOut: 0,
+            in: 0,
+            out: 0,
+        };
         let balance = 0;
 
         const rows = items.map((item) => {
-            const movement = MOVEMENT_TYPES[item.type] ?? { direction: 1, tone: 'slate', icon: 'solar:box-bold-duotone' };
+            const movement = MOVEMENT_TYPES[item.type] ?? {
+                direction: 1,
+                tone: 'slate',
+                icon: 'solar:box-bold-duotone',
+            };
             const meters = Number(item.meters) || 0;
 
             balance += movement.direction * meters;
@@ -76,7 +128,9 @@ const ProductHistory = () => {
     }, [items]);
 
     const product = items[0]?.product;
-    const productName = product ? `${product.name} ${product.finish ?? ''}`.trim() : null;
+    const productName = product
+        ? `${product.name} ${product.finish ?? ''}`.trim()
+        : null;
 
     return (
         <>
@@ -102,21 +156,38 @@ const ProductHistory = () => {
                             icon="solar:download-minimalistic-bold-duotone"
                             label="Purchased"
                             value={totals.purchased}
-                            footer={<>Total in <Meters value={totals.in} /> m incl. customer returns</>}
+                            footer={
+                                <>
+                                    Total in <Meters value={totals.in} /> m
+                                    incl. customer returns
+                                </>
+                            }
                         />
                         <StatTile
                             tone="navy"
                             icon="solar:upload-minimalistic-bold-duotone"
                             label="Sold"
                             value={totals.sold}
-                            footer={<>Total out <Meters value={totals.out} /> m incl. supplier returns</>}
+                            footer={
+                                <>
+                                    Total out <Meters value={totals.out} /> m
+                                    incl. supplier returns
+                                </>
+                            }
                         />
                         <StatTile
                             tone="gold"
                             icon="solar:undo-left-round-bold-duotone"
                             label="Returns"
                             value={totals.purchaseReturns + totals.saleReturns}
-                            footer={<>Supplier <Meters value={totals.purchaseReturns} /> m · Customer <Meters value={totals.saleReturns} /> m</>}
+                            footer={
+                                <>
+                                    Supplier{' '}
+                                    <Meters value={totals.purchaseReturns} /> m
+                                    · Customer{' '}
+                                    <Meters value={totals.saleReturns} /> m
+                                </>
+                            }
                         />
                         <StatTile
                             tone="slate"
@@ -124,8 +195,15 @@ const ProductHistory = () => {
                             label="Balance"
                             value={totals.balance}
                             footer={
-                                totals.transferredIn + totals.transferredOut > 0 ? (
-                                    <>Transfers in <Meters value={totals.transferredIn} /> m · out <Meters value={totals.transferredOut} /> m</>
+                                totals.transferredIn + totals.transferredOut >
+                                0 ? (
+                                    <>
+                                        Transfers in{' '}
+                                        <Meters value={totals.transferredIn} />{' '}
+                                        m · out{' '}
+                                        <Meters value={totals.transferredOut} />{' '}
+                                        m
+                                    </>
                                 ) : (
                                     'Meters in hand after last movement'
                                 )
@@ -135,7 +213,13 @@ const ProductHistory = () => {
                 )}
 
                 <Panel className="hf-table-panel">
-                    <PanelHeader heading={productName ? `Movements (${rows.length})` : 'Movements'} />
+                    <PanelHeader
+                        heading={
+                            productName
+                                ? `Movements (${rows.length})`
+                                : 'Movements'
+                        }
+                    />
                     <PanelBody>
                         <div className="table-responsive">
                             <table className="table table-hover align-middle mb-0 hf-list-table">
@@ -151,44 +235,82 @@ const ProductHistory = () => {
                                         <th className="w-1 text-end">Size</th>
                                         <th className="w-1 text-end">Qty</th>
                                         <th className="w-1 text-end">In (m)</th>
-                                        <th className="w-1 text-end">Out (m)</th>
-                                        <th className="w-1 text-end">Balance (m)</th>
+                                        <th className="w-1 text-end">
+                                            Out (m)
+                                        </th>
+                                        <th className="w-1 text-end">
+                                            Balance (m)
+                                        </th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     {rows.map((row, index) => (
-                                        <tr key={`${row.type}-${row.invoice_no}-${index}`}>
-                                            <td className="text-muted hf-mono">{index + 1}</td>
+                                        <tr
+                                            key={`${row.type}-${row.invoice_no}-${index}`}
+                                        >
+                                            <td className="text-muted hf-mono">
+                                                {index + 1}
+                                            </td>
                                             <td className="text-nowrap">
-                                                <Date date={row.transaction_date} />
+                                                <Date
+                                                    date={row.transaction_date}
+                                                />
                                             </td>
                                             <td>
-                                                <span className={`hf-pill tone-${row.movement.tone}`}>
-                                                    <Icon icon={row.movement.icon} />
+                                                <span
+                                                    className={`hf-pill tone-${row.movement.tone}`}
+                                                >
+                                                    <Icon
+                                                        icon={row.movement.icon}
+                                                    />
                                                     {row.type}
                                                 </span>
                                             </td>
-                                            <td className="hf-cell-title text-nowrap">{row.invoice_no}</td>
+                                            <td className="hf-cell-title text-nowrap">
+                                                {row.invoice_no}
+                                            </td>
                                             <td>{row.account?.name}</td>
                                             <td>
-                                                <StockLocationBadge location={row.location} />
+                                                <StockLocationBadge
+                                                    location={row.location}
+                                                />
                                             </td>
                                             <td>{row.unit}</td>
                                             <td className="text-end hf-mono">
                                                 {Number(row.size) ? (
-                                                    <NumberFormat displayType="text" value={row.size} thousandSeparator={true} />
+                                                    <NumberFormat
+                                                        displayType="text"
+                                                        value={row.size}
+                                                        thousandSeparator={true}
+                                                    />
                                                 ) : (
-                                                    <span className="text-muted">-</span>
+                                                    <span className="text-muted">
+                                                        -
+                                                    </span>
                                                 )}
                                             </td>
                                             <td className="text-end hf-mono">
-                                                <NumberFormat displayType="text" value={row.qty} thousandSeparator={true} />
+                                                <NumberFormat
+                                                    displayType="text"
+                                                    value={row.qty}
+                                                    thousandSeparator={true}
+                                                />
                                             </td>
                                             <td className="text-end hf-mono">
-                                                {row.movement.direction > 0 && <Meters value={row.meters} className="hf-num-in fw-semibold" />}
+                                                {row.movement.direction > 0 && (
+                                                    <Meters
+                                                        value={row.meters}
+                                                        className="hf-num-in fw-semibold"
+                                                    />
+                                                )}
                                             </td>
                                             <td className="text-end hf-mono">
-                                                {row.movement.direction < 0 && <Meters value={row.meters} className="hf-num-out fw-semibold" />}
+                                                {row.movement.direction < 0 && (
+                                                    <Meters
+                                                        value={row.meters}
+                                                        className="hf-num-out fw-semibold"
+                                                    />
+                                                )}
                                             </td>
                                             <td className="text-end hf-mono fw-semibold">
                                                 <Meters value={row.balance} />
@@ -199,15 +321,28 @@ const ProductHistory = () => {
                                 {rows.length > 0 && (
                                     <tfoot>
                                         <tr>
-                                            <td colSpan="9" className="text-end">Total</td>
-                                            <td className="text-end hf-mono">
-                                                <Meters value={totals.in} className="hf-num-in" />
+                                            <td
+                                                colSpan="9"
+                                                className="text-end"
+                                            >
+                                                Total
                                             </td>
                                             <td className="text-end hf-mono">
-                                                <Meters value={totals.out} className="hf-num-out" />
+                                                <Meters
+                                                    value={totals.in}
+                                                    className="hf-num-in"
+                                                />
                                             </td>
                                             <td className="text-end hf-mono">
-                                                <Meters value={totals.balance} />
+                                                <Meters
+                                                    value={totals.out}
+                                                    className="hf-num-out"
+                                                />
+                                            </td>
+                                            <td className="text-end hf-mono">
+                                                <Meters
+                                                    value={totals.balance}
+                                                />
                                             </td>
                                         </tr>
                                     </tfoot>
@@ -215,7 +350,13 @@ const ProductHistory = () => {
                             </table>
                         </div>
                         {rows.length === 0 && (
-                            <NoData label={filters?.product_id ? 'No stock movements found for this product.' : 'Select a product to view its stock history.'} />
+                            <NoData
+                                label={
+                                    filters?.product_id
+                                        ? 'No stock movements found for this product.'
+                                        : 'Select a product to view its stock history.'
+                                }
+                            />
                         )}
                     </PanelBody>
                 </Panel>

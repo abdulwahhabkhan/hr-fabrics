@@ -14,14 +14,17 @@ const formatTime = (time) => {
         return '';
     }
     try {
-        return format(parse(time, 'HH:mm:ss', new Date()), settings.TIME_FORMAT);
+        return format(
+            parse(time, 'HH:mm:ss', new Date()),
+            settings.TIME_FORMAT,
+        );
     } catch (error) {
         return time;
     }
-}
+};
 
 const AttendanceReportDetail = () => {
-    const {filters, punches} = usePage().props
+    const { filters, punches } = usePage().props;
 
     return (
         <>
@@ -32,50 +35,75 @@ const AttendanceReportDetail = () => {
                     <PanelHeader>
                         Attendance Detail &nbsp;
                         {filters.worker_name} &nbsp;-&nbsp;
-                        <CustomDate date={filters.punch_date}/>
-
+                        <CustomDate date={filters.punch_date} />
                         <div className="pull-right">
-                            <button className="btn btn-sm btn-white hidden-print" onClick={() => window.print()}>
-                                <FontAwesomeIcon icon={faPrint}/> Print
+                            <button
+                                className="btn btn-sm btn-white hidden-print"
+                                onClick={() => window.print()}
+                            >
+                                <FontAwesomeIcon icon={faPrint} /> Print
                             </button>
                             <button
                                 className="btn btn-sm btn-white hidden-print"
                                 onClick={() => window.history.back()}
                             >
-                                <FontAwesomeIcon icon={faArrowLeft}/> Back
+                                <FontAwesomeIcon icon={faArrowLeft} /> Back
                             </button>
                         </div>
                     </PanelHeader>
                     <PanelBody>
-
                         <div className={'table-responsive'}>
-                            <table className={'table table-bordered table-hover'}>
+                            <table
+                                className={'table table-bordered table-hover'}
+                            >
                                 <thead>
-                                <tr>
-                                    <th>Employee Name</th>
-                                    <th>Date</th>
-                                    <th>Punch Time</th>
-                                    <th>Method</th>
-                                </tr>
+                                    <tr>
+                                        <th>Employee Name</th>
+                                        <th>Date</th>
+                                        <th>Punch Time</th>
+                                        <th>Method</th>
+                                    </tr>
                                 </thead>
                                 <tbody>
-                                {punches.map(({id, worker_name, punch_date, punch_time, method}) => (
-                                    <tr key={id}>
-                                        <td>{worker_name}</td>
-                                        <td><CustomDate date={punch_date}/></td>
-                                        <td>{formatTime(punch_time)}</td>
-                                        <td className={'text-capitalize'}>{method}</td>
-                                    </tr>
-                                ))}
+                                    {punches.map(
+                                        ({
+                                            id,
+                                            worker_name,
+                                            punch_date,
+                                            punch_time,
+                                            method,
+                                        }) => (
+                                            <tr key={id}>
+                                                <td>{worker_name}</td>
+                                                <td>
+                                                    <CustomDate
+                                                        date={punch_date}
+                                                    />
+                                                </td>
+                                                <td>
+                                                    {formatTime(punch_time)}
+                                                </td>
+                                                <td
+                                                    className={
+                                                        'text-capitalize'
+                                                    }
+                                                >
+                                                    {method}
+                                                </td>
+                                            </tr>
+                                        ),
+                                    )}
                                 </tbody>
                             </table>
-                            {punches.length === 0 && (<NoData label="No punches found." />)}
+                            {punches.length === 0 && (
+                                <NoData label="No punches found." />
+                            )}
                         </div>
                     </PanelBody>
                 </Panel>
             </PageContent>
         </>
     );
-}
+};
 
-export default AttendanceReportDetail
+export default AttendanceReportDetail;

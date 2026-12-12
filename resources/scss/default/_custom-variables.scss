@@ -5,21 +5,21 @@
 // ---------------------------------------------------------------------------
 
 // Brand
-$brand: #0d1e45 !default;        // navy — HR Fabrics logo
-$gold: #c09748 !default;         // gold — HR Fabrics logo accent
+$brand: #0d1e45 !default; // navy — HR Fabrics logo
+$gold: #c09748 !default; // gold — HR Fabrics logo accent
 $theme: $brand !default;
 $primary: $brand !default;
 
 // Semantic palette (calmer, more modern tones than the template defaults)
-$teal: #0f8f7e !default;          // success / "Confirm", "Save"
-$cyan: #0e87a8 !default;          // info
-$orange: #b7832b !default;        // warning / "Reset" (gold-toned)
-$red: #dc2626 !default;           // danger
+$teal: #0f8f7e !default; // success / "Confirm", "Save"
+$cyan: #0e87a8 !default; // info
+$orange: #b7832b !default; // warning / "Reset" (gold-toned)
+$red: #dc2626 !default; // danger
 $pink: #db2777 !default;
 $blue: #2563eb !default;
 
 // Neutrals (warm cream scale, navy-tinted text)
-$body-bg: #f4f1eb !default;      // cream, from the logo paper
+$body-bg: #f4f1eb !default; // cream, from the logo paper
 $component-bg: #ffffff !default;
 $muted: #efebe3 !default;
 $muted-soft: #faf8f4 !default;
@@ -28,16 +28,22 @@ $border-color: #e7e1d6 !default;
 $input-border-color: #d8d0c1 !default;
 $table-border-color: $border-color !default;
 $card-border-color: $border-color !default;
-$table-hover-bg: rgba($brand, .035) !default;
+$table-hover-bg: rgba($brand, 0.035) !default;
 $action-icon-color: #6b7385 !default;
 
 // Typography
-$font-family-sans-serif: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif !default;
-$tracking-tight: -.02em !default;
+$font-family-sans-serif:
+    'Inter',
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif !default;
+$tracking-tight: -0.02em !default;
 
 // Shape & depth
 $border-radius: 8px !default;
-$shadow-sm: 0 1px 2px rgba(28, 25, 23, .05) !default;
+$shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.05) !default;
 
 // Header + top menu (both light now; heights feed the content offset)
 $app-header-bg: #ffffff !default;

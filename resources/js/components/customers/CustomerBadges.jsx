@@ -5,8 +5,15 @@ import { NumberFormat } from '@/util/NumberFormat';
 export function CustomerStatus({ suspended, suspendedAt }) {
     return (
         <span
-            className={cx('hf-status', suspended ? 'is-suspended' : 'is-active')}
-            title={suspended && suspendedAt ? `Suspended on ${suspendedAt}` : undefined}
+            className={cx(
+                'hf-status',
+                suspended ? 'is-suspended' : 'is-active',
+            )}
+            title={
+                suspended && suspendedAt
+                    ? `Suspended on ${suspendedAt}`
+                    : undefined
+            }
         >
             {suspended ? 'Suspended' : 'Active'}
         </span>
@@ -31,5 +38,9 @@ export function CreditValue({ credit, limit }) {
 }
 
 export function DiscountValue({ discount, label }) {
-    return discount > 0 && label ? <span className="hf-discount">{label}</span> : <span className="hf-muted-value">—</span>;
+    return discount > 0 && label ? (
+        <span className="hf-discount">{label}</span>
+    ) : (
+        <span className="hf-muted-value">—</span>
+    );
 }

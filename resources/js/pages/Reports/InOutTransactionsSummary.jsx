@@ -36,14 +36,16 @@ const InOutTransactionsSummary = () => {
         <>
             {children}{' '}
             <a
-                href={inMethod.out.transactions.detail({
-                    query: {
-                        category,
-                        side,
-                        start_date: filters.start_date,
-                        end_date: filters.end_date,
-                    },
-                }).url}
+                href={
+                    inMethod.out.transactions.detail({
+                        query: {
+                            category,
+                            side,
+                            start_date: filters.start_date,
+                            end_date: filters.end_date,
+                        },
+                    }).url
+                }
                 target={'_blank'}
                 rel={'noreferrer'}
             >

@@ -47,23 +47,39 @@ function PurchasesPanel({ purchases }) {
                             {purchases.map((purchase) => (
                                 <tr key={purchase.id}>
                                     <td className="text-nowrap hf-cell-title hf-mono">
-                                        <InertiaLink href={pos.show(purchase.id)} className="hf-link">
-                                            {purchase.bill_no || `#${purchase.id}`}
+                                        <InertiaLink
+                                            href={pos.show(purchase.id)}
+                                            className="hf-link"
+                                        >
+                                            {purchase.bill_no ||
+                                                `#${purchase.id}`}
                                         </InertiaLink>
                                     </td>
-                                    <td className="text-nowrap hf-mono">{purchase.invoice_no}</td>
-                                    <DateCell date={purchase.transaction_date} />
+                                    <td className="text-nowrap hf-mono">
+                                        {purchase.invoice_no}
+                                    </td>
+                                    <DateCell
+                                        date={purchase.transaction_date}
+                                    />
                                     <td className="num text-end text-nowrap hf-mono">
-                                        <NumberFormat displayType="text" value={purchase.total} thousandSeparator />
+                                        <NumberFormat
+                                            displayType="text"
+                                            value={purchase.total}
+                                            thousandSeparator
+                                        />
                                     </td>
                                     <td className="text-nowrap">
-                                        <PurchaseStatus status={purchase.status} />
+                                        <PurchaseStatus
+                                            status={purchase.status}
+                                        />
                                     </td>
                                 </tr>
                             ))}
                         </tbody>
                     </table>
-                    {purchases.length === 0 && <NoData label="This receiving is not invoiced on any voucher." />}
+                    {purchases.length === 0 && (
+                        <NoData label="This receiving is not invoiced on any voucher." />
+                    )}
                 </div>
             </PanelBody>
         </Panel>
@@ -90,23 +106,40 @@ function SaleOrdersPanel({ saleOrders }) {
                             {saleOrders.map((order) => (
                                 <tr key={order.id}>
                                     <td className="text-nowrap hf-cell-title hf-mono">
-                                        <InertiaLink href={orders.show(order.id)} className="hf-link">
+                                        <InertiaLink
+                                            href={orders.show(order.id)}
+                                            className="hf-link"
+                                        >
                                             {order.invoice_no}
                                         </InertiaLink>
                                     </td>
-                                    <td className="text-nowrap">{order.customer_name}</td>
+                                    <td className="text-nowrap">
+                                        {order.customer_name}
+                                    </td>
                                     <DateCell date={order.transaction_date} />
                                     <td className="num text-end text-nowrap hf-mono">
-                                        <NumberFormat displayType="text" value={order.net_total} thousandSeparator />
+                                        <NumberFormat
+                                            displayType="text"
+                                            value={order.net_total}
+                                            thousandSeparator
+                                        />
                                     </td>
                                     <td className="text-nowrap">
-                                        <PurchaseStatus status={order.status === 1 ? 'Close' : 'Open'} />
+                                        <PurchaseStatus
+                                            status={
+                                                order.status === 1
+                                                    ? 'Close'
+                                                    : 'Open'
+                                            }
+                                        />
                                     </td>
                                 </tr>
                             ))}
                         </tbody>
                     </table>
-                    {saleOrders.length === 0 && <NoData label="No stock from this receiving is sold." />}
+                    {saleOrders.length === 0 && (
+                        <NoData label="No stock from this receiving is sold." />
+                    )}
                 </div>
             </PanelBody>
         </Panel>
@@ -124,10 +157,14 @@ function ReceivingDetail({ receiving }) {
             confirmButtonStyle: 'danger',
         });
         if (isConfirmed) {
-            router.post(masterReceivings.reopen(receiving.id), {}, {
-                onStart: () => setProcessing(true),
-                onFinish: () => setProcessing(false),
-            });
+            router.post(
+                masterReceivings.reopen(receiving.id),
+                {},
+                {
+                    onStart: () => setProcessing(true),
+                    onFinish: () => setProcessing(false),
+                },
+            );
         }
     };
 
@@ -137,7 +174,10 @@ function ReceivingDetail({ receiving }) {
                 <PanelHeader
                     heading={
                         <>
-                            <InertiaLink href={fabricReceivings.show(receiving.id)} className="hf-link hf-mono">
+                            <InertiaLink
+                                href={fabricReceivings.show(receiving.id)}
+                                className="hf-link hf-mono"
+                            >
                                 {receiving.invoice_no}
                             </InertiaLink>{' '}
                             · {receiving.supplier_name}
@@ -145,8 +185,14 @@ function ReceivingDetail({ receiving }) {
                     }
                     buttons={
                         receiving.can_reopen ? (
-                            <Button size="xs" variant="danger" disabled={processing} onClick={reopen}>
-                                <Icon icon="solar:lock-keyhole-unlocked-bold-duotone" /> Reopen receiving
+                            <Button
+                                size="xs"
+                                variant="danger"
+                                disabled={processing}
+                                onClick={reopen}
+                            >
+                                <Icon icon="solar:lock-keyhole-unlocked-bold-duotone" />{' '}
+                                Reopen receiving
                             </Button>
                         ) : (
                             <span className="hf-pill tone-slate">
@@ -158,20 +204,48 @@ function ReceivingDetail({ receiving }) {
                 />
                 <PanelBody>
                     <div className="hf-order-summary">
-                        <SummaryStat icon="solar:calendar-date-bold-duotone" label="Date">
-                            <Moment format={settings.DATE_FORMAT} date={receiving.transaction_date} />
+                        <SummaryStat
+                            icon="solar:calendar-date-bold-duotone"
+                            label="Date"
+                        >
+                            <Moment
+                                format={settings.DATE_FORMAT}
+                                date={receiving.transaction_date}
+                            />
                         </SummaryStat>
-                        <SummaryStat icon="solar:delivery-bold-duotone" label="Bilti / Lot">
-                            {receiving.bilti_no || '—'} / {receiving.lot_no || '—'}
+                        <SummaryStat
+                            icon="solar:delivery-bold-duotone"
+                            label="Bilti / Lot"
+                        >
+                            {receiving.bilti_no || '—'} /{' '}
+                            {receiving.lot_no || '—'}
                         </SummaryStat>
-                        <SummaryStat icon="solar:layers-bold-duotone" label="Qty">
-                            <NumberFormat displayType="text" value={receiving.total_qty} thousandSeparator />
+                        <SummaryStat
+                            icon="solar:layers-bold-duotone"
+                            label="Qty"
+                        >
+                            <NumberFormat
+                                displayType="text"
+                                value={receiving.total_qty}
+                                thousandSeparator
+                            />
                         </SummaryStat>
-                        <SummaryStat icon="solar:ruler-bold-duotone" label="Meters" tone="brand">
-                            <NumberFormat displayType="text" value={receiving.total_meters} thousandSeparator />
+                        <SummaryStat
+                            icon="solar:ruler-bold-duotone"
+                            label="Meters"
+                            tone="brand"
+                        >
+                            <NumberFormat
+                                displayType="text"
+                                value={receiving.total_meters}
+                                thousandSeparator
+                            />
                             <span className="hf-price-unit">m</span>
                         </SummaryStat>
-                        <SummaryStat icon="solar:bill-list-bold-duotone" label="Status">
+                        <SummaryStat
+                            icon="solar:bill-list-bold-duotone"
+                            label="Status"
+                        >
                             <span className="d-inline-flex gap-1">
                                 <PurchaseStatus status={receiving.status} />
                                 <InvoicedStatus invoiced={receiving.invoiced} />
@@ -193,10 +267,16 @@ const FabricReceivingReopenIndex = () => {
 
     const search = (event) => {
         event.preventDefault();
-        router.get(masterReceivings.index({ query: refNo.trim() ? { ref_no: refNo.trim() } : {} }), {}, {
-            preserveState: true,
-            replace: true,
-        });
+        router.get(
+            masterReceivings.index({
+                query: refNo.trim() ? { ref_no: refNo.trim() } : {},
+            }),
+            {},
+            {
+                preserveState: true,
+                replace: true,
+            },
+        );
     };
 
     return (
@@ -205,7 +285,9 @@ const FabricReceivingReopenIndex = () => {
             <PageHeader
                 title="Reopen Receivings"
                 description="Find a receiving by its reference number to see its vouchers and sales, then reopen it to correct stock and prices."
-                buttons={<BackButton href={master.index()} label="Master Actions" />}
+                buttons={
+                    <BackButton href={master.index()} label="Master Actions" />
+                }
             />
 
             <PageContent>
@@ -216,11 +298,17 @@ const FabricReceivingReopenIndex = () => {
                                 <FormControl
                                     name="ref_no"
                                     value={refNo}
-                                    onChange={(event) => setRefNo(event.target.value)}
+                                    onChange={(event) =>
+                                        setRefNo(event.target.value)
+                                    }
                                     placeholder="Reference No, e.g. ASN-2610001"
                                     autoFocus
                                 />
-                                <Button type="submit" variant="outline-primary" disabled={!refNo.trim()}>
+                                <Button
+                                    type="submit"
+                                    variant="outline-primary"
+                                    disabled={!refNo.trim()}
+                                >
                                     <Icon icon="andrsrxn:database-search" />
                                     &nbsp;Search
                                 </Button>
@@ -230,7 +318,11 @@ const FabricReceivingReopenIndex = () => {
                 </Panel>
 
                 {receiving && <ReceivingDetail receiving={receiving} />}
-                {!receiving && ref_no && <NoData label={`No fabric receiving found for reference ${ref_no}.`} />}
+                {!receiving && ref_no && (
+                    <NoData
+                        label={`No fabric receiving found for reference ${ref_no}.`}
+                    />
+                )}
             </PageContent>
         </>
     );

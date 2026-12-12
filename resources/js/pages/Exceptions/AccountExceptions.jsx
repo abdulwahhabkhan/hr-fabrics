@@ -19,7 +19,13 @@ const AccountExceptions = () => {
                 <Panel>
                     <PanelHeader
                         heading="Exceptions : Journal"
-                        buttons={<BackButton href={home()} label="Exceptions" size="xs" />}
+                        buttons={
+                            <BackButton
+                                href={home()}
+                                label="Exceptions"
+                                size="xs"
+                            />
+                        }
                     />
                     <PanelBody>
                         <div className="table-responsive">
@@ -35,7 +41,9 @@ const AccountExceptions = () => {
                                 </thead>
                                 <tbody>
                                     {ledgers.map((ledger, index) => (
-                                        <tr key={`${ledger.resource_type}-${ledger.resource_id}`}>
+                                        <tr
+                                            key={`${ledger.resource_type}-${ledger.resource_id}`}
+                                        >
                                             <td>{index + 1}</td>
                                             <td>{ledger.resource_type}</td>
                                             <td>{ledger.resource_id}</td>
@@ -45,8 +53,9 @@ const AccountExceptions = () => {
                                                     href={detail({
                                                         query: {
                                                             type: ledger.resource_type,
-                                                            resource_id: ledger.resource_id
-                                                        }
+                                                            resource_id:
+                                                                ledger.resource_id,
+                                                        },
                                                     })}
                                                 >
                                                     <Icon icon="solar:document-text-bold-duotone" />
@@ -56,7 +65,9 @@ const AccountExceptions = () => {
                                     ))}
                                 </tbody>
                             </table>
-                            {ledgers.length === 0 && <NoData label="All okay, no account exceptions." />}
+                            {ledgers.length === 0 && (
+                                <NoData label="All okay, no account exceptions." />
+                            )}
                         </div>
                     </PanelBody>
                 </Panel>

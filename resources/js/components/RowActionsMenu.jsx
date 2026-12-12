@@ -1,4 +1,10 @@
-import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, {
+    useCallback,
+    useEffect,
+    useLayoutEffect,
+    useRef,
+    useState,
+} from 'react';
 import { createPortal } from 'react-dom';
 import { Icon } from '@iconify/react';
 import cx from 'classnames';
@@ -34,7 +40,9 @@ const RowActionsMenu = ({ children, label = 'More actions' }) => {
         }
 
         const roomBelow = window.innerHeight - toggle.bottom;
-        const openUp = roomBelow < menuHeight + GAP * 2 && toggle.top > menuHeight + GAP * 2;
+        const openUp =
+            roomBelow < menuHeight + GAP * 2 &&
+            toggle.top > menuHeight + GAP * 2;
 
         setPosition({
             top: openUp ? toggle.top - menuHeight - GAP : toggle.bottom + GAP,
@@ -92,7 +100,9 @@ const RowActionsMenu = ({ children, label = 'More actions' }) => {
                     <div
                         ref={menuRef}
                         role="menu"
-                        className={cx('dropdown-menu show row-actions', { 'is-up': position?.up })}
+                        className={cx('dropdown-menu show row-actions', {
+                            'is-up': position?.up,
+                        })}
                         style={{
                             position: 'fixed',
                             top: position?.top ?? 0,

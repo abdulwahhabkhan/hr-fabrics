@@ -18,7 +18,9 @@ export default () => {
     const { locations } = useStockLocations();
 
     const [values, setValues] = useState(
-        Object.fromEntries(Object.keys(EMPTY_FILTERS).map((key) => [key, filters[key] ?? ''])),
+        Object.fromEntries(
+            Object.keys(EMPTY_FILTERS).map((key) => [key, filters[key] ?? '']),
+        ),
     );
 
     const prevValues = usePrevious(values);
@@ -30,7 +32,9 @@ export default () => {
     useEffect(() => {
         if (prevValues) {
             const timeOutId = setTimeout(() => {
-                const query = Object.keys(pickBy(values)).length ? pickBy(values) : { remember: 'forget' };
+                const query = Object.keys(pickBy(values)).length
+                    ? pickBy(values)
+                    : { remember: 'forget' };
                 Inertia.get(window.location.pathname, query, {
                     replace: true,
                     preserveState: true,
@@ -93,7 +97,9 @@ export default () => {
                         <option value="Close">Moved</option>
                     </FormControl>
 
-                    {Object.keys(pickBy(values)).length > 0 && <FilterButton onClick={reset} />}
+                    {Object.keys(pickBy(values)).length > 0 && (
+                        <FilterButton onClick={reset} />
+                    )}
                 </InputGroup>
             </div>
         </div>

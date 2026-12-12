@@ -18,10 +18,17 @@ const StockTransferIndex = () => {
             <Head title="Stock Transfers" />
             <PageHeader
                 title="Stock Transfers"
-                description={meta?.total ? `${meta.total} total` : 'Move stock between the shop and warehouses'}
+                description={
+                    meta?.total
+                        ? `${meta.total} total`
+                        : 'Move stock between the shop and warehouses'
+                }
                 buttons={
                     canAdd && (
-                        <InertiaLink href={stockTransfers.create()} className="btn btn-sm btn-theme">
+                        <InertiaLink
+                            href={stockTransfers.create()}
+                            className="btn btn-sm btn-theme"
+                        >
                             <Icon icon="solar:add-bold-duotone" /> Move stock
                         </InertiaLink>
                     )
@@ -36,7 +43,9 @@ const StockTransferIndex = () => {
                 <Panel className="hf-table-panel">
                     <PanelBody>
                         <StockTransferTable transfers={data} />
-                        {data.length === 0 && <NoData label="No stock transfers found." />}
+                        {data.length === 0 && (
+                            <NoData label="No stock transfers found." />
+                        )}
                         <PaginationFull meta={meta} />
                     </PanelBody>
                 </Panel>
