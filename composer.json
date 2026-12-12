@@ -76,7 +76,7 @@
     ],
     "update:requirements": [
       "composer bump",
-      "npx npm-check-updates -u --cooldown 7 --reject typescript,fontaine",
+      "npx npm-check-updates -u --cooldown 7 --reject typescript,fontaine,sass",
       "npm install"
     ],
     "dev": [
