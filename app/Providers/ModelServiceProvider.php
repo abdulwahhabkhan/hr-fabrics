@@ -55,7 +55,7 @@ final class ModelServiceProvider extends ServiceProvider
 
     private function queryMacros(): void
     {
-        Builder::macro('filterWhere', function (Expression|string $column, ?string $search) {
+        Builder::macro('filterWhere', function (Expression|string $column, int|string|null $search) {
             if ($search === null or $search === '') {
                 return $this;
             }
