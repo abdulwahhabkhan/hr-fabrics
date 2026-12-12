@@ -30,7 +30,9 @@ export default function CustomerActions({ id, suspended, canUpdate }) {
             )}
 
             {/* Shows the current state; clicking toggles it (with confirmation). */}
-            <span className={`hf-icon-btn hf-icon-btn--boxed ${suspended ? 'is-suspended' : 'is-active'}`}>
+            <span
+                className={`hf-icon-btn hf-icon-btn--boxed ${suspended ? 'is-suspended' : 'is-active'}`}
+            >
                 {suspended ? (
                     <ConfirmAction
                         action={customers.activate}

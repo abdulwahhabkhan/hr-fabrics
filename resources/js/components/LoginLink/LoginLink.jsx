@@ -1,13 +1,13 @@
-import React from "react";
-import { router } from "@/util/Inertia.jsx";
-import { loginLinkLogin } from "@/routes";
+import React from 'react';
+import { router } from '@/util/Inertia.jsx';
+import { loginLinkLogin } from '@/routes';
 
 export default function LoginLink({
-    className = "underline",
+    className = 'underline',
     email = null,
     guard = null,
     keyId = null,
-    label = "Login",
+    label = 'Login',
     redirectUrl = null,
     userAttributes = null,
 }) {

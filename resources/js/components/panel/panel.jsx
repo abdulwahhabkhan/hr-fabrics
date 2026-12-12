@@ -8,36 +8,36 @@ class Panel extends React.Component {
         super(props);
 
         this.toggleExpand = () => {
-            this.setState(state => ({
-                expand: !this.state.expand
+            this.setState((state) => ({
+                expand: !this.state.expand,
             }));
-        }
+        };
 
         this.toggleRemove = () => {
-            this.setState(state => ({
-                remove: !this.state.remove
+            this.setState((state) => ({
+                remove: !this.state.remove,
             }));
-        }
+        };
 
         this.toggleCollapse = () => {
-            this.setState(state => ({
-                collapse: !this.state.collapse
+            this.setState((state) => ({
+                collapse: !this.state.collapse,
             }));
-        }
+        };
 
         this.toggleReload = () => {
             if (this.state.reload !== true) {
-                this.setState(state => ({
-                    reload: true
+                this.setState((state) => ({
+                    reload: true,
                 }));
 
                 setTimeout(() => {
-                    this.setState(state => ({
-                        reload: false
+                    this.setState((state) => ({
+                        reload: false,
                     }));
                 }, 2000);
             }
-        }
+        };
 
         this.state = {
             expand: false,
@@ -47,24 +47,25 @@ class Panel extends React.Component {
             toggleExpand: this.toggleExpand,
             toggleReload: this.toggleReload,
             toggleRemove: this.toggleRemove,
-            toggleCollapse: this.toggleCollapse
-        }
+            toggleCollapse: this.toggleCollapse,
+        };
     }
 
     render() {
         return (
             <PanelStat.Provider value={this.state}>
-                {(!this.state.remove &&
+                {!this.state.remove && (
                     <div
                         className={cx(
                             'panel',
                             `panel-${this.props.theme || 'default'}`,
                             {
                                 'panel-expand': this.state.expand,
-                                'panel-loading': this.state.reload
+                                'panel-loading': this.state.reload,
                             },
-                            this.props.className
-                        )}>
+                            this.props.className,
+                        )}
+                    >
                         {this.props.children}
                     </div>
                 )}
@@ -83,26 +84,35 @@ function PanelHeader({ heading, buttons, className, children }) {
                     </div>
                 </h4>
             </div>
-        )
+        );
     }
 
     return (
         <div className={cx('panel-heading', className)}>
             <h4 className="panel-title">{heading}</h4>
-            {buttons && <div className="panel-heading-btn gap-2 align-items-center">{buttons}</div>}
+            {buttons && (
+                <div className="panel-heading-btn gap-2 align-items-center">
+                    {buttons}
+                </div>
+            )}
         </div>
-    )
+    );
 }
 
 function PanelBody(props) {
-
     return (
         <PanelStat.Consumer>
-            {({collapse, reload}) => (
-                <div className={cx('panel-body', { 'd-none': collapse }, props.className)}>
+            {({ collapse, reload }) => (
+                <div
+                    className={cx(
+                        'panel-body',
+                        { 'd-none': collapse },
+                        props.className,
+                    )}
+                >
                     {props.children}
 
-                    {(reload &&
+                    {reload && (
                         <div className="panel-loader">
                             <span className="spinner-small"></span>
                         </div>
@@ -111,11 +121,14 @@ function PanelBody(props) {
             )}
         </PanelStat.Consumer>
     );
-
 }
 
 function PanelFooter(props) {
-    return <div className={cx('panel-footer', props.className)}>{props.children}</div>;
+    return (
+        <div className={cx('panel-footer', props.className)}>
+            {props.children}
+        </div>
+    );
 }
 
-export {Panel, PanelHeader, PanelBody, PanelFooter}
+export { Panel, PanelHeader, PanelBody, PanelFooter };

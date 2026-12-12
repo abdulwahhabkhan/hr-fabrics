@@ -16,7 +16,13 @@ import NoData from '@/components/NoData.jsx';
 import journals from '@/routes/accounts/journals';
 
 const ReceiptIndex = () => {
-    const { receipts: receiptsProp, canAdd, canUpdate, canDelete, canView } = usePage().props;
+    const {
+        receipts: receiptsProp,
+        canAdd,
+        canUpdate,
+        canDelete,
+        canView,
+    } = usePage().props;
     const { data, links } = receiptsProp;
     const [id, setId] = useState(0);
     const [show, setShow] = useState(false);
@@ -112,12 +118,16 @@ const ReceiptIndex = () => {
                                                     <td className={'actions'}>
                                                         {canUpdate && (
                                                             <InertiaEdit
-                                                                href={journals.show(id)}
+                                                                href={journals.show(
+                                                                    id,
+                                                                )}
                                                             />
                                                         )}
                                                         {canView && (
                                                             <InertiaView
-                                                                href={journals.show(id)}
+                                                                href={journals.show(
+                                                                    id,
+                                                                )}
                                                             />
                                                         )}
                                                     </td>

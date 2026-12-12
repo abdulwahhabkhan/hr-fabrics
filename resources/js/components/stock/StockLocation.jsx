@@ -4,10 +4,16 @@ import { SegmentedControl } from '@/components/form/FormSection';
 import { LOCATION_SHOP, useStockLocations } from '@/util/util';
 
 export const locationIcon = (location) =>
-    location === LOCATION_SHOP ? 'solar:shop-2-bold-duotone' : 'solar:buildings-2-bold-duotone';
+    location === LOCATION_SHOP
+        ? 'solar:shop-2-bold-duotone'
+        : 'solar:buildings-2-bold-duotone';
 
 /** Location picker for an item form, registered through react-hook-form's `register`. */
-export function StockLocationControl({ name = 'location', register, className }) {
+export function StockLocationControl({
+    name = 'location',
+    register,
+    className,
+}) {
     const { locations } = useStockLocations();
 
     return (
@@ -15,7 +21,11 @@ export function StockLocationControl({ name = 'location', register, className })
             name={name}
             register={register}
             className={className}
-            options={locations.map(({ id, name: label }) => ({ value: id, label, icon: locationIcon(id) }))}
+            options={locations.map(({ id, name: label }) => ({
+                value: id,
+                label,
+                icon: locationIcon(id),
+            }))}
         />
     );
 }

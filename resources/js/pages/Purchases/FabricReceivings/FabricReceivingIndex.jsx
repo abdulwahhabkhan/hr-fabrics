@@ -21,7 +21,10 @@ const FabricReceivingIndex = () => {
                 description={meta?.total ? `${meta.total} total` : undefined}
                 buttons={
                     canAdd && (
-                        <InertiaLink href={fabricReceivings.create()} className="btn btn-sm btn-theme">
+                        <InertiaLink
+                            href={fabricReceivings.create()}
+                            className="btn btn-sm btn-theme"
+                        >
                             <Icon icon="solar:add-bold-duotone" /> New receiving
                         </InertiaLink>
                     )
@@ -36,7 +39,9 @@ const FabricReceivingIndex = () => {
                 <Panel className="hf-table-panel">
                     <PanelBody>
                         <FabricReceivingTable receivings={data} />
-                        {data.length === 0 && <NoData label="No fabric receivings found." />}
+                        {data.length === 0 && (
+                            <NoData label="No fabric receivings found." />
+                        )}
                         <PaginationFull meta={meta} />
                     </PanelBody>
                 </Panel>

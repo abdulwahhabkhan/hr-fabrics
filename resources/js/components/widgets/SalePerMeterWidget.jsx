@@ -10,8 +10,8 @@ export const SalePerMeterWidget = () => {
     const filters = {};
     const DatetimeComponent = Datetime.default ? Datetime.default : Datetime;
     const [values, setValues] = useState({
-        start_date: filters.start_date || "",
-        end_date: filters.end_date || ""
+        start_date: filters.start_date || '',
+        end_date: filters.end_date || '',
     });
     axios.get(widgets.averageSaleMeter().url).then((res) => {
         console.log(res.data);
@@ -33,11 +33,11 @@ export const SalePerMeterWidget = () => {
                                     onChange={(e) =>
                                         setValues((values) => ({
                                             ...values,
-                                            start_date: e.format("YYYY-MM-DD")
+                                            start_date: e.format('YYYY-MM-DD'),
                                         }))
                                     }
                                     closeOnSelect={true}
-                                    placeholder={"start date"}
+                                    placeholder={'start date'}
                                     timeFormat={false}
                                 />
                             )}
@@ -52,17 +52,21 @@ export const SalePerMeterWidget = () => {
                                     onChange={(e) =>
                                         setValues((values) => ({
                                             ...values,
-                                            end_date: e.format("YYYY-MM-DD")
+                                            end_date: e.format('YYYY-MM-DD'),
                                         }))
                                     }
                                     closeOnSelect={true}
-                                    placeholder={"end date"}
+                                    placeholder={'end date'}
                                     timeFormat={false}
                                 />
                             )}
                         />
 
-                        <Button type={"button"} variant="primary" style={{ zIndex: 0 }}>
+                        <Button
+                            type={'button'}
+                            variant="primary"
+                            style={{ zIndex: 0 }}
+                        >
                             View Report
                         </Button>
                     </InputGroup>
@@ -71,10 +75,10 @@ export const SalePerMeterWidget = () => {
             <PanelBody>
                 <Table bordered={true} hover={true}>
                     <thead>
-                    <tr>
-                        <th>Avg Per Transaction</th>
-                        <th>Avg Per Meter</th>
-                    </tr>
+                        <tr>
+                            <th>Avg Per Transaction</th>
+                            <th>Avg Per Meter</th>
+                        </tr>
                     </thead>
                 </Table>
             </PanelBody>

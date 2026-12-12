@@ -47,9 +47,21 @@ export function OrderStatus({ status }) {
 
 // Mirrors App\Enums\OrderAllocation.
 const ALLOCATION_PILLS = {
-    0: { tone: 'red', icon: 'solar:box-minimalistic-broken', label: 'Unallocated' },
-    1: { tone: 'gold', icon: 'solar:box-minimalistic-bold-duotone', label: 'Partially allocated' },
-    2: { tone: 'green', icon: 'solar:box-minimalistic-bold', label: 'Allocated' },
+    0: {
+        tone: 'red',
+        icon: 'solar:box-minimalistic-broken',
+        label: 'Unallocated',
+    },
+    1: {
+        tone: 'gold',
+        icon: 'solar:box-minimalistic-bold-duotone',
+        label: 'Partially allocated',
+    },
+    2: {
+        tone: 'green',
+        icon: 'solar:box-minimalistic-bold',
+        label: 'Allocated',
+    },
 };
 
 export function OrderAllocation({ allocation }) {

@@ -10,9 +10,20 @@ import LoadingButton from '@/components/LoadingButton';
 import StyledSelect from '@/components/StyledSelect';
 import ValidationErrors from '@/components/ValidationErrors';
 import BackButton from '@/components/button/back';
-import { FormActions, FormField, FormSection, OptionCards, SegmentedControl } from '@/components/form/FormSection';
+import {
+    FormActions,
+    FormField,
+    FormSection,
+    OptionCards,
+    SegmentedControl,
+} from '@/components/form/FormSection';
 import { NumberFormat } from '@/util/NumberFormat';
-import { UNIT_BOX, UNIT_SUIT, UNIT_THAAN, useStockLocations } from '@/util/util';
+import {
+    UNIT_BOX,
+    UNIT_SUIT,
+    UNIT_THAAN,
+    useStockLocations,
+} from '@/util/util';
 import stockTransfers from '@/routes/stocks/stock-transfers';
 
 const UNIT_ICONS = {
@@ -29,12 +40,20 @@ const toNumber = (value) => parseFloat(value) || 0;
 
 const round = (value) => Math.round(value * 100) / 100;
 
-const Meters = ({ value }) => <NumberFormat displayType="text" value={value} thousandSeparator decimalScale={2} />;
+const Meters = ({ value }) => (
+    <NumberFormat
+        displayType="text"
+        value={value}
+        thousandSeparator
+        decimalScale={2}
+    />
+);
 
 /**
  * Thaan stock is moved by meters, so its sizes are pooled into one line.
  */
-const stockKey = (unit, size) => (unit === UNIT_THAAN ? UNIT_THAAN : `${unit}|${toNumber(size)}`);
+const stockKey = (unit, size) =>
+    unit === UNIT_THAAN ? UNIT_THAAN : `${unit}|${toNumber(size)}`;
 
 /**
  * Group the availability rows into one line per unit/size with the stock held at each location.
@@ -43,8 +62,16 @@ const buildMatrix = (rows) => {
     const lines = {};
     rows.forEach(({ location, unit, size, qty, meters }) => {
         const key = stockKey(unit, size);
-        lines[key] ??= { key, unit, size: unit === UNIT_THAAN ? 0 : toNumber(size), byLocation: {} };
-        const cell = (lines[key].byLocation[location] ??= { qty: 0, meters: 0 });
+        lines[key] ??= {
+            key,
+            unit,
+            size: unit === UNIT_THAAN ? 0 : toNumber(size),
+            byLocation: {},
+        };
+        const cell = (lines[key].byLocation[location] ??= {
+            qty: 0,
+            meters: 0,
+        });
         cell.qty += qty;
         cell.meters = round(cell.meters + meters);
     });
@@ -59,11 +86,14 @@ const StockTransferForm = () => {
     const productOptions = products?.data ?? products ?? [];
 
     const initialProduct = isEdit
-        ? (productOptions.find((option) => option.product_id === transfer.product_id) ?? {
+        ? (productOptions.find(
+              (option) => option.product_id === transfer.product_id,
+          ) ?? {
               product_id: transfer.product_id,
               name: transfer.product_name,
               finish: transfer.product_finish,
-              product_info: `${transfer.product_name} ${transfer.product_finish ?? ''}`.trim(),
+              product_info:
+                  `${transfer.product_name} ${transfer.product_finish ?? ''}`.trim(),
           })
         : null;
 
@@ -84,14 +114,25 @@ const StockTransferForm = () => {
             to_location: transfer?.to_location ?? locations[1]?.id ?? '',
             product: initialProduct,
             unit: transfer?.unit ?? '',
-            size: transfer?.unit && transfer.unit !== UNIT_THAAN ? transfer.size : '',
+            size:
+                transfer?.unit && transfer.unit !== UNIT_THAAN
+                    ? transfer.size
+                    : '',
             qty: transfer?.qty ?? '',
             meters: transfer?.unit === UNIT_THAAN ? transfer.meters : '',
             notes: transfer?.notes ?? '',
         },
     });
 
-    const { from_location: from, to_location: to, product, unit, size, qty, meters } = watch();
+    const {
+        from_location: from,
+        to_location: to,
+        product,
+        unit,
+        size,
+        qty,
+        meters,
+    } = watch();
     const isThaan = unit === UNIT_THAAN;
 
     const loadStock = (productId) => {
@@ -114,17 +155,33 @@ const StockTransferForm = () => {
 
     useEffect(() => {
         if (from && from === to) {
-            setValue('to_location', locations.find(({ id }) => id !== from)?.id ?? '', { shouldDirty: true });
+            setValue(
+                'to_location',
+                locations.find(({ id }) => id !== from)?.id ?? '',
+                { shouldDirty: true },
+            );
         }
     }, [from]);
 
     const matrix = useMemo(() => buildMatrix(stock), [stock]);
-    const totalAt = (location) => round(matrix.reduce((sum, line) => sum + (line.byLocation[location]?.meters ?? 0), 0));
+    const totalAt = (location) =>
+        round(
+            matrix.reduce(
+                (sum, line) => sum + (line.byLocation[location]?.meters ?? 0),
+                0,
+            ),
+        );
 
-    const fromLines = matrix.filter((line) => line.byLocation[from]?.meters > 0);
+    const fromLines = matrix.filter(
+        (line) => line.byLocation[from]?.meters > 0,
+    );
     const units = [...new Set(fromLines.map((line) => line.unit))];
-    const sizes = fromLines.filter((line) => line.unit === unit && unit !== UNIT_THAAN);
-    const selectedLine = unit ? matrix.find((line) => line.key === stockKey(unit, size)) : null;
+    const sizes = fromLines.filter(
+        (line) => line.unit === unit && unit !== UNIT_THAAN,
+    );
+    const selectedLine = unit
+        ? matrix.find((line) => line.key === stockKey(unit, size))
+        : null;
     const available = selectedLine?.byLocation[from] ?? { qty: 0, meters: 0 };
     const atDestination = selectedLine?.byLocation[to] ?? { qty: 0, meters: 0 };
 
@@ -135,16 +192,33 @@ const StockTransferForm = () => {
     }, [units.join(), unit]);
 
     useEffect(() => {
-        if (unit && unit !== UNIT_THAAN && !toNumber(size) && sizes.length === 1) {
+        if (
+            unit &&
+            unit !== UNIT_THAAN &&
+            !toNumber(size) &&
+            sizes.length === 1
+        ) {
             setValue('size', sizes[0].size, { shouldDirty: true });
         }
     }, [unit, sizes.length]);
 
-    const movingMeters = isThaan ? toNumber(meters) : round(toNumber(qty) * toNumber(size));
+    const movingMeters = isThaan
+        ? toNumber(meters)
+        : round(toNumber(qty) * toNumber(size));
     const tooManyPieces = !isThaan && toNumber(qty) > available.qty;
     const tooManyMeters = movingMeters > available.meters;
-    const isReady = product && unit && (isThaan || toNumber(size) > 0) && toNumber(qty) > 0 && movingMeters > 0;
-    const canSubmit = isReady && !tooManyPieces && !tooManyMeters && !stockLoading && from !== to;
+    const isReady =
+        product &&
+        unit &&
+        (isThaan || toNumber(size) > 0) &&
+        toNumber(qty) > 0 &&
+        movingMeters > 0;
+    const canSubmit =
+        isReady &&
+        !tooManyPieces &&
+        !tooManyMeters &&
+        !stockLoading &&
+        from !== to;
 
     const selectProduct = (selected) => {
         loadStock(selected?.product_id);
@@ -159,7 +233,9 @@ const StockTransferForm = () => {
             setValue('from_location', location, { shouldDirty: true });
         }
         setValue('unit', line.unit, { shouldDirty: true });
-        setValue('size', line.unit === UNIT_THAAN ? '' : line.size, { shouldDirty: true });
+        setValue('size', line.unit === UNIT_THAAN ? '' : line.size, {
+            shouldDirty: true,
+        });
     };
 
     const swapLocations = () => {
@@ -202,16 +278,35 @@ const StockTransferForm = () => {
             label: name,
             icon: LOCATION_ICONS[id] ?? 'solar:buildings-2-bold-duotone',
             disabled: id === exclude,
-            description: product ? (stockLoading ? 'Checking stock…' : `${totalAt(id)} m of this product`) : undefined,
+            description: product
+                ? stockLoading
+                    ? 'Checking stock…'
+                    : `${totalAt(id)} m of this product`
+                : undefined,
         }));
 
     return (
         <>
-            <Head title={isEdit ? `Edit Transfer ${transfer.transfer_no}` : 'Move Stock'} />
+            <Head
+                title={
+                    isEdit
+                        ? `Edit Transfer ${transfer.transfer_no}`
+                        : 'Move Stock'
+                }
+            />
             <PageHeader
-                title={isEdit ? `Edit Transfer ${transfer.transfer_no}` : 'Move Stock'}
+                title={
+                    isEdit
+                        ? `Edit Transfer ${transfer.transfer_no}`
+                        : 'Move Stock'
+                }
                 description="Move one product at a time between locations"
-                buttons={<BackButton href={stockTransfers.index()} label="Stock Transfers" />}
+                buttons={
+                    <BackButton
+                        href={stockTransfers.index()}
+                        label="Stock Transfers"
+                    />
+                }
             />
 
             <PageContent>
@@ -226,7 +321,11 @@ const StockTransferForm = () => {
                             >
                                 <div className="hf-transfer-route">
                                     <FormField label="From" required>
-                                        <OptionCards name="from_location" options={locationCards(null)} register={register} />
+                                        <OptionCards
+                                            name="from_location"
+                                            options={locationCards(null)}
+                                            register={register}
+                                        />
                                     </FormField>
                                     <Button
                                         variant="white"
@@ -242,7 +341,9 @@ const StockTransferForm = () => {
                                             name="to_location"
                                             options={locationCards(from)}
                                             register={register}
-                                            invalid={Boolean(serverErrors?.to_location)}
+                                            invalid={Boolean(
+                                                serverErrors?.to_location,
+                                            )}
                                         />
                                     </FormField>
                                 </div>
@@ -263,8 +364,12 @@ const StockTransferForm = () => {
                                                     field.onChange(selected);
                                                     selectProduct(selected);
                                                 }}
-                                                getOptionValue={(option) => option['product_id']}
-                                                getOptionLabel={(option) => option['product_info']}
+                                                getOptionValue={(option) =>
+                                                    option['product_id']
+                                                }
+                                                getOptionLabel={(option) =>
+                                                    option['product_info']
+                                                }
                                                 placeholder="Search product by name, finish or brand..."
                                                 isClearable
                                                 autoFocus={!isEdit}
@@ -274,58 +379,156 @@ const StockTransferForm = () => {
                                         name="product"
                                         rules={{ required: true }}
                                     />
-                                    {errors.product && <div className="invalid-feedback d-block">Please select a product.</div>}
+                                    {errors.product && (
+                                        <div className="invalid-feedback d-block">
+                                            Please select a product.
+                                        </div>
+                                    )}
                                 </FormField>
 
                                 {product && (
                                     <div className="hf-item-product">
                                         <div className="d-flex align-items-center gap-2 mb-2">
-                                            <span className="hf-item-stock__label">Stock by location</span>
-                                            {stockLoading && <Spinner animation="border" size="sm" />}
+                                            <span className="hf-item-stock__label">
+                                                Stock by location
+                                            </span>
+                                            {stockLoading && (
+                                                <Spinner
+                                                    animation="border"
+                                                    size="sm"
+                                                />
+                                            )}
                                         </div>
-                                        {!stockLoading && matrix.length === 0 && (
-                                            <span className="text-danger fw-semibold fs-12px">This product has no stock at any location.</span>
-                                        )}
+                                        {!stockLoading &&
+                                            matrix.length === 0 && (
+                                                <span className="text-danger fw-semibold fs-12px">
+                                                    This product has no stock at
+                                                    any location.
+                                                </span>
+                                            )}
                                         {!stockLoading && matrix.length > 0 && (
                                             <table className="table table-sm align-middle mb-0 hf-stock-matrix">
                                                 <thead>
                                                     <tr>
                                                         <th>Unit / size</th>
-                                                        {locations.map(({ id, name }) => (
-                                                            <th key={id} className={cx('text-end', { 'is-from': id === from, 'is-to': id === to })}>
-                                                                {name}
-                                                            </th>
-                                                        ))}
+                                                        {locations.map(
+                                                            ({ id, name }) => (
+                                                                <th
+                                                                    key={id}
+                                                                    className={cx(
+                                                                        'text-end',
+                                                                        {
+                                                                            'is-from':
+                                                                                id ===
+                                                                                from,
+                                                                            'is-to':
+                                                                                id ===
+                                                                                to,
+                                                                        },
+                                                                    )}
+                                                                >
+                                                                    {name}
+                                                                </th>
+                                                            ),
+                                                        )}
                                                     </tr>
                                                 </thead>
                                                 <tbody>
                                                     {matrix.map((line) => (
-                                                        <tr key={line.key} className={cx({ 'is-active': selectedLine?.key === line.key })}>
-                                                            <td>
-                                                                <Icon icon={UNIT_ICONS[line.unit]} className="me-1" />
-                                                                <strong>{line.unit}</strong>
-                                                                {line.unit !== UNIT_THAAN && <span className="text-muted"> · {line.size}m</span>}
-                                                            </td>
-                                                            {locations.map(({ id }) => {
-                                                                const cell = line.byLocation[id];
-                                                                return (
-                                                                    <td key={id} className={cx('text-end hf-mono', { 'is-from': id === from })}>
-                                                                        {cell?.meters > 0 ? (
-                                                                            <button
-                                                                                type="button"
-                                                                                className="hf-stock-matrix__pick"
-                                                                                onClick={() => pickLine(line, id)}
-                                                                                title={`Move ${line.unit} from ${locationLabel(id)}`}
-                                                                            >
-                                                                                {line.unit !== UNIT_THAAN && <>{cell.qty} pcs · </>}
-                                                                                <Meters value={cell.meters} />m
-                                                                            </button>
-                                                                        ) : (
-                                                                            <span className="text-muted">-</span>
-                                                                        )}
-                                                                    </td>
-                                                                );
+                                                        <tr
+                                                            key={line.key}
+                                                            className={cx({
+                                                                'is-active':
+                                                                    selectedLine?.key ===
+                                                                    line.key,
                                                             })}
+                                                        >
+                                                            <td>
+                                                                <Icon
+                                                                    icon={
+                                                                        UNIT_ICONS[
+                                                                            line
+                                                                                .unit
+                                                                        ]
+                                                                    }
+                                                                    className="me-1"
+                                                                />
+                                                                <strong>
+                                                                    {line.unit}
+                                                                </strong>
+                                                                {line.unit !==
+                                                                    UNIT_THAAN && (
+                                                                    <span className="text-muted">
+                                                                        {' '}
+                                                                        ·{' '}
+                                                                        {
+                                                                            line.size
+                                                                        }
+                                                                        m
+                                                                    </span>
+                                                                )}
+                                                            </td>
+                                                            {locations.map(
+                                                                ({ id }) => {
+                                                                    const cell =
+                                                                        line
+                                                                            .byLocation[
+                                                                            id
+                                                                        ];
+                                                                    return (
+                                                                        <td
+                                                                            key={
+                                                                                id
+                                                                            }
+                                                                            className={cx(
+                                                                                'text-end hf-mono',
+                                                                                {
+                                                                                    'is-from':
+                                                                                        id ===
+                                                                                        from,
+                                                                                },
+                                                                            )}
+                                                                        >
+                                                                            {cell?.meters >
+                                                                            0 ? (
+                                                                                <button
+                                                                                    type="button"
+                                                                                    className="hf-stock-matrix__pick"
+                                                                                    onClick={() =>
+                                                                                        pickLine(
+                                                                                            line,
+                                                                                            id,
+                                                                                        )
+                                                                                    }
+                                                                                    title={`Move ${line.unit} from ${locationLabel(id)}`}
+                                                                                >
+                                                                                    {line.unit !==
+                                                                                        UNIT_THAAN && (
+                                                                                        <>
+                                                                                            {
+                                                                                                cell.qty
+                                                                                            }{' '}
+                                                                                            pcs
+                                                                                            ·{' '}
+                                                                                        </>
+                                                                                    )}
+                                                                                    <Meters
+                                                                                        value={
+                                                                                            cell.meters
+                                                                                        }
+                                                                                    />
+
+                                                                                    m
+                                                                                </button>
+                                                                            ) : (
+                                                                                <span className="text-muted">
+                                                                                    -
+                                                                                </span>
+                                                                            )}
+                                                                        </td>
+                                                                    );
+                                                                },
+                                                            )}
                                                         </tr>
                                                     ))}
                                                 </tbody>
@@ -334,44 +537,89 @@ const StockTransferForm = () => {
                                     </div>
                                 )}
 
-                                {product && !stockLoading && matrix.length > 0 && units.length === 0 && (
-                                    <div className="hf-item-warning">
-                                        <Icon icon="solar:danger-triangle-bold-duotone" />
-                                        Nothing to move from {locationLabel(from)}. Pick a stock line above to move it from another location.
-                                    </div>
-                                )}
+                                {product &&
+                                    !stockLoading &&
+                                    matrix.length > 0 &&
+                                    units.length === 0 && (
+                                        <div className="hf-item-warning">
+                                            <Icon icon="solar:danger-triangle-bold-duotone" />
+                                            Nothing to move from{' '}
+                                            {locationLabel(from)}. Pick a stock
+                                            line above to move it from another
+                                            location.
+                                        </div>
+                                    )}
 
                                 {units.length > 0 && (
-                                    <FormField label="Unit" required className="mt-3">
+                                    <FormField
+                                        label="Unit"
+                                        required
+                                        className="mt-3"
+                                    >
                                         <div>
                                             <SegmentedControl
                                                 name="unit"
                                                 register={register}
-                                                options={units.map((value) => ({ value, label: value, icon: UNIT_ICONS[value] }))}
+                                                options={units.map((value) => ({
+                                                    value,
+                                                    label: value,
+                                                    icon: UNIT_ICONS[value],
+                                                }))}
                                             />
                                         </div>
                                     </FormField>
                                 )}
 
-                                {unit && unit !== UNIT_THAAN && sizes.length > 0 && (
-                                    <FormField label={`Size at ${locationLabel(from)}`} required className="mt-3">
-                                        <div className="hf-item-stock mt-0">
-                                            {sizes.map((line) => (
-                                                <button
-                                                    key={line.key}
-                                                    type="button"
-                                                    className={cx('hf-stock-chip', { 'is-active': selectedLine?.key === line.key })}
-                                                    onClick={() => pickLine(line)}
-                                                >
-                                                    <strong>{line.size}m</strong>
-                                                    <span className="hf-stock-chip__qty">
-                                                        {line.byLocation[from].qty} pcs · <Meters value={line.byLocation[from].meters} />m
-                                                    </span>
-                                                </button>
-                                            ))}
-                                        </div>
-                                    </FormField>
-                                )}
+                                {unit &&
+                                    unit !== UNIT_THAAN &&
+                                    sizes.length > 0 && (
+                                        <FormField
+                                            label={`Size at ${locationLabel(from)}`}
+                                            required
+                                            className="mt-3"
+                                        >
+                                            <div className="hf-item-stock mt-0">
+                                                {sizes.map((line) => (
+                                                    <button
+                                                        key={line.key}
+                                                        type="button"
+                                                        className={cx(
+                                                            'hf-stock-chip',
+                                                            {
+                                                                'is-active':
+                                                                    selectedLine?.key ===
+                                                                    line.key,
+                                                            },
+                                                        )}
+                                                        onClick={() =>
+                                                            pickLine(line)
+                                                        }
+                                                    >
+                                                        <strong>
+                                                            {line.size}m
+                                                        </strong>
+                                                        <span className="hf-stock-chip__qty">
+                                                            {
+                                                                line.byLocation[
+                                                                    from
+                                                                ].qty
+                                                            }{' '}
+                                                            pcs ·{' '}
+                                                            <Meters
+                                                                value={
+                                                                    line
+                                                                        .byLocation[
+                                                                        from
+                                                                    ].meters
+                                                                }
+                                                            />
+                                                            m
+                                                        </span>
+                                                    </button>
+                                                ))}
+                                            </div>
+                                        </FormField>
+                                    )}
                             </FormSection>
 
                             {unit && (isThaan || toNumber(size) > 0) && (
@@ -390,7 +638,10 @@ const StockTransferForm = () => {
                                                 label={unit}
                                                 htmlFor="qty"
                                                 required
-                                                hint={!isThaan && `${available.qty} available at ${locationLabel(from)}`}
+                                                hint={
+                                                    !isThaan &&
+                                                    `${available.qty} available at ${locationLabel(from)}`
+                                                }
                                             >
                                                 <InputGroup>
                                                     <Form.Control
@@ -399,12 +650,25 @@ const StockTransferForm = () => {
                                                         min={1}
                                                         step={1}
                                                         inputMode="numeric"
-                                                        {...register('qty', { required: true, min: 1 })}
-                                                        isInvalid={errors.qty || tooManyPieces || serverErrors?.qty}
+                                                        {...register('qty', {
+                                                            required: true,
+                                                            min: 1,
+                                                        })}
+                                                        isInvalid={
+                                                            errors.qty ||
+                                                            tooManyPieces ||
+                                                            serverErrors?.qty
+                                                        }
                                                         placeholder="0"
                                                     />
                                                     {available.meters > 0 && (
-                                                        <Button variant="white" onClick={moveEverything} title="Move all stock of this line">
+                                                        <Button
+                                                            variant="white"
+                                                            onClick={
+                                                                moveEverything
+                                                            }
+                                                            title="Move all stock of this line"
+                                                        >
                                                             All
                                                         </Button>
                                                     )}
@@ -426,22 +690,47 @@ const StockTransferForm = () => {
                                                             min={0.01}
                                                             step="any"
                                                             inputMode="decimal"
-                                                            {...register('meters', { required: isThaan, min: 0.01 })}
-                                                            isInvalid={errors.meters || tooManyMeters}
+                                                            {...register(
+                                                                'meters',
+                                                                {
+                                                                    required:
+                                                                        isThaan,
+                                                                    min: 0.01,
+                                                                },
+                                                            )}
+                                                            isInvalid={
+                                                                errors.meters ||
+                                                                tooManyMeters
+                                                            }
                                                             placeholder="0"
                                                         />
                                                     ) : (
-                                                        <Form.Control id="meters" value={movingMeters || ''} readOnly placeholder="0" />
+                                                        <Form.Control
+                                                            id="meters"
+                                                            value={
+                                                                movingMeters ||
+                                                                ''
+                                                            }
+                                                            readOnly
+                                                            placeholder="0"
+                                                        />
                                                     )}
-                                                    <InputGroup.Text>m</InputGroup.Text>
+                                                    <InputGroup.Text>
+                                                        m
+                                                    </InputGroup.Text>
                                                 </InputGroup>
                                             </FormField>
                                         </div>
                                         <div className="col-12">
-                                            <FormField label="Notes" htmlFor="notes">
+                                            <FormField
+                                                label="Notes"
+                                                htmlFor="notes"
+                                            >
                                                 <Form.Control
                                                     id="notes"
-                                                    {...register('notes', { maxLength: 255 })}
+                                                    {...register('notes', {
+                                                        maxLength: 255,
+                                                    })}
                                                     placeholder="Optional, e.g. reason or who is carrying it"
                                                 />
                                             </FormField>
@@ -451,41 +740,100 @@ const StockTransferForm = () => {
                                     {(tooManyPieces || tooManyMeters) && (
                                         <div className="hf-item-warning">
                                             <Icon icon="solar:danger-triangle-bold-duotone" />
-                                            Only {!isThaan && <>{available.qty} {unit} / </>}
-                                            <Meters value={available.meters} /> m available at {locationLabel(from)}.
+                                            Only{' '}
+                                            {!isThaan && (
+                                                <>
+                                                    {available.qty} {unit}{' '}
+                                                    /{' '}
+                                                </>
+                                            )}
+                                            <Meters value={available.meters} />{' '}
+                                            m available at {locationLabel(from)}
+                                            .
                                         </div>
                                     )}
 
-                                    {isReady && !tooManyPieces && !tooManyMeters && (
-                                        <div className="hf-transfer-summary">
-                                            <div className="hf-transfer-summary__move">
-                                                Move <strong>{qty} {unit}</strong>
-                                                {!isThaan && <> of {size}m</>} (<Meters value={movingMeters} /> m)
-                                            </div>
-                                            <div className="hf-transfer-summary__route">
-                                                <div>
-                                                    <span>{locationLabel(from)} after</span>
+                                    {isReady &&
+                                        !tooManyPieces &&
+                                        !tooManyMeters && (
+                                            <div className="hf-transfer-summary">
+                                                <div className="hf-transfer-summary__move">
+                                                    Move{' '}
                                                     <strong>
-                                                        {!isThaan && <>{available.qty - toNumber(qty)} pcs · </>}
-                                                        <Meters value={round(available.meters - movingMeters)} /> m
+                                                        {qty} {unit}
                                                     </strong>
+                                                    {!isThaan && (
+                                                        <> of {size}m</>
+                                                    )}{' '}
+                                                    (
+                                                    <Meters
+                                                        value={movingMeters}
+                                                    />{' '}
+                                                    m)
                                                 </div>
-                                                <Icon icon="solar:arrow-right-bold-duotone" />
-                                                <div>
-                                                    <span>{locationLabel(to)} after</span>
-                                                    <strong>
-                                                        {!isThaan && <>{atDestination.qty + toNumber(qty)} pcs · </>}
-                                                        <Meters value={round(atDestination.meters + movingMeters)} /> m
-                                                    </strong>
+                                                <div className="hf-transfer-summary__route">
+                                                    <div>
+                                                        <span>
+                                                            {locationLabel(
+                                                                from,
+                                                            )}{' '}
+                                                            after
+                                                        </span>
+                                                        <strong>
+                                                            {!isThaan && (
+                                                                <>
+                                                                    {available.qty -
+                                                                        toNumber(
+                                                                            qty,
+                                                                        )}{' '}
+                                                                    pcs ·{' '}
+                                                                </>
+                                                            )}
+                                                            <Meters
+                                                                value={round(
+                                                                    available.meters -
+                                                                        movingMeters,
+                                                                )}
+                                                            />{' '}
+                                                            m
+                                                        </strong>
+                                                    </div>
+                                                    <Icon icon="solar:arrow-right-bold-duotone" />
+                                                    <div>
+                                                        <span>
+                                                            {locationLabel(to)}{' '}
+                                                            after
+                                                        </span>
+                                                        <strong>
+                                                            {!isThaan && (
+                                                                <>
+                                                                    {atDestination.qty +
+                                                                        toNumber(
+                                                                            qty,
+                                                                        )}{' '}
+                                                                    pcs ·{' '}
+                                                                </>
+                                                            )}
+                                                            <Meters
+                                                                value={round(
+                                                                    atDestination.meters +
+                                                                        movingMeters,
+                                                                )}
+                                                            />{' '}
+                                                            m
+                                                        </strong>
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                    )}
+                                        )}
                                 </FormSection>
                             )}
                         </PanelBody>
                         <FormActions hint="A draft does not move stock until it is confirmed.">
-                            <BackButton href={stockTransfers.index()} label="Cancel" />
+                            <BackButton
+                                href={stockTransfers.index()}
+                                label="Cancel"
+                            />
                             <LoadingButton
                                 variant="white"
                                 processing={processing === 'draft'}

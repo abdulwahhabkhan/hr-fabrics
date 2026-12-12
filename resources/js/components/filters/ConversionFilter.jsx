@@ -16,7 +16,9 @@ export default () => {
     const { locations } = useStockLocations();
 
     const [values, setValues] = useState(
-        Object.fromEntries(Object.keys(EMPTY_FILTERS).map((key) => [key, filters[key] ?? ''])),
+        Object.fromEntries(
+            Object.keys(EMPTY_FILTERS).map((key) => [key, filters[key] ?? '']),
+        ),
     );
 
     const prevValues = usePrevious(values);
@@ -70,7 +72,9 @@ export default () => {
                         ))}
                     </FormControl>
 
-                    {Object.keys(pickBy(values)).length > 0 && <FilterButton onClick={reset} />}
+                    {Object.keys(pickBy(values)).length > 0 && (
+                        <FilterButton onClick={reset} />
+                    )}
                 </InputGroup>
             </div>
         </div>

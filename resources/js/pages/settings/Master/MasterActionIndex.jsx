@@ -12,7 +12,8 @@ const actions = [
         icon: 'solar:lock-keyhole-unlocked-bold-duotone',
         tone: 'danger',
         title: 'Reopen Receivings',
-        description: 'Reopen a confirmed fabric receiving and its vouchers to correct stock and prices, even when it is invoiced or sold.',
+        description:
+            'Reopen a confirmed fabric receiving and its vouchers to correct stock and prices, even when it is invoiced or sold.',
         affects: ['Stock', 'Purchase vouchers', 'Sale orders'],
     },
     {
@@ -20,7 +21,8 @@ const actions = [
         icon: 'solar:box-minimalistic-bold-duotone',
         tone: 'gold',
         title: 'Allocate Order',
-        description: 'Book stock for a confirmed sale order that is unallocated or partially allocated, first-in first-out.',
+        description:
+            'Book stock for a confirmed sale order that is unallocated or partially allocated, first-in first-out.',
         affects: ['Stock', 'Sale orders'],
     },
     {
@@ -28,14 +30,18 @@ const actions = [
         icon: 'solar:shield-check-bold-duotone',
         tone: 'navy',
         title: 'Audit Reports',
-        description: 'Check sales, sale returns, receivings and fabric purchases against their inventory and ledger postings, and keep the report.',
+        description:
+            'Check sales, sale returns, receivings and fabric purchases against their inventory and ledger postings, and keep the report.',
         affects: ['Stock', 'Ledger'],
     },
 ];
 
 function MasterActionCard({ action }) {
     return (
-        <InertiaLink href={action.href} className={`hf-master-card tone-${action.tone}`}>
+        <InertiaLink
+            href={action.href}
+            className={`hf-master-card tone-${action.tone}`}
+        >
             <div className="hf-master-card__body">
                 <span className="hf-master-card__icon" aria-hidden="true">
                     <Icon icon={action.icon} />
@@ -44,7 +50,9 @@ function MasterActionCard({ action }) {
                 <p className="hf-master-card__text">{action.description}</p>
                 <div className="hf-master-card__tags">
                     {action.affects.map((item) => (
-                        <span key={item} className="hf-master-card__tag">{item}</span>
+                        <span key={item} className="hf-master-card__tag">
+                            {item}
+                        </span>
                     ))}
                 </div>
             </div>
@@ -59,14 +67,18 @@ function MasterActionCard({ action }) {
 const MasterActionIndex = () => (
     <>
         <Head title="Master Actions" />
-        <PageHeader title="Master Actions" description="Corrections available to master users only." />
+        <PageHeader
+            title="Master Actions"
+            description="Corrections available to master users only."
+        />
 
         <PageContent>
             <div className="hf-master-notice" role="note">
                 <Icon icon="solar:danger-triangle-bold-duotone" />
                 <div>
                     <strong>These actions bypass the normal locks.</strong>
-                    They change confirmed documents and their ledgers. Check the details on each screen before you continue.
+                    They change confirmed documents and their ledgers. Check the
+                    details on each screen before you continue.
                 </div>
             </div>
 

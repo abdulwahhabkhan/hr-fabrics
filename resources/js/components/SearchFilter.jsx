@@ -1,29 +1,31 @@
-import React, { useEffect, useState } from "react";
-import { Inertia, usePage } from "@/util/Inertia";
-import { usePrevious } from "react-use";
-import pickBy from "lodash/pickBy";
-import { FormControl, InputGroup } from "react-bootstrap";
-import FilterButton from "@/components/button/FilterButton.jsx";
+import React, { useEffect, useState } from 'react';
+import { Inertia, usePage } from '@/util/Inertia';
+import { usePrevious } from 'react-use';
+import pickBy from 'lodash/pickBy';
+import { FormControl, InputGroup } from 'react-bootstrap';
+import FilterButton from '@/components/button/FilterButton.jsx';
 
-export default ({ placeholder = "Search..." }) => {
+export default ({ placeholder = 'Search...' }) => {
     const { filters } = usePage().props;
 
     const [values, setValues] = useState({
-        search: filters.search || "",
+        search: filters.search || '',
     });
 
     const prevValues = usePrevious(values);
 
     function reset() {
         setValues({
-            search: "",
+            search: '',
         });
     }
 
     useEffect(() => {
         // https://reactjs.org/docs/hooks-faq.html#how-to-get-the-previous-props-or-state
         if (prevValues) {
-            const query = Object.keys(pickBy(values)).length ? pickBy(values) : { remember: "forget" };
+            const query = Object.keys(pickBy(values)).length
+                ? pickBy(values)
+                : { remember: 'forget' };
             Inertia.get(window.location.pathname, query, {
                 replace: true,
                 preserveState: true,
@@ -48,14 +50,16 @@ export default ({ placeholder = "Search..." }) => {
                     <FormControl
                         placeholder={placeholder}
                         type="text"
-                        name={"search"}
+                        name={'search'}
                         className="input-white"
                         autoComplete="off"
                         value={values.search}
                         onChange={handleChange}
                     />
 
-                    {Object.keys(pickBy(values)).length > 0 && <FilterButton onClick={reset} />}
+                    {Object.keys(pickBy(values)).length > 0 && (
+                        <FilterButton onClick={reset} />
+                    )}
                 </InputGroup>
             </div>
         </div>

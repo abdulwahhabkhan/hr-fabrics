@@ -59,7 +59,11 @@ const ReturnForm = () => {
     };
     const sendRequest = async (data) => {
         setProcessing(true);
-        Inertia.put(por.update(porData.id), { ...data, info: { ...data.info } }, options);
+        Inertia.put(
+            por.update(porData.id),
+            { ...data, info: { ...data.info } },
+            options,
+        );
     };
     const confirmRequest = async (data) => {
         if (items.length === 0) {
@@ -234,7 +238,9 @@ const ReturnForm = () => {
                                                     {unit}
                                                 </td>
                                                 <td>
-                                                    <StockLocationBadge location={location} />
+                                                    <StockLocationBadge
+                                                        location={location}
+                                                    />
                                                 </td>
                                                 <td className="num text-end hf-mono">
                                                     {qty}
@@ -250,7 +256,9 @@ const ReturnForm = () => {
                                                     />
                                                 </td>
                                                 <td className="num text-end hf-mono fw-semibold">
-                                                    <Money value={total_amount} />
+                                                    <Money
+                                                        value={total_amount}
+                                                    />
                                                 </td>
                                                 {!isLocked && (
                                                     <td className="text-end">
@@ -260,7 +268,9 @@ const ReturnForm = () => {
                                                                 title="Remove item"
                                                             >
                                                                 <DeleteAjax
-                                                                    onDelete={deleteItem}
+                                                                    onDelete={
+                                                                        deleteItem
+                                                                    }
                                                                     id={id}
                                                                 />
                                                             </span>
@@ -287,7 +297,9 @@ const ReturnForm = () => {
                                             </th>
                                             <th />
                                             <th className="num text-end hf-mono">
-                                                <Money value={totals.subTotal} />
+                                                <Money
+                                                    value={totals.subTotal}
+                                                />
                                             </th>
                                             {!isLocked && <th />}
                                         </tr>
@@ -329,7 +341,9 @@ const ReturnForm = () => {
                                             <p className="hf-form-section__desc">
                                                 Created{' '}
                                                 <Moment
-                                                    format={settings.FULL_DATE_FORMAT}
+                                                    format={
+                                                        settings.FULL_DATE_FORMAT
+                                                    }
                                                     date={porData.created_at}
                                                 />
                                             </p>
@@ -337,33 +351,54 @@ const ReturnForm = () => {
                                     </div>
                                     <Row className="g-3">
                                         <Col sm={6}>
-                                            <FormField label="Bilti no" htmlFor="bilti_no" required>
+                                            <FormField
+                                                label="Bilti no"
+                                                htmlFor="bilti_no"
+                                                required
+                                            >
                                                 <Form.Control
                                                     id="bilti_no"
-                                                    {...register('bilti_no', { required: true })}
+                                                    {...register('bilti_no', {
+                                                        required: true,
+                                                    })}
                                                     isInvalid={errors.bilti_no}
                                                     placeholder="Bilti no"
                                                 />
                                             </FormField>
                                         </Col>
                                         <Col sm={6}>
-                                            <FormField label="Bill no" htmlFor="bill_no" required>
+                                            <FormField
+                                                label="Bill no"
+                                                htmlFor="bill_no"
+                                                required
+                                            >
                                                 <Form.Control
                                                     id="bill_no"
-                                                    {...register('bill_no', { required: true })}
+                                                    {...register('bill_no', {
+                                                        required: true,
+                                                    })}
                                                     isInvalid={errors.bill_no}
                                                     placeholder="Bill no"
                                                 />
                                             </FormField>
                                         </Col>
                                         <Col sm={12}>
-                                            <FormField label="Remarks" htmlFor="remarks" required>
+                                            <FormField
+                                                label="Remarks"
+                                                htmlFor="remarks"
+                                                required
+                                            >
                                                 <Form.Control
                                                     id="remarks"
                                                     as="textarea"
                                                     rows={2}
-                                                    {...register('info.remarks', { required: true })}
-                                                    isInvalid={errors.info?.remarks}
+                                                    {...register(
+                                                        'info.remarks',
+                                                        { required: true },
+                                                    )}
+                                                    isInvalid={
+                                                        errors.info?.remarks
+                                                    }
                                                     placeholder="Return notes"
                                                 />
                                             </FormField>
@@ -390,32 +425,54 @@ const ReturnForm = () => {
                                     </div>
                                     <Row className="g-3">
                                         <Col sm={6}>
-                                            <FormField label="Expenses" htmlFor="expenses" required>
+                                            <FormField
+                                                label="Expenses"
+                                                htmlFor="expenses"
+                                                required
+                                            >
                                                 <InputGroup className="hf-amount">
-                                                    <InputGroup.Text>Rs</InputGroup.Text>
+                                                    <InputGroup.Text>
+                                                        Rs
+                                                    </InputGroup.Text>
                                                     <Form.Control
                                                         id="expenses"
                                                         type="number"
                                                         step="any"
                                                         min={0}
-                                                        {...register('expenses', { required: true })}
-                                                        isInvalid={errors.expenses}
+                                                        {...register(
+                                                            'expenses',
+                                                            { required: true },
+                                                        )}
+                                                        isInvalid={
+                                                            errors.expenses
+                                                        }
                                                         placeholder="0"
                                                     />
                                                 </InputGroup>
                                             </FormField>
                                         </Col>
                                         <Col sm={6}>
-                                            <FormField label="Discount" htmlFor="discount" required>
+                                            <FormField
+                                                label="Discount"
+                                                htmlFor="discount"
+                                                required
+                                            >
                                                 <InputGroup className="hf-amount">
-                                                    <InputGroup.Text>Rs</InputGroup.Text>
+                                                    <InputGroup.Text>
+                                                        Rs
+                                                    </InputGroup.Text>
                                                     <Form.Control
                                                         id="discount"
                                                         type="number"
                                                         step="any"
                                                         min={0}
-                                                        {...register('discount', { required: true })}
-                                                        isInvalid={errors.discount}
+                                                        {...register(
+                                                            'discount',
+                                                            { required: true },
+                                                        )}
+                                                        isInvalid={
+                                                            errors.discount
+                                                        }
                                                         placeholder="0"
                                                     />
                                                 </InputGroup>
@@ -427,19 +484,27 @@ const ReturnForm = () => {
                                         <div>
                                             <dt>Items subtotal</dt>
                                             <dd>
-                                                <Money value={totals.subTotal} />
+                                                <Money
+                                                    value={totals.subTotal}
+                                                />
                                             </dd>
                                         </div>
                                         <div>
                                             <dt>Discount</dt>
                                             <dd>
-                                                − <Money value={toNumber(discount)} />
+                                                −{' '}
+                                                <Money
+                                                    value={toNumber(discount)}
+                                                />
                                             </dd>
                                         </div>
                                         <div>
                                             <dt>Expenses</dt>
                                             <dd>
-                                                + <Money value={toNumber(expenses)} />
+                                                +{' '}
+                                                <Money
+                                                    value={toNumber(expenses)}
+                                                />
                                             </dd>
                                         </div>
                                         <div className="is-total">

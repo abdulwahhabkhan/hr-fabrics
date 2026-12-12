@@ -27,7 +27,9 @@ const OrderGatePass = () => {
         }
 
         return _.chain(items)
-            .groupBy((row) => row.product_id + row.unit + row.size + row.location)
+            .groupBy(
+                (row) => row.product_id + row.unit + row.size + row.location,
+            )
             .map((row) => ({
                 ..._.first(row),
                 qty: _.sumBy(row, 'qty'),

@@ -9,22 +9,22 @@ export default () => {
     const { filters } = usePage().props;
 
     const [values, setValues] = useState({
-        supplier_name: filters.supplier_name || "",
-        ref_no: filters.ref_no || "",
-        bilti_no: filters.bilti_no || "",
-        lot_no: filters.lot_no || "",
-        invoiced: filters.invoiced || "",
+        supplier_name: filters.supplier_name || '',
+        ref_no: filters.ref_no || '',
+        bilti_no: filters.bilti_no || '',
+        lot_no: filters.lot_no || '',
+        invoiced: filters.invoiced || '',
     });
 
     const prevValues = usePrevious(values);
 
     function reset() {
         setValues({
-            supplier_name: "",
-            ref_no: "",
-            lot_no: "",
-            bilti_no: "",
-            invoiced: "",
+            supplier_name: '',
+            ref_no: '',
+            lot_no: '',
+            bilti_no: '',
+            invoiced: '',
         });
     }
 
@@ -33,13 +33,16 @@ export default () => {
         if (prevValues) {
             const { cancel, token } = axios.CancelToken.source();
             const timeOutId = setTimeout(() => {
-                const query = Object.keys(pickBy(values)).length ? pickBy(values) : { remember: "forget" };
+                const query = Object.keys(pickBy(values)).length
+                    ? pickBy(values)
+                    : { remember: 'forget' };
                 Inertia.get(window.location.pathname, query, {
                     replace: true,
                     preserveState: true,
                 });
             }, 500);
-            return () => cancel("No longer latest query") || clearTimeout(timeOutId);
+            return () =>
+                cancel('No longer latest query') || clearTimeout(timeOutId);
         }
     }, [values]);
 
@@ -55,7 +58,9 @@ export default () => {
 
     function doSearch(e) {
         e.preventDefault();
-        const query = Object.keys(pickBy(values)).length ? pickBy(values) : { remember: "forget" };
+        const query = Object.keys(pickBy(values)).length
+            ? pickBy(values)
+            : { remember: 'forget' };
         Inertia.get(window.location.pathname, query, {
             replace: true,
             preserveState: true,
@@ -69,7 +74,7 @@ export default () => {
                     <FormControl
                         placeholder="Ref No"
                         type="text"
-                        name={"ref_no"}
+                        name={'ref_no'}
                         className="input-150"
                         autoComplete="off"
                         value={values.ref_no}
@@ -78,7 +83,7 @@ export default () => {
                     <FormControl
                         placeholder="Bilti No"
                         type="text"
-                        name={"bilti_no"}
+                        name={'bilti_no'}
                         className="input-150"
                         autoComplete="off"
                         value={values.bilti_no}
@@ -87,7 +92,7 @@ export default () => {
                     <FormControl
                         placeholder="Lot No"
                         type="text"
-                        name={"lot_no"}
+                        name={'lot_no'}
                         className="input-150"
                         autoComplete="off"
                         value={values.lot_no}
@@ -96,7 +101,7 @@ export default () => {
                     <FormControl
                         placeholder="supplier name"
                         type="text"
-                        name={"supplier_name"}
+                        name={'supplier_name'}
                         className="input-white"
                         autoComplete="off"
                         value={values.supplier_name}
@@ -104,13 +109,13 @@ export default () => {
                     />
                     <FormControl
                         as="select"
-                        name={"invoiced"}
+                        name={'invoiced'}
                         className="form-select input-150"
                         autoComplete="off"
                         value={values.invoiced}
                         onChange={handleChange}
                     >
-                        <option value={""}>Invoiced</option>
+                        <option value={''}>Invoiced</option>
                         <option value={1}>Yes</option>
                         <option value={0}>No</option>
                     </FormControl>
@@ -131,7 +136,9 @@ export default () => {
                         <Icon icon={"andrsrxn:database-search"} />&nbsp;Search
                     </Button>*/}
 
-                    {Object.keys(pickBy(values)).length > 0 && <FilterButton onClick={reset} />}
+                    {Object.keys(pickBy(values)).length > 0 && (
+                        <FilterButton onClick={reset} />
+                    )}
                 </InputGroup>
             </div>
         </div>

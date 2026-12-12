@@ -88,7 +88,9 @@ const Inventory = () => {
                                                         {unit}
                                                     </td>
                                                     <td className="w-1">
-                                                        <StockLocationBadge location={location} />
+                                                        <StockLocationBadge
+                                                            location={location}
+                                                        />
                                                     </td>
                                                     <td className="w-1 num">
                                                         {size > 0 ? size : '-'}
@@ -98,7 +100,9 @@ const Inventory = () => {
                                                             '-'
                                                         ) : (
                                                             <NumberFormat
-                                                                displayType={'text'}
+                                                                displayType={
+                                                                    'text'
+                                                                }
                                                                 value={qty}
                                                                 thousandSeparator={
                                                                     true

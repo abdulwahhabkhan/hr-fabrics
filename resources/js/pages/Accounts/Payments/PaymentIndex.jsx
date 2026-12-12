@@ -16,7 +16,13 @@ import NoData from '@/components/NoData.jsx';
 import journals from '@/routes/accounts/journals';
 
 const PaymentIndex = () => {
-    const { payments: paymentsProp, canAdd, canUpdate, canDelete, canView } = usePage().props;
+    const {
+        payments: paymentsProp,
+        canAdd,
+        canUpdate,
+        canDelete,
+        canView,
+    } = usePage().props;
     const { data, links } = paymentsProp;
     const [id, setId] = useState(0);
     const [show, setShow] = useState(false);
@@ -113,12 +119,16 @@ const PaymentIndex = () => {
                                                     <td className={'actions'}>
                                                         {canUpdate && (
                                                             <InertiaEdit
-                                                                href={journals.show(id)}
+                                                                href={journals.show(
+                                                                    id,
+                                                                )}
                                                             />
                                                         )}
                                                         {canView && (
                                                             <InertiaView
-                                                                href={journals.show(id)}
+                                                                href={journals.show(
+                                                                    id,
+                                                                )}
                                                             />
                                                         )}
                                                     </td>

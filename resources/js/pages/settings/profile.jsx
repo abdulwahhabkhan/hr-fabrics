@@ -19,10 +19,11 @@ const initialsOf = (name = '') =>
 const Profile = () => {
     const { auth, role } = usePage().props;
     const user = auth.user;
-    const { data, setData, patch, processing, errors, recentlySuccessful } = useForm({
-        name: user.name,
-        email: user.email,
-    });
+    const { data, setData, patch, processing, errors, recentlySuccessful } =
+        useForm({
+            name: user.name,
+            email: user.email,
+        });
 
     const submit = (e) => {
         e.preventDefault();
@@ -35,11 +36,16 @@ const Profile = () => {
             <Head title="Profile settings" />
 
             <section className="hf-settings-identity">
-                <div className="hf-settings-identity__avatar" aria-hidden="true">
+                <div
+                    className="hf-settings-identity__avatar"
+                    aria-hidden="true"
+                >
                     {initialsOf(user.name)}
                 </div>
                 <div className="hf-settings-identity__meta">
-                    <div className="hf-settings-identity__name">{user.name}</div>
+                    <div className="hf-settings-identity__name">
+                        {user.name}
+                    </div>
                     <div className="hf-settings-identity__email">
                         <Icon icon="solar:letter-bold-duotone" />
                         {user.email}
@@ -68,10 +74,16 @@ const Profile = () => {
                                 value={data.name}
                                 autoComplete="name"
                                 isInvalid={Boolean(errors.name)}
-                                onChange={(e) => setData('name', e.target.value)}
+                                onChange={(e) =>
+                                    setData('name', e.target.value)
+                                }
                                 required
                             />
-                            {errors.name && <div className="invalid-feedback d-block">{errors.name}</div>}
+                            {errors.name && (
+                                <div className="invalid-feedback d-block">
+                                    {errors.name}
+                                </div>
+                            )}
                         </FormField>
                         <FormField label="Email address" htmlFor="email">
                             <Form.Control
@@ -80,14 +92,25 @@ const Profile = () => {
                                 value={data.email}
                                 autoComplete="username"
                                 isInvalid={Boolean(errors.email)}
-                                onChange={(e) => setData('email', e.target.value)}
+                                onChange={(e) =>
+                                    setData('email', e.target.value)
+                                }
                                 required
                             />
-                            {errors.email && <div className="invalid-feedback d-block">{errors.email}</div>}
+                            {errors.email && (
+                                <div className="invalid-feedback d-block">
+                                    {errors.email}
+                                </div>
+                            )}
                         </FormField>
                     </div>
                     <FormField label="Role" htmlFor="role">
-                        <Form.Control id="role" value={role?.name ?? '—'} readOnly disabled />
+                        <Form.Control
+                            id="role"
+                            value={role?.name ?? '—'}
+                            readOnly
+                            disabled
+                        />
                     </FormField>
 
                     <div className="hf-settings-note">
@@ -96,7 +119,11 @@ const Profile = () => {
                     </div>
 
                     <div className="hf-settings-actions">
-                        <LoadingButton type="submit" variant="theme" processing={processing}>
+                        <LoadingButton
+                            type="submit"
+                            variant="theme"
+                            processing={processing}
+                        >
                             Save
                         </LoadingButton>
                         {recentlySuccessful && (

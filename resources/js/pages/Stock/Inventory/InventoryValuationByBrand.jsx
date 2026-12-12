@@ -55,7 +55,9 @@ const InventoryValuationByBrand = () => {
                                                         {index + 1}
                                                     </td>
                                                     <td>
-                                                        {product_name ?? brand_name ?? 'No brand'}
+                                                        {product_name ??
+                                                            brand_name ??
+                                                            'No brand'}
                                                     </td>
                                                     {product_name && (
                                                         <td className="w-1">

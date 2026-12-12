@@ -13,14 +13,20 @@ export const isRouteActive = (item, currentUrl) => {
     }
 
     const cleanUrl = currentUrl.split('?')[0].split('#')[0];
-    const cleanPath = typeof item.path === 'string' ? item.path.split('?')[0].split('#')[0] : '';
+    const cleanPath =
+        typeof item.path === 'string'
+            ? item.path.split('?')[0].split('#')[0]
+            : '';
 
     if (!cleanPath) {
         return false;
     }
 
     if (cleanPath === '/' || cleanPath === '/dashboard') {
-        return cleanUrl === cleanPath || (cleanPath === '/dashboard' && cleanUrl === '/');
+        return (
+            cleanUrl === cleanPath ||
+            (cleanPath === '/dashboard' && cleanUrl === '/')
+        );
     }
 
     return cleanUrl === cleanPath || cleanUrl.startsWith(cleanPath + '/');
@@ -32,7 +38,10 @@ export default function useSidebarMenu() {
     return useMemo(() => {
         const permissions = props.auth?.permissions ?? [];
         const isMaster = Boolean(props.auth?.user?.is_master);
-        const allowed = (item) => item.always || (item.master && isMaster) || permissions.includes(item.name);
+        const allowed = (item) =>
+            item.always ||
+            (item.master && isMaster) ||
+            permissions.includes(item.name);
 
         // Top-level items and links need their own permission; nested groups show when any child is allowed.
         const resolve = (items, nested = false) =>
@@ -53,7 +62,9 @@ export default function useSidebarMenu() {
                     {
                         ...item,
                         children,
-                        active: isRouteActive(item, url) || children.some((child) => child.active),
+                        active:
+                            isRouteActive(item, url) ||
+                            children.some((child) => child.active),
                     },
                 ];
             });

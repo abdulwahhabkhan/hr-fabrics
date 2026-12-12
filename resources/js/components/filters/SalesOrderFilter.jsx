@@ -17,7 +17,9 @@ export default () => {
     const { filters = {} } = usePage().props;
 
     const [values, setValues] = useState(
-        Object.fromEntries(Object.keys(EMPTY_FILTERS).map((key) => [key, filters[key] ?? ''])),
+        Object.fromEntries(
+            Object.keys(EMPTY_FILTERS).map((key) => [key, filters[key] ?? '']),
+        ),
     );
 
     const prevValues = usePrevious(values);

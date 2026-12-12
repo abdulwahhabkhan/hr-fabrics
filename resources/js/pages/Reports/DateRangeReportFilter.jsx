@@ -17,7 +17,9 @@ export default function DateRangeReportFilter() {
 
     function doSearch(event) {
         event.preventDefault();
-        const query = Object.keys(pickBy(values)).length ? pickBy(values) : { remember: 'forget' };
+        const query = Object.keys(pickBy(values)).length
+            ? pickBy(values)
+            : { remember: 'forget' };
         Inertia.get(window.location.pathname, query, {
             replace: true,
             preserveState: true,
@@ -25,12 +27,17 @@ export default function DateRangeReportFilter() {
     }
 
     return (
-        <form onSubmit={doSearch} className="default-search hidden-print d-flex align-items-center gap-2 mb-3 mt-3">
+        <form
+            onSubmit={doSearch}
+            className="default-search hidden-print d-flex align-items-center gap-2 mb-3 mt-3"
+        >
             <DateRangeSelector
                 today={today}
                 startDate={values.start_date}
                 endDate={values.end_date}
-                onChange={(start, end) => setValues({ start_date: start, end_date: end })}
+                onChange={(start, end) =>
+                    setValues({ start_date: start, end_date: end })
+                }
             />
             <Button type="submit" variant="primary">
                 View Report

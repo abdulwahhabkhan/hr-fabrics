@@ -6,7 +6,11 @@ import LoadingButton from '@/components/LoadingButton';
 import { Controller, useForm } from 'react-hook-form';
 import StyledSelect from '@/components/StyledSelect';
 import BackButton from '@/components/button/back';
-import { FormActions, FormField, FormSection } from '@/components/form/FormSection';
+import {
+    FormActions,
+    FormField,
+    FormSection,
+} from '@/components/form/FormSection';
 import axios from 'axios';
 import { notifyMessage, serverSideError } from '@/util/util.jsx';
 import por from '@/routes/purchases/por';
@@ -30,7 +34,11 @@ const ReturnFormNew = () => {
                 const {
                     data: { message, redirect },
                 } = res;
-                notifyMessage({ title: 'Success', type: 'success', message: message });
+                notifyMessage({
+                    title: 'Success',
+                    type: 'success',
+                    message: message,
+                });
                 Inertia.visit(redirect);
             })
             .catch((error) => {
@@ -57,14 +65,22 @@ const ReturnFormNew = () => {
                                 title="Supplier"
                                 description="The return is created as a draft. You can add items, bilti and bill details on the next step."
                             >
-                                <FormField label="Supplier" required hint="Search by supplier name.">
+                                <FormField
+                                    label="Supplier"
+                                    required
+                                    hint="Search by supplier name."
+                                >
                                     <Controller
                                         render={({ field }) => (
                                             <StyledSelect
                                                 {...field}
                                                 options={suppliers}
-                                                getOptionValue={(option) => option['supplier_id']}
-                                                getOptionLabel={(option) => option['supplier_name']}
+                                                getOptionValue={(option) =>
+                                                    option['supplier_id']
+                                                }
+                                                getOptionLabel={(option) =>
+                                                    option['supplier_name']
+                                                }
                                                 placeholder="Select supplier..."
                                                 isClearable
                                                 autoFocus
@@ -74,13 +90,28 @@ const ReturnFormNew = () => {
                                         name="supplier"
                                         rules={{ required: true }}
                                     />
-                                    {errors.supplier && <div className="invalid-feedback d-block">Please select a supplier.</div>}
+                                    {errors.supplier && (
+                                        <div className="invalid-feedback d-block">
+                                            Please select a supplier.
+                                        </div>
+                                    )}
                                 </FormField>
                             </FormSection>
                         </PanelBody>
-                        <FormActions hint={<><span className="hf-required">*</span> Required fields</>}>
+                        <FormActions
+                            hint={
+                                <>
+                                    <span className="hf-required">*</span>{' '}
+                                    Required fields
+                                </>
+                            }
+                        >
                             <BackButton href={por.index()} label="Cancel" />
-                            <LoadingButton type="submit" variant="theme" processing={processing}>
+                            <LoadingButton
+                                type="submit"
+                                variant="theme"
+                                processing={processing}
+                            >
                                 Create return
                             </LoadingButton>
                         </FormActions>

@@ -9,7 +9,12 @@ import LoadingButton from '@/components/LoadingButton';
 import StyledSelect from '@/components/StyledSelect';
 import ValidationErrors from '@/components/ValidationErrors';
 import BackButton from '@/components/button/back';
-import { FormActions, FormField, FormSection, OptionCards } from '@/components/form/FormSection';
+import {
+    FormActions,
+    FormField,
+    FormSection,
+    OptionCards,
+} from '@/components/form/FormSection';
 import { locationIcon } from '@/components/stock/StockLocation';
 import { NumberFormat } from '@/util/NumberFormat';
 import { UNIT_SUIT, UNIT_THAAN, useStockLocations } from '@/util/util';
@@ -38,7 +43,14 @@ const round = (value) => Math.round(value * 100) / 100;
 /** Pieces are sized one by one, so their boxes are capped to keep the form usable. */
 const MAX_PIECES = 100;
 
-const Meters = ({ value }) => <NumberFormat displayType="text" value={round(value)} thousandSeparator decimalScale={2} />;
+const Meters = ({ value }) => (
+    <NumberFormat
+        displayType="text"
+        value={round(value)}
+        thousandSeparator
+        decimalScale={2}
+    />
+);
 
 const ConversionForm = () => {
     const { products, errors: serverErrors } = usePage().props;
@@ -69,7 +81,12 @@ const ConversionForm = () => {
     const targetUnit = to?.unit ?? UNIT_SUIT;
     const pieceCount = Math.max(0, Math.floor(toNumber(to?.qty)));
     const tooManyPieces = pieceCount > MAX_PIECES;
-    const pieceSizes = !tooManyPieces ? Array.from({ length: pieceCount }, (_, index) => to?.sizes?.[index] ?? '') : [];
+    const pieceSizes = !tooManyPieces
+        ? Array.from(
+              { length: pieceCount },
+              (_, index) => to?.sizes?.[index] ?? '',
+          )
+        : [];
     const sizedPieces = pieceSizes.filter((size) => toNumber(size) > 0).length;
 
     const loadStock = (productId) => {
@@ -102,15 +119,30 @@ const ConversionForm = () => {
 
     const available = thaanByLocation[location] ?? { qty: 0, meters: 0 };
     const fromMeters = round(toNumber(from?.qty) * toNumber(from?.size));
-    const toMeters = round(pieceSizes.reduce((total, size) => total + toNumber(size), 0));
+    const toMeters = round(
+        pieceSizes.reduce((total, size) => total + toNumber(size), 0),
+    );
     const leftoverMeters = round(fromMeters - toMeters);
-    const allPiecesSized = pieceCount > 0 && !tooManyPieces && sizedPieces === pieceCount;
+    const allPiecesSized =
+        pieceCount > 0 && !tooManyPieces && sizedPieces === pieceCount;
 
-    const notEnoughStock = Boolean(product) && !stockLoading && fromMeters > available.meters;
-    const hasLeftover = fromMeters > 0 && toMeters > 0 && allPiecesSized && leftoverMeters !== 0;
+    const notEnoughStock =
+        Boolean(product) && !stockLoading && fromMeters > available.meters;
+    const hasLeftover =
+        fromMeters > 0 &&
+        toMeters > 0 &&
+        allPiecesSized &&
+        leftoverMeters !== 0;
     const isReady =
-        product && location && fromMeters > 0 && toMeters > 0 && toNumber(to?.qty) >= 1 && toNumber(from?.qty) >= 1 && allPiecesSized;
-    const canSubmit = isReady && !notEnoughStock && !hasLeftover && !stockLoading;
+        product &&
+        location &&
+        fromMeters > 0 &&
+        toMeters > 0 &&
+        toNumber(to?.qty) >= 1 &&
+        toNumber(from?.qty) >= 1 &&
+        allPiecesSized;
+    const canSubmit =
+        isReady && !notEnoughStock && !hasLeftover && !stockLoading;
 
     const selectProduct = (selected) => {
         loadStock(selected?.product_id);
@@ -119,7 +151,9 @@ const ConversionForm = () => {
     const cutAllThaan = () => {
         setValue('from.qty', available.qty, { shouldDirty: true });
         if (available.qty > 0) {
-            setValue('from.size', round(available.meters / available.qty), { shouldDirty: true });
+            setValue('from.size', round(available.meters / available.qty), {
+                shouldDirty: true,
+            });
         }
     };
 
@@ -131,14 +165,18 @@ const ConversionForm = () => {
 
         const each = Math.floor((fromMeters / pieceCount) * 100) / 100;
         const sizes = Array.from({ length: pieceCount }, (_, index) =>
-            index === pieceCount - 1 ? round(fromMeters - each * (pieceCount - 1)) : each,
+            index === pieceCount - 1
+                ? round(fromMeters - each * (pieceCount - 1))
+                : each,
         );
         setValue('to.sizes', sizes, { shouldDirty: true });
     };
 
     useEffect(() => {
         if (product && !stockLoading && !available.meters) {
-            const withStock = locations.find(({ id }) => thaanByLocation[id]?.meters > 0);
+            const withStock = locations.find(
+                ({ id }) => thaanByLocation[id]?.meters > 0,
+            );
             if (withStock) {
                 setValue('location', withStock.id, { shouldDirty: true });
             }
@@ -153,12 +191,18 @@ const ConversionForm = () => {
         const payload = {
             product_id: data.product?.product_id,
             location: data.location,
-            from: { unit: UNIT_THAAN, qty: data.from.qty, size: data.from.size },
+            from: {
+                unit: UNIT_THAAN,
+                qty: data.from.qty,
+                size: data.from.size,
+            },
             to: { unit: data.to.unit, qty: data.to.qty, sizes: pieceSizes },
         };
 
         setProcessing(true);
-        Inertia.post(conversions.store(), payload, { onFinish: () => setProcessing(false) });
+        Inertia.post(conversions.store(), payload, {
+            onFinish: () => setProcessing(false),
+        });
     };
 
     const locationCards = locations.map(({ id, name }) => ({
@@ -178,12 +222,20 @@ const ConversionForm = () => {
             <PageHeader
                 title="Add Conversion"
                 description="Cut thaan stock into suits or thaans of another length"
-                buttons={<BackButton href={conversions.index()} label="Conversions" />}
+                buttons={
+                    <BackButton
+                        href={conversions.index()}
+                        label="Conversions"
+                    />
+                }
             />
 
             <PageContent>
                 <ValidationErrors errors={serverErrors} />
-                <form className="hf-no-spin" onSubmit={handleSubmit(sendRequest)}>
+                <form
+                    className="hf-no-spin"
+                    onSubmit={handleSubmit(sendRequest)}
+                >
                     <Panel className="hf-form-panel">
                         <PanelBody>
                             <FormSection
@@ -191,7 +243,11 @@ const ConversionForm = () => {
                                 title="Conversion type"
                                 description="What the thaans are cut into."
                             >
-                                <OptionCards name="to.unit" options={CONVERSION_TYPES} register={register} />
+                                <OptionCards
+                                    name="to.unit"
+                                    options={CONVERSION_TYPES}
+                                    register={register}
+                                />
                             </FormSection>
 
                             <FormSection
@@ -209,8 +265,12 @@ const ConversionForm = () => {
                                                     field.onChange(selected);
                                                     selectProduct(selected);
                                                 }}
-                                                getOptionValue={(option) => option['product_id']}
-                                                getOptionLabel={(option) => option['product_info']}
+                                                getOptionValue={(option) =>
+                                                    option['product_id']
+                                                }
+                                                getOptionLabel={(option) =>
+                                                    option['product_info']
+                                                }
                                                 placeholder="Search product by name, finish or brand..."
                                                 isClearable
                                                 autoFocus
@@ -220,27 +280,41 @@ const ConversionForm = () => {
                                         name="product"
                                         rules={{ required: true }}
                                     />
-                                    {errors.product && <div className="invalid-feedback d-block">Please select a product.</div>}
+                                    {errors.product && (
+                                        <div className="invalid-feedback d-block">
+                                            Please select a product.
+                                        </div>
+                                    )}
                                 </FormField>
 
-                                <FormField label="Location" required className="mt-3">
+                                <FormField
+                                    label="Location"
+                                    required
+                                    className="mt-3"
+                                >
                                     <OptionCards
                                         name="location"
                                         options={locationCards}
                                         register={register}
-                                        invalid={Boolean(serverErrors?.location)}
+                                        invalid={Boolean(
+                                            serverErrors?.location,
+                                        )}
                                     />
                                 </FormField>
 
-                                {product && !stockLoading && !available.meters && (
-                                    <div className="hf-item-warning">
-                                        <Icon icon="solar:danger-triangle-bold-duotone" />
-                                        This product has no thaan stock at {locationLabel(location)}.
-                                    </div>
-                                )}
+                                {product &&
+                                    !stockLoading &&
+                                    !available.meters && (
+                                        <div className="hf-item-warning">
+                                            <Icon icon="solar:danger-triangle-bold-duotone" />
+                                            This product has no thaan stock at{' '}
+                                            {locationLabel(location)}.
+                                        </div>
+                                    )}
                                 {product && stockLoading && (
                                     <div className="d-flex align-items-center gap-2 mt-3 text-muted fs-12px">
-                                        <Spinner animation="border" size="sm" /> Checking thaan stock…
+                                        <Spinner animation="border" size="sm" />{' '}
+                                        Checking thaan stock…
                                     </div>
                                 )}
                             </FormSection>
@@ -256,7 +330,11 @@ const ConversionForm = () => {
                                             label="No. of Thaan"
                                             htmlFor="from-qty"
                                             required
-                                            hint={product && !stockLoading && `${available.qty} Thaan available at ${locationLabel(location)}`}
+                                            hint={
+                                                product &&
+                                                !stockLoading &&
+                                                `${available.qty} Thaan available at ${locationLabel(location)}`
+                                            }
                                         >
                                             <InputGroup>
                                                 <Form.Control
@@ -265,12 +343,24 @@ const ConversionForm = () => {
                                                     min={1}
                                                     step={1}
                                                     inputMode="numeric"
-                                                    {...register('from.qty', { required: true, min: 1 })}
-                                                    isInvalid={errors.from?.qty || serverErrors?.['from.qty']}
+                                                    {...register('from.qty', {
+                                                        required: true,
+                                                        min: 1,
+                                                    })}
+                                                    isInvalid={
+                                                        errors.from?.qty ||
+                                                        serverErrors?.[
+                                                            'from.qty'
+                                                        ]
+                                                    }
                                                     placeholder="0"
                                                 />
                                                 {available.qty > 0 && (
-                                                    <Button variant="white" onClick={cutAllThaan} title="Cut all thaan stock at this location">
+                                                    <Button
+                                                        variant="white"
+                                                        onClick={cutAllThaan}
+                                                        title="Cut all thaan stock at this location"
+                                                    >
                                                         All
                                                     </Button>
                                                 )}
@@ -282,7 +372,19 @@ const ConversionForm = () => {
                                             label="Meters per Thaan"
                                             htmlFor="from-size"
                                             required
-                                            hint={product && !stockLoading && <><Meters value={available.meters} /> m available</>}
+                                            hint={
+                                                product &&
+                                                !stockLoading && (
+                                                    <>
+                                                        <Meters
+                                                            value={
+                                                                available.meters
+                                                            }
+                                                        />{' '}
+                                                        m available
+                                                    </>
+                                                )
+                                            }
                                         >
                                             <InputGroup className="hf-amount">
                                                 <Form.Control
@@ -291,11 +393,19 @@ const ConversionForm = () => {
                                                     min={0.01}
                                                     step="any"
                                                     inputMode="decimal"
-                                                    {...register('from.size', { required: true, min: 0.01 })}
-                                                    isInvalid={errors.from?.size || notEnoughStock}
+                                                    {...register('from.size', {
+                                                        required: true,
+                                                        min: 0.01,
+                                                    })}
+                                                    isInvalid={
+                                                        errors.from?.size ||
+                                                        notEnoughStock
+                                                    }
                                                     placeholder="0"
                                                 />
-                                                <InputGroup.Text>m</InputGroup.Text>
+                                                <InputGroup.Text>
+                                                    m
+                                                </InputGroup.Text>
                                             </InputGroup>
                                         </FormField>
                                     </div>
@@ -304,8 +414,9 @@ const ConversionForm = () => {
                                 {notEnoughStock && (
                                     <div className="hf-item-warning">
                                         <Icon icon="solar:danger-triangle-bold-duotone" />
-                                        Only {available.qty} Thaan (<Meters value={available.meters} /> m) available at{' '}
-                                        {locationLabel(location)}.
+                                        Only {available.qty} Thaan (
+                                        <Meters value={available.meters} /> m)
+                                        available at {locationLabel(location)}.
                                     </div>
                                 )}
                             </FormSection>
@@ -331,14 +442,25 @@ const ConversionForm = () => {
                                                     max={MAX_PIECES}
                                                     step={1}
                                                     inputMode="numeric"
-                                                    {...register('to.qty', { required: true, min: 1 })}
-                                                    isInvalid={errors.to?.qty || tooManyPieces || serverErrors?.['to.qty']}
+                                                    {...register('to.qty', {
+                                                        required: true,
+                                                        min: 1,
+                                                    })}
+                                                    isInvalid={
+                                                        errors.to?.qty ||
+                                                        tooManyPieces ||
+                                                        serverErrors?.['to.qty']
+                                                    }
                                                     placeholder="0"
                                                 />
                                                 <Button
                                                     variant="white"
                                                     onClick={splitEvenly}
-                                                    disabled={!pieceCount || tooManyPieces || !fromMeters}
+                                                    disabled={
+                                                        !pieceCount ||
+                                                        tooManyPieces ||
+                                                        !fromMeters
+                                                    }
                                                     title="Share the meters being cut evenly over the pieces"
                                                 >
                                                     Split evenly
@@ -351,7 +473,8 @@ const ConversionForm = () => {
                                 {tooManyPieces && (
                                     <div className="hf-item-warning">
                                         <Icon icon="solar:danger-triangle-bold-duotone" />
-                                        Up to {MAX_PIECES} {targetUnit} can be cut in one conversion.
+                                        Up to {MAX_PIECES} {targetUnit} can be
+                                        cut in one conversion.
                                     </div>
                                 )}
 
@@ -362,27 +485,53 @@ const ConversionForm = () => {
                                         className="mt-3"
                                         hint={
                                             <>
-                                                {sizedPieces} of {pieceCount} sized · Total <Meters value={toMeters} /> of{' '}
+                                                {sizedPieces} of {pieceCount}{' '}
+                                                sized · Total{' '}
+                                                <Meters value={toMeters} /> of{' '}
                                                 <Meters value={fromMeters} /> m
                                             </>
                                         }
                                     >
                                         <div className="row g-2">
                                             {pieceSizes.map((_, index) => (
-                                                <div className="col-6 col-sm-4 col-lg-2" key={index}>
-                                                    <InputGroup size="sm" className="hf-amount">
-                                                        <InputGroup.Text>{index + 1}</InputGroup.Text>
+                                                <div
+                                                    className="col-6 col-sm-4 col-lg-2"
+                                                    key={index}
+                                                >
+                                                    <InputGroup
+                                                        size="sm"
+                                                        className="hf-amount"
+                                                    >
+                                                        <InputGroup.Text>
+                                                            {index + 1}
+                                                        </InputGroup.Text>
                                                         <Form.Control
                                                             type="number"
                                                             min={0.01}
                                                             step="any"
                                                             inputMode="decimal"
                                                             aria-label={`Meters of ${targetUnit} ${index + 1}`}
-                                                            {...register(`to.sizes.${index}`, { required: true, min: 0.01 })}
-                                                            isInvalid={errors.to?.sizes?.[index] || serverErrors?.[`to.sizes.${index}`]}
+                                                            {...register(
+                                                                `to.sizes.${index}`,
+                                                                {
+                                                                    required: true,
+                                                                    min: 0.01,
+                                                                },
+                                                            )}
+                                                            isInvalid={
+                                                                errors.to
+                                                                    ?.sizes?.[
+                                                                    index
+                                                                ] ||
+                                                                serverErrors?.[
+                                                                    `to.sizes.${index}`
+                                                                ]
+                                                            }
                                                             placeholder="0"
                                                         />
-                                                        <InputGroup.Text>m</InputGroup.Text>
+                                                        <InputGroup.Text>
+                                                            m
+                                                        </InputGroup.Text>
                                                     </InputGroup>
                                                 </div>
                                             ))}
@@ -392,15 +541,21 @@ const ConversionForm = () => {
                                 {hasLeftover && (
                                     <div className="hf-item-warning">
                                         <Icon icon="solar:danger-triangle-bold-duotone" />
-                                        Produced <Meters value={toMeters} /> m must equal the <Meters value={fromMeters} /> m
-                                        being cut, leftover is not allowed.
+                                        Produced <Meters value={toMeters} /> m
+                                        must equal the{' '}
+                                        <Meters value={fromMeters} /> m being
+                                        cut, leftover is not allowed.
                                     </div>
                                 )}
 
                                 {fromMeters > 0 && (
                                     <div className="hf-transfer-summary">
                                         <div className="hf-transfer-summary__move">
-                                            Cut <strong>{toNumber(from?.qty)} Thaan</strong> into{' '}
+                                            Cut{' '}
+                                            <strong>
+                                                {toNumber(from?.qty)} Thaan
+                                            </strong>{' '}
+                                            into{' '}
                                             <strong>
                                                 {toNumber(to?.qty)} {targetUnit}
                                             </strong>{' '}
@@ -410,20 +565,33 @@ const ConversionForm = () => {
                                             <div>
                                                 <span>Consumed</span>
                                                 <strong>
-                                                    <Meters value={fromMeters} /> m
+                                                    <Meters
+                                                        value={fromMeters}
+                                                    />{' '}
+                                                    m
                                                 </strong>
                                             </div>
                                             <Icon icon="solar:arrow-right-bold-duotone" />
                                             <div>
                                                 <span>Produced</span>
                                                 <strong>
-                                                    <Meters value={toMeters} /> m
+                                                    <Meters value={toMeters} />{' '}
+                                                    m
                                                 </strong>
                                             </div>
                                             <div>
                                                 <span>Leftover</span>
-                                                <strong className={leftoverMeters !== 0 ? 'text-danger' : 'text-success'}>
-                                                    <Meters value={leftoverMeters} /> m
+                                                <strong
+                                                    className={
+                                                        leftoverMeters !== 0
+                                                            ? 'text-danger'
+                                                            : 'text-success'
+                                                    }
+                                                >
+                                                    <Meters
+                                                        value={leftoverMeters}
+                                                    />{' '}
+                                                    m
                                                 </strong>
                                             </div>
                                         </div>
@@ -432,8 +600,16 @@ const ConversionForm = () => {
                             </FormSection>
                         </PanelBody>
                         <FormActions hint="Stock is converted as soon as it is saved.">
-                            <BackButton href={conversions.index()} label="Cancel" />
-                            <LoadingButton type="submit" variant="theme" processing={processing} disabled={!canSubmit || processing}>
+                            <BackButton
+                                href={conversions.index()}
+                                label="Cancel"
+                            />
+                            <LoadingButton
+                                type="submit"
+                                variant="theme"
+                                processing={processing}
+                                disabled={!canSubmit || processing}
+                            >
                                 Save Conversion
                             </LoadingButton>
                         </FormActions>

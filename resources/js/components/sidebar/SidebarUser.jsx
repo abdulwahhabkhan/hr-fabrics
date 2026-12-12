@@ -18,7 +18,9 @@ const initials = (name = '') =>
 function Avatar({ user }) {
     return (
         <span className="hf-avatar" aria-hidden="true">
-            <span className="hf-avatar-initials">{initials(user.name) || '?'}</span>
+            <span className="hf-avatar-initials">
+                {initials(user.name) || '?'}
+            </span>
         </span>
     );
 }
@@ -30,21 +32,33 @@ export default function SidebarUser() {
 
     return (
         <Dropdown drop="up" className="hf-user">
-            <Dropdown.Toggle as="button" type="button" className="hf-user-toggle" bsPrefix="hf-user-toggle">
+            <Dropdown.Toggle
+                as="button"
+                type="button"
+                className="hf-user-toggle"
+                bsPrefix="hf-user-toggle"
+            >
                 <Avatar user={user} />
                 <span className="hf-user-meta">
                     <span className="hf-user-name">{user.name}</span>
-                    {user.email && <span className="hf-user-email">{user.email}</span>}
+                    {user.email && (
+                        <span className="hf-user-email">{user.email}</span>
+                    )}
                 </span>
                 <SidebarGlyph name="chevronsUpDown" className="hf-user-caret" />
             </Dropdown.Toggle>
 
-            <Dropdown.Menu className="hf-user-menu" popperConfig={{ strategy: 'fixed' }}>
+            <Dropdown.Menu
+                className="hf-user-menu"
+                popperConfig={{ strategy: 'fixed' }}
+            >
                 <div className="hf-user-menu-head">
                     <Avatar user={user} />
                     <span className="hf-user-meta">
                         <span className="hf-user-name">{user.name}</span>
-                        {user.email && <span className="hf-user-email">{user.email}</span>}
+                        {user.email && (
+                            <span className="hf-user-email">{user.email}</span>
+                        )}
                     </span>
                 </div>
                 <Dropdown.Divider />

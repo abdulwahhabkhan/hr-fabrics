@@ -10,7 +10,13 @@ import ProductTable from '@/components/products/ProductTable';
 import products from '@/routes/catalog/products';
 
 const ProductIndex = () => {
-    const { products: productsProp, filters = {}, canAdd, canUpdate, canDelete } = usePage().props;
+    const {
+        products: productsProp,
+        filters = {},
+        canAdd,
+        canUpdate,
+        canDelete,
+    } = usePage().props;
     const { data = [] } = productsProp;
     const searchTerm = filters.product_name?.trim();
     const isFiltered = Boolean(searchTerm || filters.has_vendor);
@@ -20,10 +26,17 @@ const ProductIndex = () => {
             <Head title="Products" />
             <PageHeader
                 title="Products"
-                description={productsProp.total ? `${productsProp.total} total` : undefined}
+                description={
+                    productsProp.total
+                        ? `${productsProp.total} total`
+                        : undefined
+                }
                 buttons={
                     canAdd && (
-                        <InertiaLink href={products.create()} className="btn btn-sm btn-theme">
+                        <InertiaLink
+                            href={products.create()}
+                            className="btn btn-sm btn-theme"
+                        >
                             <Icon icon={'solar:add-bold-duotone'} /> New product
                         </InertiaLink>
                     )
@@ -45,18 +58,29 @@ const ProductIndex = () => {
                             (isFiltered ? (
                                 <NoData
                                     icon="andrsrxn:database-search"
-                                    label={searchTerm ? `No products match “${searchTerm}”` : 'No products match these filters'}
+                                    label={
+                                        searchTerm
+                                            ? `No products match “${searchTerm}”`
+                                            : 'No products match these filters'
+                                    }
                                     description="Check the spelling or try a shorter name. You can also clear the filters to see all products."
                                 >
                                     <InertiaLink
-                                        href={products.index({ query: { remember: 'forget' } })}
+                                        href={products.index({
+                                            query: { remember: 'forget' },
+                                        })}
                                         className="btn btn-sm btn-white"
                                     >
-                                        <Icon icon="solar:close-circle-bold-duotone" /> Clear filters
+                                        <Icon icon="solar:close-circle-bold-duotone" />{' '}
+                                        Clear filters
                                     </InertiaLink>
                                     {canAdd && (
-                                        <InertiaLink href={products.create()} className="btn btn-sm btn-theme">
-                                            <Icon icon="solar:add-bold-duotone" /> New product
+                                        <InertiaLink
+                                            href={products.create()}
+                                            className="btn btn-sm btn-theme"
+                                        >
+                                            <Icon icon="solar:add-bold-duotone" />{' '}
+                                            New product
                                         </InertiaLink>
                                     )}
                                 </NoData>
@@ -67,8 +91,12 @@ const ProductIndex = () => {
                                     description="Products you add will appear here with their brand, packing and price."
                                 >
                                     {canAdd && (
-                                        <InertiaLink href={products.create()} className="btn btn-sm btn-theme">
-                                            <Icon icon="solar:add-bold-duotone" /> Add first product
+                                        <InertiaLink
+                                            href={products.create()}
+                                            className="btn btn-sm btn-theme"
+                                        >
+                                            <Icon icon="solar:add-bold-duotone" />{' '}
+                                            Add first product
                                         </InertiaLink>
                                     )}
                                 </NoData>

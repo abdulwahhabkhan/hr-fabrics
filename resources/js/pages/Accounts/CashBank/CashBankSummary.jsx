@@ -108,17 +108,19 @@ const CashBankSummary = () => {
                                                     <td>
                                                         {name}
                                                         <a
-                                                            href={ledgers.show(
-                                                                account_id,
-                                                                {
-                                                                    query: {
-                                                                        start_date:
-                                                                            filters.start_date,
-                                                                        end_date:
-                                                                            filters.end_date,
+                                                            href={
+                                                                ledgers.show(
+                                                                    account_id,
+                                                                    {
+                                                                        query: {
+                                                                            start_date:
+                                                                                filters.start_date,
+                                                                            end_date:
+                                                                                filters.end_date,
+                                                                        },
                                                                     },
-                                                                },
-                                                            ).url}
+                                                                ).url
+                                                            }
                                                             className="hidden-print ms-5px"
                                                             target={'_blank'}
                                                         >

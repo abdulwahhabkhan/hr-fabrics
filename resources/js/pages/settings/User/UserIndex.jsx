@@ -22,60 +22,116 @@ const Users = () => {
             <PageHeader title="User List" />
             <PageContent>
                 <Panel>
-                    <PanelHeader heading={"Users List"} buttons={(
-                        <>
-                            <InertiaLink href={usersRoutes.create()} className="btn btn-xs  btn-primary">
-                                <Icon icon={"solar:add-bold-duotone"} /> Create User
-                            </InertiaLink>
-                        </>
-                    )} />
+                    <PanelHeader
+                        heading={'Users List'}
+                        buttons={
+                            <>
+                                <InertiaLink
+                                    href={usersRoutes.create()}
+                                    className="btn btn-xs  btn-primary"
+                                >
+                                    <Icon icon={'solar:add-bold-duotone'} />{' '}
+                                    Create User
+                                </InertiaLink>
+                            </>
+                        }
+                    />
                     <PanelBody>
                         <SearchFilter />
-                        <div className={"table-responsive"}>
-                            <table className={"table table-bordered"}>
+                        <div className={'table-responsive'}>
+                            <table className={'table table-bordered'}>
                                 <thead>
-                                <tr>
-                                    <th width={"40"}>Sr</th>
-                                    <th>User Name</th>
-                                    <th>User Email</th>
-                                    <th className={"w-1"}>Role</th>
-                                    <th className={"w-1"}>Last Modified</th>
-                                    <th className={"w-1"}>Active</th>
-                                    <th className={"w-1"}>Actions</th>
-                                </tr>
+                                    <tr>
+                                        <th width={'40'}>Sr</th>
+                                        <th>User Name</th>
+                                        <th>User Email</th>
+                                        <th className={'w-1'}>Role</th>
+                                        <th className={'w-1'}>Last Modified</th>
+                                        <th className={'w-1'}>Active</th>
+                                        <th className={'w-1'}>Actions</th>
+                                    </tr>
                                 </thead>
                                 <tbody>
-                                {data.map(({ id, name, email, role, active, updated_at }, index) => {
-                                    return (
-                                        <tr key={id}>
-                                            <td>{index + 1}</td>
-                                            <td>{name}</td>
-                                            <td>{email}</td>
-                                            <td className={"w-1"}>{role.name}</td>
+                                    {data.map(
+                                        (
+                                            {
+                                                id,
+                                                name,
+                                                email,
+                                                role,
+                                                active,
+                                                updated_at,
+                                            },
+                                            index,
+                                        ) => {
+                                            return (
+                                                <tr key={id}>
+                                                    <td>{index + 1}</td>
+                                                    <td>{name}</td>
+                                                    <td>{email}</td>
+                                                    <td className={'w-1'}>
+                                                        {role.name}
+                                                    </td>
 
-                                            <td className={"w-1"}>
-                                                <Moment
-                                                    format={settings.DATE_FORMAT}
-                                                    date={updated_at} />
-                                            </td>
-                                            <td className={"w-1 text-center"}>
-                                                {!active &&
-                                                    (<Icon className={"text-red-500"} icon={"solar:close-circle-bold-duotone"} />)}
-                                                {active &&
-                                                    (<Icon className={"text-green-500"} icon={"solar:check-circle-bold-duotone"} />)}
-
-                                            </td>
-                                            <td className={"actions"}>
-                                                <InertiaEdit href={usersRoutes.edit(id)} />
-                                                <ToggleAction action={usersRoutes.destroy}
-                                                              message={"Active/Deactivate the user."} id={id} />
-                                            </td>
-                                        </tr>
-                                    );
-                                })}
+                                                    <td className={'w-1'}>
+                                                        <Moment
+                                                            format={
+                                                                settings.DATE_FORMAT
+                                                            }
+                                                            date={updated_at}
+                                                        />
+                                                    </td>
+                                                    <td
+                                                        className={
+                                                            'w-1 text-center'
+                                                        }
+                                                    >
+                                                        {!active && (
+                                                            <Icon
+                                                                className={
+                                                                    'text-red-500'
+                                                                }
+                                                                icon={
+                                                                    'solar:close-circle-bold-duotone'
+                                                                }
+                                                            />
+                                                        )}
+                                                        {active && (
+                                                            <Icon
+                                                                className={
+                                                                    'text-green-500'
+                                                                }
+                                                                icon={
+                                                                    'solar:check-circle-bold-duotone'
+                                                                }
+                                                            />
+                                                        )}
+                                                    </td>
+                                                    <td className={'actions'}>
+                                                        <InertiaEdit
+                                                            href={usersRoutes.edit(
+                                                                id,
+                                                            )}
+                                                        />
+                                                        <ToggleAction
+                                                            action={
+                                                                usersRoutes.destroy
+                                                            }
+                                                            message={
+                                                                'Active/Deactivate the user.'
+                                                            }
+                                                            id={id}
+                                                        />
+                                                    </td>
+                                                </tr>
+                                            );
+                                        },
+                                    )}
                                 </tbody>
                             </table>
-                            {data.length === 0 && (<NoData label="No users found." />)}
+                            {data.length === 0 && (
+                                <NoData label="No users found." />
+                            )}
                         </div>
                         <Pagination links={links} />
                     </PanelBody>

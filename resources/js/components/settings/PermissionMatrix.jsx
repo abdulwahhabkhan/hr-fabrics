@@ -29,11 +29,18 @@ function TriStateCheckbox({ checked, indeterminate, onChange, label }) {
 function actionLabels(permissions) {
     const words = permissions.map((permission) => permission.label.split(' '));
     if (words.length < 2) {
-        return permissions.map((permission) => permission.label.split(' ').slice(-1).join(' '));
+        return permissions.map((permission) =>
+            permission.label.split(' ').slice(-1).join(' '),
+        );
     }
 
     let shared = 0;
-    while (words.every((parts) => parts.length > shared + 1 && parts[shared] === words[0][shared])) {
+    while (
+        words.every(
+            (parts) =>
+                parts.length > shared + 1 && parts[shared] === words[0][shared],
+        )
+    ) {
         shared++;
     }
 
@@ -43,7 +50,12 @@ function actionLabels(permissions) {
 function selectionState(ids, selected) {
     const count = ids.filter((id) => selected.has(id)).length;
 
-    return { count, total: ids.length, all: count > 0 && count === ids.length, some: count > 0 && count < ids.length };
+    return {
+        count,
+        total: ids.length,
+        all: count > 0 && count === ids.length,
+        some: count > 0 && count < ids.length,
+    };
 }
 
 /**
@@ -66,15 +78,28 @@ export default function PermissionMatrix({ permissions, value, onChange }) {
                         fullLabel: permission.label,
                     }));
 
-                    return { key: section.value, label: section.label, items, ids: items.map((item) => item.id) };
+                    return {
+                        key: section.value,
+                        label: section.label,
+                        items,
+                        ids: items.map((item) => item.id),
+                    };
                 });
 
-                return { key: module.value, label: module.label, sections, ids: sections.flatMap((section) => section.ids) };
+                return {
+                    key: module.value,
+                    label: module.label,
+                    sections,
+                    ids: sections.flatMap((section) => section.ids),
+                };
             }),
         [permissions],
     );
 
-    const allIds = useMemo(() => modules.flatMap((module) => module.ids), [modules]);
+    const allIds = useMemo(
+        () => modules.flatMap((module) => module.ids),
+        [modules],
+    );
     const term = search.trim().toLowerCase();
 
     const visibleModules = useMemo(() => {
@@ -94,13 +119,27 @@ export default function PermissionMatrix({ permissions, value, onChange }) {
                             return section;
                         }
 
-                        const items = section.items.filter((item) => item.fullLabel.toLowerCase().includes(term));
+                        const items = section.items.filter((item) =>
+                            item.fullLabel.toLowerCase().includes(term),
+                        );
 
-                        return items.length ? { ...section, items, ids: items.map((item) => item.id) } : null;
+                        return items.length
+                            ? {
+                                  ...section,
+                                  items,
+                                  ids: items.map((item) => item.id),
+                              }
+                            : null;
                     })
                     .filter(Boolean);
 
-                return sections.length ? { ...module, sections, ids: sections.flatMap((section) => section.ids) } : null;
+                return sections.length
+                    ? {
+                          ...module,
+                          sections,
+                          ids: sections.flatMap((section) => section.ids),
+                      }
+                    : null;
             })
             .filter(Boolean);
     }, [modules, term]);
@@ -111,7 +150,8 @@ export default function PermissionMatrix({ permissions, value, onChange }) {
         onChange(allIds.filter((id) => next.has(id)));
     };
 
-    const toggleGroup = (ids) => setMany(ids, !selectionState(ids, selected).all);
+    const toggleGroup = (ids) =>
+        setMany(ids, !selectionState(ids, selected).all);
 
     const toggleCollapsed = (key) => {
         const next = new Set(collapsed);
@@ -136,19 +176,43 @@ export default function PermissionMatrix({ permissions, value, onChange }) {
                     />
                 </div>
                 <div className="hf-perms__bulk">
-                    <button type="button" className="btn btn-xs btn-white" onClick={() => setMany(visibleIds, true)}>
+                    <button
+                        type="button"
+                        className="btn btn-xs btn-white"
+                        onClick={() => setMany(visibleIds, true)}
+                    >
                         Select {term ? 'matches' : 'all'}
                     </button>
-                    <button type="button" className="btn btn-xs btn-white" onClick={() => setMany(visibleIds, false)}>
+                    <button
+                        type="button"
+                        className="btn btn-xs btn-white"
+                        onClick={() => setMany(visibleIds, false)}
+                    >
                         Clear {term ? 'matches' : 'all'}
                     </button>
                     {!term && (
                         <button
                             type="button"
                             className="btn btn-xs btn-white"
-                            onClick={() => setCollapsed(allCollapsed ? new Set() : new Set(modules.map((module) => module.key)))}
+                            onClick={() =>
+                                setCollapsed(
+                                    allCollapsed
+                                        ? new Set()
+                                        : new Set(
+                                              modules.map(
+                                                  (module) => module.key,
+                                              ),
+                                          ),
+                                )
+                            }
                         >
-                            <Icon icon={allCollapsed ? 'solar:alt-arrow-down-linear' : 'solar:alt-arrow-up-linear'} />
+                            <Icon
+                                icon={
+                                    allCollapsed
+                                        ? 'solar:alt-arrow-down-linear'
+                                        : 'solar:alt-arrow-up-linear'
+                                }
+                            />
                             {allCollapsed ? 'Expand all' : 'Collapse all'}
                         </button>
                     )}
@@ -156,20 +220,34 @@ export default function PermissionMatrix({ permissions, value, onChange }) {
             </div>
 
             <div className="hf-perms__summary">
-                <strong>{selected.size}</strong> of {allIds.length} permissions granted
+                <strong>{selected.size}</strong> of {allIds.length} permissions
+                granted
                 <span className="hf-perms__meter">
-                    <span style={{ width: `${allIds.length ? (selected.size / allIds.length) * 100 : 0}%` }} />
+                    <span
+                        style={{
+                            width: `${allIds.length ? (selected.size / allIds.length) * 100 : 0}%`,
+                        }}
+                    />
                 </span>
             </div>
 
-            {visibleModules.length === 0 && <div className="hf-perms__empty">No permissions match “{search}”.</div>}
+            {visibleModules.length === 0 && (
+                <div className="hf-perms__empty">
+                    No permissions match “{search}”.
+                </div>
+            )}
 
             {visibleModules.map((module) => {
                 const moduleState = selectionState(module.ids, selected);
                 const isOpen = Boolean(term) || !collapsed.has(module.key);
 
                 return (
-                    <div key={module.key} className={cx('hf-perms__module', { 'is-open': isOpen })}>
+                    <div
+                        key={module.key}
+                        className={cx('hf-perms__module', {
+                            'is-open': isOpen,
+                        })}
+                    >
                         <div
                             className="hf-perms__module-head"
                             role="button"
@@ -177,7 +255,10 @@ export default function PermissionMatrix({ permissions, value, onChange }) {
                             aria-expanded={isOpen}
                             onClick={() => toggleCollapsed(module.key)}
                             onKeyDown={(event) => {
-                                if (event.key === 'Enter' || event.key === ' ') {
+                                if (
+                                    event.key === 'Enter' ||
+                                    event.key === ' '
+                                ) {
                                     event.preventDefault();
                                     toggleCollapsed(module.key);
                                 }
@@ -189,25 +270,45 @@ export default function PermissionMatrix({ permissions, value, onChange }) {
                                 onChange={() => toggleGroup(module.ids)}
                                 label={`All ${module.label} permissions`}
                             />
-                            <span className="hf-perms__module-title">{module.label}</span>
-                            <span className={cx('hf-perms__count', { 'is-full': moduleState.all, 'is-partial': moduleState.some })}>
+                            <span className="hf-perms__module-title">
+                                {module.label}
+                            </span>
+                            <span
+                                className={cx('hf-perms__count', {
+                                    'is-full': moduleState.all,
+                                    'is-partial': moduleState.some,
+                                })}
+                            >
                                 {moduleState.count}/{moduleState.total}
                             </span>
-                            <Icon icon="solar:alt-arrow-down-linear" className="hf-perms__chevron" />
+                            <Icon
+                                icon="solar:alt-arrow-down-linear"
+                                className="hf-perms__chevron"
+                            />
                         </div>
 
                         {isOpen && (
                             <div className="hf-perms__sections">
                                 {module.sections.map((section) => {
-                                    const sectionState = selectionState(section.ids, selected);
+                                    const sectionState = selectionState(
+                                        section.ids,
+                                        selected,
+                                    );
 
                                     return (
-                                        <div key={section.key} className="hf-perms__section">
+                                        <div
+                                            key={section.key}
+                                            className="hf-perms__section"
+                                        >
                                             <label className="hf-perms__section-label">
                                                 <TriStateCheckbox
                                                     checked={sectionState.all}
-                                                    indeterminate={sectionState.some}
-                                                    onChange={() => toggleGroup(section.ids)}
+                                                    indeterminate={
+                                                        sectionState.some
+                                                    }
+                                                    onChange={() =>
+                                                        toggleGroup(section.ids)
+                                                    }
                                                     label={`All ${section.label} permissions`}
                                                 />
                                                 <span>{section.label}</span>
@@ -216,15 +317,40 @@ export default function PermissionMatrix({ permissions, value, onChange }) {
                                                 {section.items.map((item) => (
                                                     <label
                                                         key={item.id}
-                                                        className={cx('hf-perms__action', { 'is-on': selected.has(item.id) })}
+                                                        className={cx(
+                                                            'hf-perms__action',
+                                                            {
+                                                                'is-on':
+                                                                    selected.has(
+                                                                        item.id,
+                                                                    ),
+                                                            },
+                                                        )}
                                                         title={item.fullLabel}
                                                     >
                                                         <input
                                                             type="checkbox"
-                                                            checked={selected.has(item.id)}
-                                                            onChange={() => setMany([item.id], !selected.has(item.id))}
+                                                            checked={selected.has(
+                                                                item.id,
+                                                            )}
+                                                            onChange={() =>
+                                                                setMany(
+                                                                    [item.id],
+                                                                    !selected.has(
+                                                                        item.id,
+                                                                    ),
+                                                                )
+                                                            }
                                                         />
-                                                        <Icon icon={selected.has(item.id) ? 'solar:check-circle-bold' : 'solar:add-circle-linear'} />
+                                                        <Icon
+                                                            icon={
+                                                                selected.has(
+                                                                    item.id,
+                                                                )
+                                                                    ? 'solar:check-circle-bold'
+                                                                    : 'solar:add-circle-linear'
+                                                            }
+                                                        />
                                                         {item.label}
                                                     </label>
                                                 ))}

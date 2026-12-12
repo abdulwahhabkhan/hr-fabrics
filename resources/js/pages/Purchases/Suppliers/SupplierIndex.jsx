@@ -32,7 +32,11 @@ const Suppliers = () => {
                 title="Suppliers"
                 description={rows.total ? `${rows.total} total` : undefined}
                 buttons={
-                    <button type="button" className="btn btn-sm btn-theme" onClick={() => openForm()}>
+                    <button
+                        type="button"
+                        className="btn btn-sm btn-theme"
+                        onClick={() => openForm()}
+                    >
                         <Icon icon="solar:add-bold-duotone" /> New supplier
                     </button>
                 }
@@ -46,7 +50,9 @@ const Suppliers = () => {
                 <Panel className="hf-table-panel">
                     <PanelBody>
                         <SupplierTable suppliers={data} onEdit={openForm} />
-                        {data.length === 0 && <NoData label="No suppliers found." />}
+                        {data.length === 0 && (
+                            <NoData label="No suppliers found." />
+                        )}
                         <PaginationFull meta={rows} />
                     </PanelBody>
                 </Panel>

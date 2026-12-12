@@ -14,14 +14,17 @@ const formatTime = (time) => {
         return '';
     }
     try {
-        return format(parse(time, 'HH:mm:ss', new Date()), settings.TIME_FORMAT);
+        return format(
+            parse(time, 'HH:mm:ss', new Date()),
+            settings.TIME_FORMAT,
+        );
     } catch (error) {
         return time;
     }
-}
+};
 
 const AttendanceRegisterDetail = () => {
-    const {employee, date, attendance, logs} = usePage().props
+    const { employee, date, attendance, logs } = usePage().props;
 
     return (
         <>
@@ -32,60 +35,76 @@ const AttendanceRegisterDetail = () => {
                     <PanelHeader>
                         Attendance Detail &nbsp;
                         {employee.name} &nbsp;-&nbsp;
-                        <CustomDate date={date}/>
-
+                        <CustomDate date={date} />
                         <div className="pull-right">
-                            <button className="btn btn-sm btn-white hidden-print" onClick={() => window.print()}>
-                                <FontAwesomeIcon icon={faPrint}/> Print
+                            <button
+                                className="btn btn-sm btn-white hidden-print"
+                                onClick={() => window.print()}
+                            >
+                                <FontAwesomeIcon icon={faPrint} /> Print
                             </button>
                             <button
                                 className="btn btn-sm btn-white hidden-print"
                                 onClick={() => window.history.back()}
                             >
-                                <FontAwesomeIcon icon={faArrowLeft}/> Back
+                                <FontAwesomeIcon icon={faArrowLeft} /> Back
                             </button>
                         </div>
                     </PanelHeader>
                     <PanelBody>
                         <table className={'table table-bordered w-auto mb-4'}>
                             <tbody>
-                            <tr>
-                                <th>In</th>
-                                <td>{formatTime(attendance.in) || '—'}</td>
-                                <th>Out</th>
-                                <td>{formatTime(attendance.out) || '—'}</td>
-                                <th>Status</th>
-                                <td>{attendance.status_label}</td>
-                            </tr>
+                                <tr>
+                                    <th>In</th>
+                                    <td>{formatTime(attendance.in) || '—'}</td>
+                                    <th>Out</th>
+                                    <td>{formatTime(attendance.out) || '—'}</td>
+                                    <th>Status</th>
+                                    <td>{attendance.status_label}</td>
+                                </tr>
                             </tbody>
                         </table>
 
                         <div className={'table-responsive'}>
-                            <table className={'table table-bordered table-hover'}>
+                            <table
+                                className={'table table-bordered table-hover'}
+                            >
                                 <thead>
-                                <tr>
-                                    <th width={'40'}>#</th>
-                                    <th>Punch Time</th>
-                                    <th>Method</th>
-                                </tr>
+                                    <tr>
+                                        <th width={'40'}>#</th>
+                                        <th>Punch Time</th>
+                                        <th>Method</th>
+                                    </tr>
                                 </thead>
                                 <tbody>
-                                {logs.map(({id, punch_time, method}, index) => (
-                                    <tr key={id}>
-                                        <td>{index + 1}</td>
-                                        <td>{formatTime(punch_time)}</td>
-                                        <td className={'text-capitalize'}>{method}</td>
-                                    </tr>
-                                ))}
+                                    {logs.map(
+                                        ({ id, punch_time, method }, index) => (
+                                            <tr key={id}>
+                                                <td>{index + 1}</td>
+                                                <td>
+                                                    {formatTime(punch_time)}
+                                                </td>
+                                                <td
+                                                    className={
+                                                        'text-capitalize'
+                                                    }
+                                                >
+                                                    {method}
+                                                </td>
+                                            </tr>
+                                        ),
+                                    )}
                                 </tbody>
                             </table>
-                            {logs.length === 0 && (<NoData label="No punches found." />)}
+                            {logs.length === 0 && (
+                                <NoData label="No punches found." />
+                            )}
                         </div>
                     </PanelBody>
                 </Panel>
             </PageContent>
         </>
     );
-}
+};
 
-export default AttendanceRegisterDetail
+export default AttendanceRegisterDetail;

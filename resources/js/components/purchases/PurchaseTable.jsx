@@ -124,9 +124,7 @@ export default function PurchaseTable({ purchases: rows }) {
                                                 {can.inventory && (
                                                     <InertiaInventoryAction
                                                         target="_blank"
-                                                        href={pos.inventory(
-                                                            id,
-                                                        )}
+                                                        href={pos.inventory(id)}
                                                     />
                                                 )}
                                                 {can.unlock && (

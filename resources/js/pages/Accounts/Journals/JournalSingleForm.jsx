@@ -14,11 +14,17 @@ import { FileDetail, FileUpload } from '@/components/File';
 import axios from 'axios';
 import { NumberFormat } from '@/util/NumberFormat';
 import Back from '@/components/button/back';
-import { FormActions, FormField, FormSection, OptionCards } from '@/components/form/FormSection';
+import {
+    FormActions,
+    FormField,
+    FormSection,
+    OptionCards,
+} from '@/components/form/FormSection';
 import journals, { singleStore } from '@/routes/accounts/journals';
 import accountsModule from '@/routes/accounts/accounts';
 
-const accountLabel = (option) => [option['name'], option['address']?.['city']].filter(Boolean).join(' · ');
+const accountLabel = (option) =>
+    [option['name'], option['address']?.['city']].filter(Boolean).join(' · ');
 
 /** Every single entry is balanced against the cash account on the opposite side. */
 const ENTRY_TYPES = [
@@ -54,12 +60,21 @@ function PostingPreview({ type, account, amount }) {
         <div className="hf-posting-preview">
             <div className="hf-posting-preview__title">Posting preview</div>
             {lines.map(({ side, name }) => (
-                <div key={side} className={`hf-posting-preview__line is-${side.toLowerCase()}`}>
+                <div
+                    key={side}
+                    className={`hf-posting-preview__line is-${side.toLowerCase()}`}
+                >
                     <span className="hf-posting-preview__side">{side}</span>
-                    <span className="hf-posting-preview__name text-truncate">{name}</span>
+                    <span className="hf-posting-preview__name text-truncate">
+                        {name}
+                    </span>
                     <span className="hf-posting-preview__amount">
                         <span className="hf-currency">Rs</span>
-                        <NumberFormat displayType={'text'} value={Number(amount) || 0} thousandSeparator={true} />
+                        <NumberFormat
+                            displayType={'text'}
+                            value={Number(amount) || 0}
+                            thousandSeparator={true}
+                        />
                     </span>
                 </div>
             ))}
@@ -138,8 +153,12 @@ const JournalSingleForm = () => {
                                                     <StyledSelect
                                                         {...field}
                                                         options={accounts}
-                                                        getOptionValue={(option) => option['id']}
-                                                        getOptionLabel={accountLabel}
+                                                        getOptionValue={(
+                                                            option,
+                                                        ) => option['id']}
+                                                        getOptionLabel={
+                                                            accountLabel
+                                                        }
                                                         placeholder="Select account..."
                                                         isClearable
                                                     />
@@ -151,13 +170,30 @@ const JournalSingleForm = () => {
                                     </Col>
                                     <Col md={4}>
                                         <FormField label="Current balance">
-                                            <div className={'hf-field-static' + (balance < 0 ? ' is-negative' : '')}>
+                                            <div
+                                                className={
+                                                    'hf-field-static' +
+                                                    (balance < 0
+                                                        ? ' is-negative'
+                                                        : '')
+                                                }
+                                            >
                                                 {balance === null ? (
-                                                    <span className="hf-muted-value fw-normal">—</span>
+                                                    <span className="hf-muted-value fw-normal">
+                                                        —
+                                                    </span>
                                                 ) : (
                                                     <>
-                                                        <span className="hf-currency">Rs</span>
-                                                        <NumberFormat displayType={'text'} value={balance} thousandSeparator={true} />
+                                                        <span className="hf-currency">
+                                                            Rs
+                                                        </span>
+                                                        <NumberFormat
+                                                            displayType={'text'}
+                                                            value={balance}
+                                                            thousandSeparator={
+                                                                true
+                                                            }
+                                                        />
                                                     </>
                                                 )}
                                             </div>
@@ -185,13 +221,23 @@ const JournalSingleForm = () => {
                                         </FormField>
                                     </Col>
                                     <Col md={6}>
-                                        <FormField label="Amount" htmlFor="amount" required>
-                                            <InputGroup className={`hf-amount is-${entryType}`}>
-                                                <InputGroup.Text>Rs</InputGroup.Text>
+                                        <FormField
+                                            label="Amount"
+                                            htmlFor="amount"
+                                            required
+                                        >
+                                            <InputGroup
+                                                className={`hf-amount is-${entryType}`}
+                                            >
+                                                <InputGroup.Text>
+                                                    Rs
+                                                </InputGroup.Text>
                                                 <Form.Control
                                                     id="amount"
                                                     inputMode="decimal"
-                                                    {...register('amount', { required: true })}
+                                                    {...register('amount', {
+                                                        required: true,
+                                                    })}
                                                     isInvalid={errors.amount}
                                                     placeholder={'0'}
                                                 />
@@ -205,9 +251,19 @@ const JournalSingleForm = () => {
                                                 name="date"
                                                 render={({ field }) => (
                                                     <DatetimeComponent
-                                                        initialValue={field.value}
-                                                        dateFormat={settings.SEARCH_DATE_FORMAT}
-                                                        onChange={(e) => field.onChange(e.format('YYYY-MM-DD'))}
+                                                        initialValue={
+                                                            field.value
+                                                        }
+                                                        dateFormat={
+                                                            settings.SEARCH_DATE_FORMAT
+                                                        }
+                                                        onChange={(e) =>
+                                                            field.onChange(
+                                                                e.format(
+                                                                    'YYYY-MM-DD',
+                                                                ),
+                                                            )
+                                                        }
                                                         closeOnSelect={true}
                                                         placeholder={'date'}
                                                         timeFormat={false}
@@ -217,15 +273,27 @@ const JournalSingleForm = () => {
                                         </FormField>
                                     </Col>
                                     <Col md={12}>
-                                        <PostingPreview type={entryType} account={selectedAccount} amount={amount} />
+                                        <PostingPreview
+                                            type={entryType}
+                                            account={selectedAccount}
+                                            amount={amount}
+                                        />
                                     </Col>
                                     <Col md={12}>
-                                        <FormField label="Narration" htmlFor="detail" required>
+                                        <FormField
+                                            label="Narration"
+                                            htmlFor="detail"
+                                            required
+                                        >
                                             <Form.Control
                                                 id="detail"
-                                                {...register('detail', { required: true })}
+                                                {...register('detail', {
+                                                    required: true,
+                                                })}
                                                 isInvalid={errors.detail}
-                                                placeholder={'e.g. Opening balance adjustment'}
+                                                placeholder={
+                                                    'e.g. Opening balance adjustment'
+                                                }
                                             />
                                         </FormField>
                                     </Col>
@@ -254,9 +322,20 @@ const JournalSingleForm = () => {
                                 </Row>
                             </FormSection>
                         </PanelBody>
-                        <FormActions hint={<><span className="hf-required">*</span> Required fields</>}>
+                        <FormActions
+                            hint={
+                                <>
+                                    <span className="hf-required">*</span>{' '}
+                                    Required fields
+                                </>
+                            }
+                        >
                             <Back label="Cancel" href={journals.index()} />
-                            <LoadingButton type="submit" variant="theme" processing={processing}>
+                            <LoadingButton
+                                type="submit"
+                                variant="theme"
+                                processing={processing}
+                            >
                                 Post entry
                             </LoadingButton>
                         </FormActions>

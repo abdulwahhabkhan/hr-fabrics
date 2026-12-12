@@ -156,7 +156,10 @@ const ReturnView = () => {
                                                             item.product.name}
                                                         {item.location && (
                                                             <small className="hidden-print text-muted ms-2">
-                                                                · {locationLabel(item.location)}
+                                                                ·{' '}
+                                                                {locationLabel(
+                                                                    item.location,
+                                                                )}
                                                             </small>
                                                         )}
                                                     </td>

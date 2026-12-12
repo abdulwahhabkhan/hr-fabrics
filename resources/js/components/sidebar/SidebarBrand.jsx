@@ -17,9 +17,22 @@ export default function SidebarBrand({ tone = 'dark' }) {
     const dark = tone === 'dark';
 
     return (
-        <InertiaLink href={dashboard()} className={cx('hf-brand', `hf-brand--${tone}`)} aria-label="HR Fabrics International — Dashboard">
-            <img src={dark ? logoDark : logoLight} alt="HR Fabrics International" className="hf-brand-logo" />
-            <img src={dark ? monogramDark : monogramLight} alt="" aria-hidden="true" className="hf-brand-monogram" />
+        <InertiaLink
+            href={dashboard()}
+            className={cx('hf-brand', `hf-brand--${tone}`)}
+            aria-label="HR Fabrics International — Dashboard"
+        >
+            <img
+                src={dark ? logoDark : logoLight}
+                alt="HR Fabrics International"
+                className="hf-brand-logo"
+            />
+            <img
+                src={dark ? monogramDark : monogramLight}
+                alt=""
+                aria-hidden="true"
+                className="hf-brand-monogram"
+            />
         </InertiaLink>
     );
 }

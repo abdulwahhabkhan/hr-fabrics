@@ -84,32 +84,68 @@ export default function StockTransferTable({ transfers }) {
                             can_inventory,
                         }) => (
                             <tr key={id}>
-                                <td className="text-nowrap hf-cell-title hf-mono" title={created_by ? `By ${created_by}` : undefined}>
+                                <td
+                                    className="text-nowrap hf-cell-title hf-mono"
+                                    title={
+                                        created_by
+                                            ? `By ${created_by}`
+                                            : undefined
+                                    }
+                                >
                                     {transfer_no}
                                 </td>
                                 <td className="text-nowrap">
-                                    <span className="hf-cell-title">{product_name}</span>
-                                    {product_finish && <span className="hf-order-meta"> {product_finish}</span>}
+                                    <span className="hf-cell-title">
+                                        {product_name}
+                                    </span>
+                                    {product_finish && (
+                                        <span className="hf-order-meta">
+                                            {' '}
+                                            {product_finish}
+                                        </span>
+                                    )}
                                     {notes && (
-                                        <span className="hf-order-meta hf-dot-sep ms-2" title={notes}>
-                                            <Icon icon="solar:notes-bold-duotone" className="me-1" />
+                                        <span
+                                            className="hf-order-meta hf-dot-sep ms-2"
+                                            title={notes}
+                                        >
+                                            <Icon
+                                                icon="solar:notes-bold-duotone"
+                                                className="me-1"
+                                            />
                                             Note
                                         </span>
                                     )}
                                 </td>
                                 <td className="text-nowrap">
-                                    <TransferRoute from={from_location_label} to={to_location_label} />
+                                    <TransferRoute
+                                        from={from_location_label}
+                                        to={to_location_label}
+                                    />
                                 </td>
                                 <td className="num text-end text-nowrap hf-mono">
                                     {qty} {unit}
-                                    {unit !== UNIT_THAAN && Number(size) > 0 && <span className="hf-price-unit">× {size}m</span>}
+                                    {unit !== UNIT_THAAN &&
+                                        Number(size) > 0 && (
+                                            <span className="hf-price-unit">
+                                                × {size}m
+                                            </span>
+                                        )}
                                 </td>
                                 <td className="num text-end text-nowrap hf-mono">
-                                    <NumberFormat displayType="text" value={meters} thousandSeparator decimalScale={2} />
+                                    <NumberFormat
+                                        displayType="text"
+                                        value={meters}
+                                        thousandSeparator
+                                        decimalScale={2}
+                                    />
                                     <span className="hf-price-unit">m</span>
                                 </td>
                                 <td className="text-nowrap hf-muted-value">
-                                    <Moment format={settings.DATE_FORMAT} date={transaction_date ?? created_at} />
+                                    <Moment
+                                        format={settings.DATE_FORMAT}
+                                        date={transaction_date ?? created_at}
+                                    />
                                 </td>
                                 <td className="text-nowrap">
                                     <StockTransferStatus status={status} />
@@ -124,23 +160,45 @@ export default function StockTransferTable({ transfers }) {
                                                 tooltip="Move stock now"
                                             />
                                         )}
-                                        {can_update && <InertiaEdit href={stockTransfers.edit(id)} />}
-                                        {(can_inventory || can_unlock || can_delete) && (
+                                        {can_update && (
+                                            <InertiaEdit
+                                                href={stockTransfers.edit(id)}
+                                            />
+                                        )}
+                                        {(can_inventory ||
+                                            can_unlock ||
+                                            can_delete) && (
                                             <RowActionsMenu>
                                                 {can_inventory && (
                                                     <InertiaInventoryAction
                                                         target="_blank"
-                                                        href={stockTransfers.inventory(id)}
+                                                        href={stockTransfers.inventory(
+                                                            id,
+                                                        )}
                                                     />
                                                 )}
                                                 {can_unlock && (
-                                                    <UnLockDropdownItem action={openStockTransfer} id={id}>
-                                                        <span>Unlock Transfer</span>
+                                                    <UnLockDropdownItem
+                                                        action={
+                                                            openStockTransfer
+                                                        }
+                                                        id={id}
+                                                    >
+                                                        <span>
+                                                            Unlock Transfer
+                                                        </span>
                                                     </UnLockDropdownItem>
                                                 )}
                                                 {can_delete && (
-                                                    <DeleteDropdownItem action={stockTransfers.destroy} id={id}>
-                                                        <span>Delete Draft</span>
+                                                    <DeleteDropdownItem
+                                                        action={
+                                                            stockTransfers.destroy
+                                                        }
+                                                        id={id}
+                                                    >
+                                                        <span>
+                                                            Delete Draft
+                                                        </span>
                                                     </DeleteDropdownItem>
                                                 )}
                                             </RowActionsMenu>

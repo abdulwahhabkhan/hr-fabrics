@@ -1,1 +1,4 @@
-export {NumericFormat, NumericFormat as NumberFormat} from "react-number-format";
+export {
+    NumericFormat,
+    NumericFormat as NumberFormat,
+} from 'react-number-format';

@@ -43,7 +43,8 @@ export default function DownloadPdf({
             });
             const pageWidth = pdf.internal.pageSize.getWidth();
             const pageHeight = pdf.internal.pageSize.getHeight();
-            const contentWidth = pageWidth - PAGE_MARGIN_LEFT - PAGE_MARGIN_RIGHT;
+            const contentWidth =
+                pageWidth - PAGE_MARGIN_LEFT - PAGE_MARGIN_RIGHT;
             const contentHeight = pageHeight - PAGE_MARGIN_MM * 2;
             const { width, height } = pdf.getImageProperties(image);
             const imageHeight = (height * contentWidth) / width;

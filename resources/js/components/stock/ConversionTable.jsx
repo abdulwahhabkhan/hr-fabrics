@@ -10,15 +10,28 @@ import conversions from '@/routes/stocks/conversions';
 
 const Meters = ({ value }) => (
     <>
-        <NumberFormat displayType="text" value={value} thousandSeparator decimalScale={2} />
+        <NumberFormat
+            displayType="text"
+            value={value}
+            thousandSeparator
+            decimalScale={2}
+        />
         <span className="hf-price-unit">m</span>
     </>
 );
 
 export function ConversionType({ from, to }) {
     return (
-        <span className={`hf-pill ${to.unit === UNIT_SUIT ? 'tone-navy' : 'tone-teal'}`}>
-            <Icon icon={to.unit === UNIT_SUIT ? 'solar:scissors-bold-duotone' : 'solar:layers-bold-duotone'} />
+        <span
+            className={`hf-pill ${to.unit === UNIT_SUIT ? 'tone-navy' : 'tone-teal'}`}
+        >
+            <Icon
+                icon={
+                    to.unit === UNIT_SUIT
+                        ? 'solar:scissors-bold-duotone'
+                        : 'solar:layers-bold-duotone'
+                }
+            />
             {from.unit} → {to.unit}
         </span>
     );
@@ -57,16 +70,27 @@ export default function ConversionTable({ items }) {
                             can_delete,
                         }) => (
                             <tr key={id}>
-                                <td className="text-nowrap hf-cell-title" title={created_by ? `By ${created_by}` : undefined}>
+                                <td
+                                    className="text-nowrap hf-cell-title"
+                                    title={
+                                        created_by
+                                            ? `By ${created_by}`
+                                            : undefined
+                                    }
+                                >
                                     {sku}
                                 </td>
                                 <td className="text-nowrap">
                                     <ConversionType from={from} to={to} />
                                 </td>
-                                <td className="text-nowrap">{location_label}</td>
+                                <td className="text-nowrap">
+                                    {location_label}
+                                </td>
                                 <td className="num text-end text-nowrap hf-mono">
                                     {from.qty} {from.unit}
-                                    <span className="hf-price-unit">× {from.size}m</span>
+                                    <span className="hf-price-unit">
+                                        × {from.size}m
+                                    </span>
                                     <div className="hf-order-meta">
                                         <Meters value={from_meters} />
                                     </div>
@@ -74,7 +98,14 @@ export default function ConversionTable({ items }) {
                                 <td className="num text-end text-nowrap hf-mono">
                                     {to.qty} {to.unit}
                                     <span className="hf-price-unit">
-                                        {to.size ? `× ${to.size}m` : (to.pieces ?? []).map(({ size, qty }) => `${qty}×${size}m`).join(' + ')}
+                                        {to.size
+                                            ? `× ${to.size}m`
+                                            : (to.pieces ?? [])
+                                                  .map(
+                                                      ({ size, qty }) =>
+                                                          `${qty}×${size}m`,
+                                                  )
+                                                  .join(' + ')}
                                     </span>
                                     <div className="hf-order-meta">
                                         <Meters value={to_meters} />
@@ -84,14 +115,22 @@ export default function ConversionTable({ items }) {
                                     <Meters value={leftover_meters} />
                                 </td>
                                 <td className="text-nowrap hf-muted-value">
-                                    <Moment format={settings.DATE_FORMAT} date={transaction_date ?? updated_at} />
+                                    <Moment
+                                        format={settings.DATE_FORMAT}
+                                        date={transaction_date ?? updated_at}
+                                    />
                                 </td>
                                 <td className="text-end">
                                     {can_delete && (
                                         <div className="hf-row-actions">
                                             <RowActionsMenu>
-                                                <DeleteDropdownItem action={conversions.destroy} id={id}>
-                                                    <span>Delete Conversion</span>
+                                                <DeleteDropdownItem
+                                                    action={conversions.destroy}
+                                                    id={id}
+                                                >
+                                                    <span>
+                                                        Delete Conversion
+                                                    </span>
                                                 </DeleteDropdownItem>
                                             </RowActionsMenu>
                                         </div>

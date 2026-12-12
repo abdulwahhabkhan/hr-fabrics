@@ -1,8 +1,8 @@
 .form-floating {
-	& > label {
-		:dir(rtl) & {
-			left: auto;
-			right: 0;
-		}	
-	}
+    & > label {
+        :dir(rtl) & {
+            left: auto;
+            right: 0;
+        }
+    }
 }

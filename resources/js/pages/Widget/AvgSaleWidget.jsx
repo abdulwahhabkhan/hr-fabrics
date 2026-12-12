@@ -18,7 +18,7 @@ const AvgSaleWidget = () => {
         register,
         handleSubmit,
         formState: { errors },
-        control
+        control,
     } = useForm({ defaultValues: defaultLedger });
     const sendRequest = async (data) => {
         const post_data = { ...data };
@@ -27,12 +27,12 @@ const AvgSaleWidget = () => {
             window.location.pathname,
             {
                 start_date: start_date,
-                end_date: end_date
+                end_date: end_date,
             },
             {
                 replace: true,
-                preserveState: true
-            }
+                preserveState: true,
+            },
         );
     };
     return (
@@ -43,21 +43,35 @@ const AvgSaleWidget = () => {
                 <Panel>
                     <PanelHeader>Sales Widget Filter</PanelHeader>
                     <PanelBody>
-                        <form action="" className="" onSubmit={handleSubmit(sendRequest)}>
+                        <form
+                            action=""
+                            className=""
+                            onSubmit={handleSubmit(sendRequest)}
+                        >
                             <Row>
                                 <Col lg={{ span: 6, offset: 3 }}>
                                     <InputGroup className="">
-                                        <InputGroup.Text>Date Range</InputGroup.Text>
+                                        <InputGroup.Text>
+                                            Date Range
+                                        </InputGroup.Text>
                                         <Controller
                                             control={control}
                                             name="start_date"
                                             render={({ field }) => (
                                                 <DatetimeComponent
                                                     initialValue={start_date}
-                                                    dateFormat={settings.SEARCH_DATE_FORMAT}
-                                                    onChange={(e) => field.onChange(e.format("YYYY-MM-DD"))}
+                                                    dateFormat={
+                                                        settings.SEARCH_DATE_FORMAT
+                                                    }
+                                                    onChange={(e) =>
+                                                        field.onChange(
+                                                            e.format(
+                                                                'YYYY-MM-DD',
+                                                            ),
+                                                        )
+                                                    }
                                                     closeOnSelect={true}
-                                                    placeholder={"start date"}
+                                                    placeholder={'start date'}
                                                     timeFormat={false}
                                                 />
                                             )}
@@ -68,16 +82,28 @@ const AvgSaleWidget = () => {
                                             render={({ field }) => (
                                                 <DatetimeComponent
                                                     initialValue={end_date}
-                                                    dateFormat={settings.SEARCH_DATE_FORMAT}
-                                                    onChange={(e) => field.onChange(e.format("YYYY-MM-DD"))}
+                                                    dateFormat={
+                                                        settings.SEARCH_DATE_FORMAT
+                                                    }
+                                                    onChange={(e) =>
+                                                        field.onChange(
+                                                            e.format(
+                                                                'YYYY-MM-DD',
+                                                            ),
+                                                        )
+                                                    }
                                                     closeOnSelect={true}
-                                                    placeholder={"end date"}
+                                                    placeholder={'end date'}
                                                     timeFormat={false}
                                                 />
                                             )}
                                         />
 
-                                        <Button type={"submit"} variant="primary" style={{ zIndex: 0 }}>
+                                        <Button
+                                            type={'submit'}
+                                            variant="primary"
+                                            style={{ zIndex: 0 }}
+                                        >
                                             View Info
                                         </Button>
                                     </InputGroup>
@@ -93,58 +119,123 @@ const AvgSaleWidget = () => {
                             <PanelBody>
                                 <Table bordered hover className="text-right">
                                     <thead>
-                                    <tr>
-                                        <th className="text-left">Type</th>
-                                        <th className={"text-center"}>Total Orders</th>
-                                        <th className={"text-center"}>Amount</th>
-                                        <th className={"text-center"}>Meters</th>
-                                        <th className={"text-center"}>Avg/M</th>
-                                        <th className={"text-center"}>Avg/Order</th>
-                                    </tr>
+                                        <tr>
+                                            <th className="text-left">Type</th>
+                                            <th className={'text-center'}>
+                                                Total Orders
+                                            </th>
+                                            <th className={'text-center'}>
+                                                Amount
+                                            </th>
+                                            <th className={'text-center'}>
+                                                Meters
+                                            </th>
+                                            <th className={'text-center'}>
+                                                Avg/M
+                                            </th>
+                                            <th className={'text-center'}>
+                                                Avg/Order
+                                            </th>
+                                        </tr>
                                     </thead>
                                     <tbody>
-                                    {sales.map(({ orders, amount, avg_meter, per_trans, qty, unit }) => {
-                                        return (
-                                            <tr key={unit}>
-                                                <td className="text-left">{unit}</td>
-                                                <td className={"text-end"}>
-                                                    <NumberFormat
-                                                        displayType={"text"}
-                                                        value={orders}
-                                                        thousandSeparator={true}
-                                                    />
-                                                </td>
-                                                <td className={"text-end"}>
-                                                    <NumberFormat
-                                                        displayType={"text"}
-                                                        value={amount}
-                                                        thousandSeparator={true}
-                                                    />
-                                                </td>
-                                                <td className={"text-end"}>
-                                                    <NumberFormat
-                                                        displayType={"text"}
-                                                        value={qty}
-                                                        thousandSeparator={true}
-                                                    />
-                                                </td>
-                                                <td className={"text-end"}>
-                                                    <NumberFormat
-                                                        displayType={"text"}
-                                                        value={avg_meter}
-                                                        thousandSeparator={true}
-                                                    />
-                                                </td>
-                                                <td className={"text-end"}>
-                                                    <NumberFormat
-                                                        displayType={"text"}
-                                                        value={per_trans}
-                                                        thousandSeparator={true}
-                                                    />
-                                                </td>
-                                            </tr>
-                                        );
-                                    })}
+                                        {sales.map(
+                                            ({
+                                                orders,
+                                                amount,
+                                                avg_meter,
+                                                per_trans,
+                                                qty,
+                                                unit,
+                                            }) => {
+                                                return (
+                                                    <tr key={unit}>
+                                                        <td className="text-left">
+                                                            {unit}
+                                                        </td>
+                                                        <td
+                                                            className={
+                                                                'text-end'
+                                                            }
+                                                        >
+                                                            <NumberFormat
+                                                                displayType={
+                                                                    'text'
+                                                                }
+                                                                value={orders}
+                                                                thousandSeparator={
+                                                                    true
+                                                                }
+                                                            />
+                                                        </td>
+                                                        <td
+                                                            className={
+                                                                'text-end'
+                                                            }
+                                                        >
+                                                            <NumberFormat
+                                                                displayType={
+                                                                    'text'
+                                                                }
+                                                                value={amount}
+                                                                thousandSeparator={
+                                                                    true
+                                                                }
+                                                            />
+                                                        </td>
+                                                        <td
+                                                            className={
+                                                                'text-end'
+                                                            }
+                                                        >
+                                                            <NumberFormat
+                                                                displayType={
+                                                                    'text'
+                                                                }
+                                                                value={qty}
+                                                                thousandSeparator={
+                                                                    true
+                                                                }
+                                                            />
+                                                        </td>
+                                                        <td
+                                                            className={
+                                                                'text-end'
+                                                            }
+                                                        >
+                                                            <NumberFormat
+                                                                displayType={
+                                                                    'text'
+                                                                }
+                                                                value={
+                                                                    avg_meter
+                                                                }
+                                                                thousandSeparator={
+                                                                    true
+                                                                }
+                                                            />
+                                                        </td>
+                                                        <td
+                                                            className={
+                                                                'text-end'
+                                                            }
+                                                        >
+                                                            <NumberFormat
+                                                                displayType={
+                                                                    'text'
+                                                                }
+                                                                value={
+                                                                    per_trans
+                                                                }
+                                                                thousandSeparator={
+                                                                    true
+                                                                }
+                                                            />
+                                                        </td>
+                                                    </tr>
+                                                );
+                                            },
+                                        )}
                                     </tbody>
                                 </Table>
                             </PanelBody>

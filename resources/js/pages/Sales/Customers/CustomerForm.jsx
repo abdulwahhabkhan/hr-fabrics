@@ -8,7 +8,11 @@ import { Controller, useForm } from 'react-hook-form';
 import { ErrorPanel, updateErrors } from '@/components/panel/ErrorPanel';
 import StyledSelect from '@/components/StyledSelect';
 import BackButton from '@/components/button/back';
-import { FormActions, FormField, FormSection } from '@/components/form/FormSection';
+import {
+    FormActions,
+    FormField,
+    FormSection,
+} from '@/components/form/FormSection';
 import customers from '@/routes/sales/customers';
 
 const CustomerForm = () => {
@@ -42,11 +46,7 @@ const CustomerForm = () => {
         const post_data = { ...data };
         setProcessing(true);
         if (customer)
-            Inertia.put(
-                customers.update(customer['id']),
-                post_data,
-                options,
-            );
+            Inertia.put(customers.update(customer['id']), post_data, options);
         else Inertia.post(customers.store(), post_data, options);
     };
 
@@ -60,8 +60,12 @@ const CustomerForm = () => {
             <Head title={title} />
             <PageHeader
                 title={title}
-                description={customer ? customer.name : 'Register a new customer account'}
-                buttons={<BackButton href={customers.index()} label="Customers" />}
+                description={
+                    customer ? customer.name : 'Register a new customer account'
+                }
+                buttons={
+                    <BackButton href={customers.index()} label="Customers" />
+                }
             />
             <PageContent>
                 <ErrorPanel errors={serverErrors} />
@@ -75,30 +79,45 @@ const CustomerForm = () => {
                             >
                                 <Row className="g-3">
                                     <Col md={6}>
-                                        <FormField label="Customer name" htmlFor="name" required>
+                                        <FormField
+                                            label="Customer name"
+                                            htmlFor="name"
+                                            required
+                                        >
                                             <Form.Control
                                                 id="name"
-                                                {...register('name', { required: true })}
+                                                {...register('name', {
+                                                    required: true,
+                                                })}
                                                 isInvalid={errors.name}
                                                 placeholder={'Full name'}
                                             />
                                         </FormField>
                                     </Col>
                                     <Col md={6}>
-                                        <FormField label="Name in Urdu" htmlFor="name_urdu" required>
+                                        <FormField
+                                            label="Name in Urdu"
+                                            htmlFor="name_urdu"
+                                            required
+                                        >
                                             <Form.Control
                                                 id="name_urdu"
                                                 className={'urdu'}
                                                 dir="rtl"
                                                 lang="ur"
-                                                {...register('name_urdu', { required: true })}
+                                                {...register('name_urdu', {
+                                                    required: true,
+                                                })}
                                                 isInvalid={errors.name_urdu}
                                                 placeholder={'اردو نام'}
                                             />
                                         </FormField>
                                     </Col>
                                     <Col md={6}>
-                                        <FormField label="Phone" htmlFor="phone">
+                                        <FormField
+                                            label="Phone"
+                                            htmlFor="phone"
+                                        >
                                             <Form.Control
                                                 id="phone"
                                                 type="tel"
@@ -109,7 +128,10 @@ const CustomerForm = () => {
                                         </FormField>
                                     </Col>
                                     <Col md={6}>
-                                        <FormField label="Email" htmlFor="email">
+                                        <FormField
+                                            label="Email"
+                                            htmlFor="email"
+                                        >
                                             <Form.Control
                                                 id="email"
                                                 type="email"
@@ -129,28 +151,43 @@ const CustomerForm = () => {
                             >
                                 <Row className="g-3">
                                     <Col md={6}>
-                                        <FormField label="Street address" htmlFor="address">
+                                        <FormField
+                                            label="Street address"
+                                            htmlFor="address"
+                                        >
                                             <Form.Control
                                                 id="address"
                                                 {...register('address.address')}
-                                                placeholder={'Shop / street / market'}
+                                                placeholder={
+                                                    'Shop / street / market'
+                                                }
                                             />
                                         </FormField>
                                     </Col>
                                     <Col md={6}>
-                                        <FormField label="Address in Urdu" htmlFor="address_urdu">
+                                        <FormField
+                                            label="Address in Urdu"
+                                            htmlFor="address_urdu"
+                                        >
                                             <Form.Control
                                                 id="address_urdu"
                                                 className={'urdu'}
                                                 dir="rtl"
                                                 lang="ur"
-                                                {...register('address.address_urdu')}
-                                                placeholder={'دکان / گلی / بازار'}
+                                                {...register(
+                                                    'address.address_urdu',
+                                                )}
+                                                placeholder={
+                                                    'دکان / گلی / بازار'
+                                                }
                                             />
                                         </FormField>
                                     </Col>
                                     <Col md={6}>
-                                        <FormField label="Region" htmlFor="region">
+                                        <FormField
+                                            label="Region"
+                                            htmlFor="region"
+                                        >
                                             <Form.Control
                                                 id="region"
                                                 {...register('address.region')}
@@ -159,27 +196,46 @@ const CustomerForm = () => {
                                         </FormField>
                                     </Col>
                                     <Col md={6}>
-                                        <FormField label="Region in Urdu" htmlFor="region_urdu">
+                                        <FormField
+                                            label="Region in Urdu"
+                                            htmlFor="region_urdu"
+                                        >
                                             <Form.Control
                                                 id="region_urdu"
                                                 className={'urdu'}
                                                 dir="rtl"
                                                 lang="ur"
-                                                {...register('address.region_urdu')}
+                                                {...register(
+                                                    'address.region_urdu',
+                                                )}
                                                 placeholder={'علاقہ'}
                                             />
                                         </FormField>
                                     </Col>
                                     <Col md={6}>
-                                        <FormField label="City" htmlFor="city" required>
+                                        <FormField
+                                            label="City"
+                                            htmlFor="city"
+                                            required
+                                        >
                                             <Form.Select
                                                 id="city"
-                                                {...register('address.city', { required: true })}
+                                                {...register('address.city', {
+                                                    required: true,
+                                                })}
                                                 isInvalid={errors.address?.city}
                                             >
-                                                <option value="">Select city</option>
+                                                <option value="">
+                                                    Select city
+                                                </option>
                                                 {cities &&
-                                                    cities.map((city, index) => <option key={index}>{city.name}</option>)}
+                                                    cities.map(
+                                                        (city, index) => (
+                                                            <option key={index}>
+                                                                {city.name}
+                                                            </option>
+                                                        ),
+                                                    )}
                                             </Form.Select>
                                         </FormField>
                                     </Col>
@@ -193,10 +249,20 @@ const CustomerForm = () => {
                             >
                                 <Row className="g-3">
                                     <Col md={12}>
-                                        <label className="hf-toggle" htmlFor="credit">
-                                            <Form.Check type="switch" id="credit" className="m-0 p-0" {...register('credit')} />
+                                        <label
+                                            className="hf-toggle"
+                                            htmlFor="credit"
+                                        >
+                                            <Form.Check
+                                                type="switch"
+                                                id="credit"
+                                                className="m-0 p-0"
+                                                {...register('credit')}
+                                            />
                                             <span>
-                                                <span className="hf-toggle__title">Allow credit</span>
+                                                <span className="hf-toggle__title">
+                                                    Allow credit
+                                                </span>
                                                 <span className="hf-toggle__desc">
                                                     {credit
                                                         ? 'Customer can buy on credit up to the limit below.'
@@ -213,11 +279,15 @@ const CustomerForm = () => {
                                             hint="Enter 0 for an unlimited credit limit."
                                         >
                                             <InputGroup className="hf-amount">
-                                                <InputGroup.Text>Rs</InputGroup.Text>
+                                                <InputGroup.Text>
+                                                    Rs
+                                                </InputGroup.Text>
                                                 <Form.Control
                                                     id="limit"
                                                     inputMode="decimal"
-                                                    {...register('limit', { required: true })}
+                                                    {...register('limit', {
+                                                        required: true,
+                                                    })}
                                                     isInvalid={errors.limit}
                                                     placeholder={'0'}
                                                 />
@@ -225,27 +295,45 @@ const CustomerForm = () => {
                                         </FormField>
                                     </Col>
                                     <Col md={6}>
-                                        <FormField label="Discount" htmlFor="discount" required>
+                                        <FormField
+                                            label="Discount"
+                                            htmlFor="discount"
+                                            required
+                                        >
                                             <InputGroup>
                                                 <Form.Control
                                                     id="discount"
                                                     inputMode="decimal"
-                                                    {...register('discount', { required: true })}
+                                                    {...register('discount', {
+                                                        required: true,
+                                                    })}
                                                     isInvalid={errors.discount}
                                                     placeholder={'0'}
                                                 />
                                                 <Form.Select
                                                     aria-label="per meter or on total"
                                                     className="flex-grow-0 w-auto"
-                                                    {...register('discount_type', { required: true })}
-                                                    isInvalid={errors.discount_type}
+                                                    {...register(
+                                                        'discount_type',
+                                                        { required: true },
+                                                    )}
+                                                    isInvalid={
+                                                        errors.discount_type
+                                                    }
                                                 >
                                                     {discountTypes &&
-                                                        discountTypes.map((type, index) => (
-                                                            <option key={index} value={type.value}>
-                                                                {type.label}
-                                                            </option>
-                                                        ))}
+                                                        discountTypes.map(
+                                                            (type, index) => (
+                                                                <option
+                                                                    key={index}
+                                                                    value={
+                                                                        type.value
+                                                                    }
+                                                                >
+                                                                    {type.label}
+                                                                </option>
+                                                            ),
+                                                        )}
                                                 </Form.Select>
                                             </InputGroup>
                                         </FormField>
@@ -265,8 +353,12 @@ const CustomerForm = () => {
                                                 {...field}
                                                 defaultValue={customer_agent}
                                                 options={agents}
-                                                getOptionValue={(option) => option['id']}
-                                                getOptionLabel={(option) => option['name']}
+                                                getOptionValue={(option) =>
+                                                    option['id']
+                                                }
+                                                getOptionLabel={(option) =>
+                                                    option['name']
+                                                }
                                                 placeholder="Direct customer (no agent)"
                                                 isClearable
                                             />
@@ -278,14 +370,28 @@ const CustomerForm = () => {
                                 {agent && agent.id && brands.length > 0 && (
                                     <div className="hf-rate-grid">
                                         {brands.map(({ id, name }) => {
-                                            const field_name = 'commission_rate.brand_' + id;
+                                            const field_name =
+                                                'commission_rate.brand_' + id;
                                             return (
-                                                <FormField key={id} label={name} htmlFor={field_name} required>
+                                                <FormField
+                                                    key={id}
+                                                    label={name}
+                                                    htmlFor={field_name}
+                                                    required
+                                                >
                                                     <Form.Control
                                                         id={field_name}
                                                         inputMode="decimal"
-                                                        {...register(field_name, { required: true })}
-                                                        isInvalid={errors.commission_rate?.['brand_' + id]}
+                                                        {...register(
+                                                            field_name,
+                                                            { required: true },
+                                                        )}
+                                                        isInvalid={
+                                                            errors
+                                                                .commission_rate?.[
+                                                                'brand_' + id
+                                                            ]
+                                                        }
                                                         placeholder={'Rate'}
                                                     />
                                                 </FormField>
@@ -295,9 +401,23 @@ const CustomerForm = () => {
                                 )}
                             </FormSection>
                         </PanelBody>
-                        <FormActions hint={<><span className="hf-required">*</span> Required fields</>}>
-                            <BackButton href={customers.index()} label="Cancel" />
-                            <LoadingButton type="submit" variant="theme" processing={processing}>
+                        <FormActions
+                            hint={
+                                <>
+                                    <span className="hf-required">*</span>{' '}
+                                    Required fields
+                                </>
+                            }
+                        >
+                            <BackButton
+                                href={customers.index()}
+                                label="Cancel"
+                            />
+                            <LoadingButton
+                                type="submit"
+                                variant="theme"
+                                processing={processing}
+                            >
                                 Save customer
                             </LoadingButton>
                         </FormActions>

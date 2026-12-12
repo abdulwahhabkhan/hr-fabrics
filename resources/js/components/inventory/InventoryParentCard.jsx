@@ -7,10 +7,17 @@ import Moment from '@/components/Moment';
 import { settings } from '@/config/page-settings';
 import { NumberFormat } from '@/util/NumberFormat';
 
-const STATUS_TONES = { open: 'gold', close: 'green', closed: 'green', cancel: 'red' };
+const STATUS_TONES = {
+    open: 'gold',
+    close: 'green',
+    closed: 'green',
+    cancel: 'red',
+};
 
 const formatAddress = (address) =>
-    [address?.address, address?.city, address?.region].filter(Boolean).join(', ');
+    [address?.address, address?.city, address?.region]
+        .filter(Boolean)
+        .join(', ');
 
 function DetailValue({ value, type }) {
     if (value === null || value === undefined || value === '') {
@@ -20,7 +27,9 @@ function DetailValue({ value, type }) {
         return <Moment format={settings.DATE_FORMAT} date={value} />;
     }
     if (type === 'number') {
-        return <NumberFormat displayType="text" value={value} thousandSeparator />;
+        return (
+            <NumberFormat displayType="text" value={value} thousandSeparator />
+        );
     }
 
     return value;
@@ -45,10 +54,17 @@ export default function InventoryParentCard({ parent }) {
                     </span>
                     <div className="min-w-0 flex-1">
                         <p className="hf-form-section__desc mb-0">{label}</p>
-                        <h2 className="hf-form-section__title mb-0">{reference_no}</h2>
+                        <h2 className="hf-form-section__title mb-0">
+                            {reference_no}
+                        </h2>
                     </div>
                     {status && (
-                        <span className={cx('hf-pill', `tone-${STATUS_TONES[status.toLowerCase()] ?? 'slate'}`)}>
+                        <span
+                            className={cx(
+                                'hf-pill',
+                                `tone-${STATUS_TONES[status.toLowerCase()] ?? 'slate'}`,
+                            )}
+                        >
                             {status}
                         </span>
                     )}
@@ -60,8 +76,12 @@ export default function InventoryParentCard({ parent }) {
                             <Icon icon="solar:user-rounded-bold-duotone" />
                         </span>
                         <div className="min-w-0">
-                            <div className="hf-inventory-parent__caption">{party.label}</div>
-                            <div className="fw-semibold text-truncate">{party.name}</div>
+                            <div className="hf-inventory-parent__caption">
+                                {party.label}
+                            </div>
+                            <div className="fw-semibold text-truncate">
+                                {party.name}
+                            </div>
                             {formatAddress(party.address) && (
                                 <div className="hf-inventory-parent__caption text-truncate">
                                     {formatAddress(party.address)}
@@ -76,15 +96,21 @@ export default function InventoryParentCard({ parent }) {
                         {details.map(({ label: detailLabel, value, type }) => (
                             <div key={detailLabel}>
                                 <dt>{detailLabel}</dt>
-                                <dd><DetailValue value={value} type={type} /></dd>
+                                <dd>
+                                    <DetailValue value={value} type={type} />
+                                </dd>
                             </div>
                         ))}
                     </dl>
                 )}
 
                 {url && (
-                    <InertiaLink href={url} className="btn btn-sm btn-white w-100 mt-3 hidden-print">
-                        <Icon icon="solar:eye-bold-duotone" /> Open {label.toLowerCase()}
+                    <InertiaLink
+                        href={url}
+                        className="btn btn-sm btn-white w-100 mt-3 hidden-print"
+                    >
+                        <Icon icon="solar:eye-bold-duotone" /> Open{' '}
+                        {label.toLowerCase()}
                     </InertiaLink>
                 )}
             </PanelBody>

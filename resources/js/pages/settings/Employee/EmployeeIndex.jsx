@@ -15,40 +15,54 @@ const Employees = () => {
 
     return (
         <>
-            <Head title={"Employees List"} />
-            <PageHeader title={"Employees List"} />
+            <Head title={'Employees List'} />
+            <PageHeader title={'Employees List'} />
             <PageContent>
                 <Panel>
                     <PanelBody>
                         <SearchFilter />
-                        <div className={"table-responsive"}>
-                            <table className={"table table-bordered"}>
+                        <div className={'table-responsive'}>
+                            <table className={'table table-bordered'}>
                                 <thead>
                                     <tr>
-                                        <th width={"40"}>Sr</th>
+                                        <th width={'40'}>Sr</th>
                                         <th>Name</th>
-                                        <th width={"110px"}>Last Modified</th>
-                                        <th width={"70"}>Actions</th>
+                                        <th width={'110px'}>Last Modified</th>
+                                        <th width={'70'}>Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {data.map(({ id, name, updated_at }, index) => {
-                                        return (
-                                            <tr key={id}>
-                                                <td>{index + 1}</td>
-                                                <td>{name}</td>
-                                                <td>
-                                                    <Moment format={settings.DATE_FORMAT} date={updated_at} />
-                                                </td>
-                                                <td className={"actions"}>
-                                                    <Delete action={"settings.employees.destroy"} id={id} />
-                                                </td>
-                                            </tr>
-                                        );
-                                    })}
+                                    {data.map(
+                                        ({ id, name, updated_at }, index) => {
+                                            return (
+                                                <tr key={id}>
+                                                    <td>{index + 1}</td>
+                                                    <td>{name}</td>
+                                                    <td>
+                                                        <Moment
+                                                            format={
+                                                                settings.DATE_FORMAT
+                                                            }
+                                                            date={updated_at}
+                                                        />
+                                                    </td>
+                                                    <td className={'actions'}>
+                                                        <Delete
+                                                            action={
+                                                                'settings.employees.destroy'
+                                                            }
+                                                            id={id}
+                                                        />
+                                                    </td>
+                                                </tr>
+                                            );
+                                        },
+                                    )}
                                 </tbody>
                             </table>
-                            {data.length === 0 && (<NoData label="No employees found." />)}
+                            {data.length === 0 && (
+                                <NoData label="No employees found." />
+                            )}
                         </div>
                         <Pagination links={links} />
                     </PanelBody>

@@ -42,7 +42,8 @@ function buildStaticRanges(today, current) {
         },
         {
             label: 'This week',
-            range: () => capped(startOfWeek(today, WEEK), endOfWeek(today, WEEK)),
+            range: () =>
+                capped(startOfWeek(today, WEEK), endOfWeek(today, WEEK)),
         },
         {
             label: 'Last week',
@@ -66,7 +67,10 @@ function buildStaticRanges(today, current) {
     const matchesPreset = (range) =>
         presets.some((preset) => {
             const { startDate, endDate } = preset.range();
-            return isSameDay(range.startDate, startDate) && isSameDay(range.endDate, endDate);
+            return (
+                isSameDay(range.startDate, startDate) &&
+                isSameDay(range.endDate, endDate)
+            );
         });
 
     return createStaticRanges([
@@ -75,7 +79,10 @@ function buildStaticRanges(today, current) {
             range: preset.range,
             isSelected: (range) => {
                 const { startDate, endDate } = preset.range();
-                return isSameDay(range.startDate, startDate) && isSameDay(range.endDate, endDate);
+                return (
+                    isSameDay(range.startDate, startDate) &&
+                    isSameDay(range.endDate, endDate)
+                );
             },
         })),
         {
@@ -97,7 +104,12 @@ function buildStaticRanges(today, current) {
  * @param {string} props.endDate
  * @param {(start: string, end: string) => void} props.onChange
  */
-export default function DateRangeSelector({ today, startDate, endDate, onChange }) {
+export default function DateRangeSelector({
+    today,
+    startDate,
+    endDate,
+    onChange,
+}) {
     const [open, setOpen] = useState(false);
     const todayDate = useMemo(() => toDate(today), [today]);
     const selection = {
@@ -115,17 +127,29 @@ export default function DateRangeSelector({ today, startDate, endDate, onChange 
         ? format(selection.startDate, DISPLAY_FORMAT)
         : `${format(selection.startDate, DISPLAY_FORMAT)} → ${format(selection.endDate, DISPLAY_FORMAT)}`;
 
-    const handleChange = ({ selection: { startDate: start, endDate: end } }) => {
+    const handleChange = ({
+        selection: { startDate: start, endDate: end },
+    }) => {
         onChange(format(start, VALUE_FORMAT), format(end, VALUE_FORMAT));
     };
 
     return (
-        <Dropdown show={open} onToggle={(next) => setOpen(next)} autoClose="outside">
-            <Dropdown.Toggle variant="white" className="d-flex align-items-center gap-2 text-nowrap">
+        <Dropdown
+            show={open}
+            onToggle={(next) => setOpen(next)}
+            autoClose="outside"
+        >
+            <Dropdown.Toggle
+                variant="white"
+                className="d-flex align-items-center gap-2 text-nowrap"
+            >
                 <Icon icon="solar:calendar-bold-duotone" />
                 {label}
             </Dropdown.Toggle>
-            <Dropdown.Menu className="hf-date-range p-0 overflow-auto" style={{ maxWidth: '95vw' }}>
+            <Dropdown.Menu
+                className="hf-date-range p-0 overflow-auto"
+                style={{ maxWidth: '95vw' }}
+            >
                 <DateRangePicker
                     ranges={[selection]}
                     onChange={handleChange}

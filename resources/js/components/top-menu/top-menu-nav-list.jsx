@@ -10,14 +10,20 @@ const matchesCurrentRoute = (data, currentUrl) => {
     }
 
     const cleanUrl = currentUrl.split('?')[0].split('#')[0];
-    const cleanPath = typeof data.path === 'string' ? data.path.split('?')[0].split('#')[0] : '';
+    const cleanPath =
+        typeof data.path === 'string'
+            ? data.path.split('?')[0].split('#')[0]
+            : '';
 
     if (!cleanPath) {
         return false;
     }
 
     if (cleanPath === '/' || cleanPath === '/dashboard') {
-        return cleanUrl === cleanPath || (cleanPath === '/dashboard' && cleanUrl === '/');
+        return (
+            cleanUrl === cleanPath ||
+            (cleanPath === '/dashboard' && cleanUrl === '/')
+        );
     }
 
     return cleanUrl === cleanPath || cleanUrl.startsWith(cleanPath + '/');
@@ -25,13 +31,32 @@ const matchesCurrentRoute = (data, currentUrl) => {
 
 const TopMenuNavList = ({ data, expand, active, topLevel = true }) => {
     const [childActive, setChildActive] = useState(-1);
-    const icon = data.icon && <div className={"menu-icon"}><Icon icon={data.icon}></Icon></div>;
-    const img = data.img && <div className="menu-icon-img"><img src={data.img} alt="" /></div>;
-    const caret = (data.children && !data.badge) &&
-        <div className={"menu-caret"}><Icon className={"icon"} icon={"solar:alt-arrow-down-bold"}></Icon></div>;
-    const label = data.label && <span className="menu-label">{data.label}</span>;
-    const badge = data.badge && <span className="menu-badge">{data.badge}</span>;
-    const title = data.title && <span className="menu-text">{data.title} {label}</span>;
+    const icon = data.icon && (
+        <div className={'menu-icon'}>
+            <Icon icon={data.icon}></Icon>
+        </div>
+    );
+    const img = data.img && (
+        <div className="menu-icon-img">
+            <img src={data.img} alt="" />
+        </div>
+    );
+    const caret = data.children && !data.badge && (
+        <div className={'menu-caret'}>
+            <Icon className={'icon'} icon={'solar:alt-arrow-down-bold'}></Icon>
+        </div>
+    );
+    const label = data.label && (
+        <span className="menu-label">{data.label}</span>
+    );
+    const badge = data.badge && (
+        <span className="menu-badge">{data.badge}</span>
+    );
+    const title = data.title && (
+        <span className="menu-text">
+            {data.title} {label}
+        </span>
+    );
     const { url, props } = usePage();
     const permissions = props.auth?.permissions ?? [];
     const match = matchesCurrentRoute(data, url);
@@ -40,7 +65,8 @@ const TopMenuNavList = ({ data, expand, active, topLevel = true }) => {
         return _.indexOf(permissions, name) == -1 ? false : true;
     };
     const isMaster = Boolean(props.auth?.user?.is_master);
-    const isAllowed = (item) => item.always || (item.master && isMaster) || hasPermission(item.name);
+    const isAllowed = (item) =>
+        item.always || (item.master && isMaster) || hasPermission(item.name);
 
     const handleClick = (e) => {
         e.preventDefault();
@@ -69,19 +95,30 @@ const TopMenuNavList = ({ data, expand, active, topLevel = true }) => {
         : isAllowed(data);
 
     if (!isVisible) {
-        return (
-            <></>
-        );
+        return <></>;
     }
 
     return (
-        <div className={"menu-item " + (match ? "active " : "") + (data.children ? "has-sub " : "") + (active ? "show " : "")}>
+        <div
+            className={
+                'menu-item ' +
+                (match ? 'active ' : '') +
+                (data.children ? 'has-sub ' : '') +
+                (active ? 'show ' : '')
+            }
+        >
             {data.children ? (
-                <InertiaLink className="menu-link" href={data.path}
-                             onClick={handleClick}>{img} {icon} {title} {caret} {badge}</InertiaLink>
+                <InertiaLink
+                    className="menu-link"
+                    href={data.path}
+                    onClick={handleClick}
+                >
+                    {img} {icon} {title} {caret} {badge}
+                </InertiaLink>
             ) : (
-                <InertiaLink className="menu-link"
-                             href={data.path}>{img} {icon} {title} {caret} {badge}</InertiaLink>
+                <InertiaLink className="menu-link" href={data.path}>
+                    {img} {icon} {title} {caret} {badge}
+                </InertiaLink>
             )}
             {data.children && (
                 <div className="menu-submenu">

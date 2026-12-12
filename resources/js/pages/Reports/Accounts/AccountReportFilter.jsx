@@ -1,29 +1,29 @@
-import React, { useEffect, useState } from "react";
-import { Inertia, usePage } from "@/util/Inertia";
-import { usePrevious } from "react-use";
-import pickBy from "lodash/pickBy";
-import { FormControl, FormSelect, InputGroup } from "react-bootstrap";
-import { useForm } from "react-hook-form";
-import FilterButton from "@/components/button/FilterButton.jsx";
+import React, { useEffect, useState } from 'react';
+import { Inertia, usePage } from '@/util/Inertia';
+import { usePrevious } from 'react-use';
+import pickBy from 'lodash/pickBy';
+import { FormControl, FormSelect, InputGroup } from 'react-bootstrap';
+import { useForm } from 'react-hook-form';
+import FilterButton from '@/components/button/FilterButton.jsx';
 
 export default () => {
     const { filters, accounts } = usePage().props;
 
     const [values, setValues] = useState({
-        name: filters.name || "",
-        city: filters.city || "",
-        type: filters.type || "",
-        date: filters.date || "",
+        name: filters.name || '',
+        city: filters.city || '',
+        type: filters.type || '',
+        date: filters.date || '',
     });
 
     const prevValues = usePrevious(values);
 
     function reset() {
         setValues({
-            name: "",
-            city: "",
-            type: "",
-            date: "",
+            name: '',
+            city: '',
+            type: '',
+            date: '',
         });
     }
 
@@ -37,13 +37,16 @@ export default () => {
         if (prevValues) {
             const { cancel, token } = axios.CancelToken.source();
             const timeOutId = setTimeout(() => {
-                const query = Object.keys(pickBy(values)).length ? pickBy(values) : { remember: "forget" };
+                const query = Object.keys(pickBy(values)).length
+                    ? pickBy(values)
+                    : { remember: 'forget' };
                 Inertia.get(window.location.pathname, query, {
                     replace: true,
                     preserveState: true,
                 });
             }, 500);
-            return () => cancel("No longer latest query") || clearTimeout(timeOutId);
+            return () =>
+                cancel('No longer latest query') || clearTimeout(timeOutId);
         }
     }, [values]);
 
@@ -59,7 +62,9 @@ export default () => {
 
     function doSearch(e) {
         e.preventDefault();
-        const query = Object.keys(pickBy(values)).length ? pickBy(values) : { remember: "forget" };
+        const query = Object.keys(pickBy(values)).length
+            ? pickBy(values)
+            : { remember: 'forget' };
         Inertia.get(window.location.pathname, query, {
             replace: true,
             preserveState: true,
@@ -73,7 +78,7 @@ export default () => {
                     <FormControl
                         placeholder="date"
                         type="date"
-                        name={"date"}
+                        name={'date'}
                         className="input-150"
                         autoComplete="off"
                         value={values.date}
@@ -82,7 +87,7 @@ export default () => {
                     <FormControl
                         placeholder="name"
                         type="text"
-                        name={"name"}
+                        name={'name'}
                         className=""
                         autoComplete="off"
                         value={values.name}
@@ -92,7 +97,7 @@ export default () => {
                     <FormControl
                         placeholder="city"
                         type="text"
-                        name={"city"}
+                        name={'city'}
                         className=""
                         autoComplete="off"
                         value={values.city}
@@ -100,7 +105,7 @@ export default () => {
                     />
 
                     <FormSelect
-                        name={"type"}
+                        name={'type'}
                         className="input-150"
                         autoComplete="off"
                         value={values.type}

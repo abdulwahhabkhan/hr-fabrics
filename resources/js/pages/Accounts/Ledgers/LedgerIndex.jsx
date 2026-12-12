@@ -19,18 +19,20 @@ const LedgerIndex = () => {
         register,
         handleSubmit,
         formState: { errors },
-        control
+        control,
     } = useForm({ defaultValues: defaultLedger });
     const sendRequest = async (data) => {
         const post_data = { ...data };
         const { start_date, end_date, account } = post_data;
 
-        Inertia.get(ledgers.show(account.id, {
-            query: {
-                start_date: start_date.toString(),
-                end_date: end_date.toString()
-            }
-        }).url);
+        Inertia.get(
+            ledgers.show(account.id, {
+                query: {
+                    start_date: start_date.toString(),
+                    end_date: end_date.toString(),
+                },
+            }).url,
+        );
     };
     return (
         <>
@@ -40,7 +42,11 @@ const LedgerIndex = () => {
                 <Panel>
                     <PanelHeader>Ledgers List</PanelHeader>
                     <PanelBody>
-                        <form action="" className="" onSubmit={handleSubmit(sendRequest)}>
+                        <form
+                            action=""
+                            className=""
+                            onSubmit={handleSubmit(sendRequest)}
+                        >
                             <Row>
                                 <Col lg={{ span: 8, offset: 2 }}>
                                     <Form.Label>Select Account:</Form.Label>
@@ -49,22 +55,29 @@ const LedgerIndex = () => {
                                             <StyledSelect
                                                 {...field}
                                                 options={accounts}
-                                                getOptionValue={(option) => option["id"]}
+                                                getOptionValue={(option) =>
+                                                    option['id']
+                                                }
                                                 getOptionLabel={(option) =>
-                                                    option["name"] + (option["city"] ? " " + option["city"] : "")
+                                                    option['name'] +
+                                                    (option['city']
+                                                        ? ' ' + option['city']
+                                                        : '')
                                                 }
                                                 isClearable
                                             />
                                         )}
                                         control={control}
-                                        name={"account"}
+                                        name={'account'}
                                     />
                                 </Col>
                             </Row>
                             <Row>
                                 <Col lg={{ span: 6, offset: 3 }}>
                                     <InputGroup className="mb-3 mt-3">
-                                        <InputGroup.Text>Date Range</InputGroup.Text>
+                                        <InputGroup.Text>
+                                            Date Range
+                                        </InputGroup.Text>
                                         <Controller
                                             control={control}
                                             name="start_date"
@@ -73,12 +86,21 @@ const LedgerIndex = () => {
                                                     value={field.value}
                                                     onBlur={field.onBlur}
                                                     name={field.name}
-                                                    dateFormat={settings.SEARCH_DATE_FORMAT}
+                                                    dateFormat={
+                                                        settings.SEARCH_DATE_FORMAT
+                                                    }
                                                     onChange={(e) =>
-                                                        field.onChange(typeof e === "string" ? e : e.format("YYYY-MM-DD"))
+                                                        field.onChange(
+                                                            typeof e ===
+                                                                'string'
+                                                                ? e
+                                                                : e.format(
+                                                                      'YYYY-MM-DD',
+                                                                  ),
+                                                        )
                                                     }
                                                     closeOnSelect={true}
-                                                    placeholder={"start date"}
+                                                    placeholder={'start date'}
                                                     timeFormat={false}
                                                 />
                                             )}
@@ -91,18 +113,31 @@ const LedgerIndex = () => {
                                                     value={field.value}
                                                     onBlur={field.onBlur}
                                                     name={field.name}
-                                                    dateFormat={settings.SEARCH_DATE_FORMAT}
+                                                    dateFormat={
+                                                        settings.SEARCH_DATE_FORMAT
+                                                    }
                                                     onChange={(e) =>
-                                                        field.onChange(typeof e === "string" ? e : e.format("YYYY-MM-DD"))
+                                                        field.onChange(
+                                                            typeof e ===
+                                                                'string'
+                                                                ? e
+                                                                : e.format(
+                                                                      'YYYY-MM-DD',
+                                                                  ),
+                                                        )
                                                     }
                                                     closeOnSelect={true}
-                                                    placeholder={"end date"}
+                                                    placeholder={'end date'}
                                                     timeFormat={false}
                                                 />
                                             )}
                                         />
 
-                                        <Button type={"submit"} variant="primary" style={{ zIndex: 0 }}>
+                                        <Button
+                                            type={'submit'}
+                                            variant="primary"
+                                            style={{ zIndex: 0 }}
+                                        >
                                             View Ledger
                                         </Button>
                                     </InputGroup>

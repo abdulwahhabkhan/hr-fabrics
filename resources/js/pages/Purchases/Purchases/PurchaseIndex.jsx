@@ -21,7 +21,10 @@ const PurchaseIndex = () => {
                 description={meta?.total ? `${meta.total} total` : undefined}
                 buttons={
                     canAdd && (
-                        <InertiaLink href={pos.create()} className="btn btn-sm btn-theme">
+                        <InertiaLink
+                            href={pos.create()}
+                            className="btn btn-sm btn-theme"
+                        >
                             <Icon icon="solar:add-bold-duotone" /> New purchase
                         </InertiaLink>
                     )
@@ -36,7 +39,9 @@ const PurchaseIndex = () => {
                 <Panel className="hf-table-panel">
                     <PanelBody>
                         <PurchaseTable purchases={data} />
-                        {data.length === 0 && <NoData label="No fabric purchases found." />}
+                        {data.length === 0 && (
+                            <NoData label="No fabric purchases found." />
+                        )}
                         <PaginationFull meta={meta} />
                     </PanelBody>
                 </Panel>
