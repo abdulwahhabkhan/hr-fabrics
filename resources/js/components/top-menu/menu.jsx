@@ -188,6 +188,11 @@ const Menu = [
                 name: 'accounts.ledgers.index',
             },
             {
+                path: accounts.transactions().url,
+                title: 'Transactions',
+                name: 'accounts.transactions',
+            },
+            {
                 path: cashBank.summary().url,
                 title: 'Cash Bank Summary',
                 name: 'accounts.cash-bank.summary',

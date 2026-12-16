@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Accounts\AccountController;
+use App\Http\Controllers\Accounts\AccountTransactionController;
 use App\Http\Controllers\Accounts\BalanceHistoryController;
 use App\Http\Controllers\Accounts\CashBankController;
 use App\Http\Controllers\Accounts\IncomeStatementController;
@@ -179,6 +180,7 @@ Route::prefix('accounts')->middleware(['auth', 'verified', 'auth.role'])
         Route::get('ledgers/{account}', [LedgerController::class, 'show'])
             ->name('ledgers.show')->where(['account' => '[0-9]+']);
         Route::resource('accounts', AccountController::class)->except('show');
+        Route::get('transactions', AccountTransactionController::class)->name('transactions');
         Route::get('income-statement', [IncomeStatementController::class, 'index'])
             ->name('income-statement');
         Route::get('income-statement/detail', [IncomeStatementController::class, 'detail'])

@@ -255,4 +255,24 @@ class JournalLedger extends Model
     {
         return $query->whereIn('head', [JournalHead::Journal, JournalHead::Sales]);
     }
+
+    /**
+     * Limit to the given voucher heads; an empty list keeps every head.
+     *
+     * @param  list<string>  $heads
+     */
+    #[Scope]
+    protected function headIn(Builder $query, array $heads): Builder
+    {
+        return $query->when($heads !== [], fn (Builder $query) => $query->whereIn('head', $heads));
+    }
+
+    /**
+     * Match vouchers whose detail contains the keyword; a blank keyword keeps every row.
+     */
+    #[Scope]
+    protected function detailContains(Builder $query, string $keyword): Builder
+    {
+        return $query->when($keyword !== '', fn (Builder $query) => $query->whereLike('detail', '%'.$keyword.'%'));
+    }
 }
