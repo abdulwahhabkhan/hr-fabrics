@@ -512,6 +512,19 @@
     }
 }
 
+// Account transactions: one row per voucher; the description wraps instead of truncating
+.hf-transaction-table {
+    .hf-transaction-detail {
+        min-width: 260px;
+        white-space: normal;
+        font-size: 0.8rem;
+    }
+
+    tfoot td {
+        border-top: 2px solid var(--bs-border-color);
+    }
+}
+
 button.hf-icon-btn {
     padding: 0;
 }
